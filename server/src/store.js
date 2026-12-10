@@ -66,14 +66,14 @@ async function loadDb() {
   state = loaded;
 }
 
-if (process.env.DATABASE_URL && !process.env.CAMPUS_NO_PERSIST) await loadDb();
-else load();
+if (process.env.DATABASE_URL && !process.env.CAMPUS_NO_PERSIST) { await loadDb(); console.log('Storage: Neon database'); }
+else { load(); if (!process.env.CAMPUS_NO_PERSIST) console.log('Storage: local JSON file'); }
 
 export const getState = () => state;
 export const getStudent = (regNo) => state.students.find((s) => s.regNo.toLowerCase() === String(regNo).toLowerCase());
 export const ordersOf = (regNo) => state.orders.filter((o) => o.regNo === regNo);
 export function save() { persist(); }
-export function reset() { fs.rmSync(RUNTIME, { force: true }); state = loadSeed(); if (db) persist(); }
+export function reset() { if (!process.env.CAMPUS_NO_PERSIST) fs.rmSync(RUNTIME, { force: true }); state = loadSeed(); if (db) persist(); }
 
 export function addOrder(o) { state.orders.push(o); persist(); }
 export function addKot(k) { state.kots.push(k); persist(); }

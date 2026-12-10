@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 10 Dec 2026)
+# Build log: Swiggy Campus+ prototype (updated 10 Dec 2026, Phase A confirmed)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -30,12 +30,17 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 - Aggregation (`buildSummary`) was tested with made-up data; there is no automated test for the routes yet.
 - Left out on purpose: booking requests (Accept/Decline) and celebrations-per-week chart, because bookings arrive with milestone 7.
 
-### Phase A: Neon storage and fixes (code written 10 Dec, NOT yet confirmed on the owner's machine)
-- `store.js`: with `DATABASE_URL` set, data lives in Neon (one table per collection, one JSON row per record). Reads stay in memory; saves write only changed rows. First start seeds the tables. Same functions as before, so no async rewrite. Tested with a stand-in database only.
-- `generateSeed.mjs`: order hours are now IST on any machine. Run `npm run seed` before the first Neon start.
+### Phase A: Neon storage and fixes (done and confirmed on the owner's machine, 10 Dec)
+- `store.js`: with `DATABASE_URL` set, data lives in Neon (one table per collection: students, orders, kots, bookings, audit; one JSON row per record). Reads stay in memory; saves write only changed rows. First start seeds the tables. Same functions as before, so no async rewrite. Logs `Storage: Neon database` at start.
+- `reset()` no longer deletes the runtime JSON file when `CAMPUS_NO_PERSIST` is set (tests cannot wipe demo data).
+- New `server/src/env.js`: loads the root `.env` whatever folder the server starts from. `index.js` now imports it first. Before this fix `DATABASE_URL` (and the other settings) were not being loaded when the server ran through `npm run dev -w server`.
+- `generateSeed.mjs`: order hours are now IST on any machine. `npm run seed` run, then Reset pressed once so Neon holds the corrected seed.
 - `index.js`: KOT numbers restart at IST midnight.
-- `scripts/checkSetup.mjs`: checks the Neon connection and sends a test email. Result not yet reported.
-- Still to confirm: `npm test` passes, order status survives a server restart, chart peaks 4 to 6 PM, test email reaches the college inbox.
+- `Pos.jsx`: demo date now uses the IST date.
+- `scripts/checkSetup.mjs`: Neon check OK and Gmail send OK (run 10 Dec). Needs `SMTP_USER`, `SMTP_PASS` (Gmail app password), `OWNER_EMAIL` in `.env`.
+- `pg` and `nodemailer` installed in `server`.
+- Checks passed: `npm test` 23 of 23, tables created in Neon, order status survives a server restart, chart peaks 4 to 6 PM.
+- Watch: `.env` now loads properly, so `LLM_PROVIDER`, `DEMO_MODE`, `XAI_API_KEY` may behave differently from before. Neon free databases sleep when idle; open the app once before a demo or recording.
 
 ## New ordering flow decided 10 Dec 2026
 Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Not built yet.
@@ -52,23 +57,25 @@ Student orders in the app, shows a QR (or registration number plus counter code)
 - Node v24, Java 17 (Temurin) on PATH, adb 1.0.41, Dart 3.12.2, Flutter 3.44.4 (do not run `flutter upgrade` mid-project).
 - Android SDK at E:\Android\Sdk (platform 36.1). Android licences NOT accepted yet: run `flutter doctor --android-licenses`.
 - Visual Studio warning is only for Windows desktop apps; ignore it.
-- No Postgres or Docker installed; no Android device connected yet.
+- No local Postgres or Docker needed: the database is Neon online. No Android device connected yet.
 
 ## Review findings (full file review, 10 Dec)
 Real issues found, in order of importance:
-1. **Seed order times are shifted.** FIXED in `generateSeed.mjs`; needs `npm run seed` and a chart check.
+1. **Seed order times are shifted.** FIXED and confirmed (Phase A).
 2. Two unmerged stub files are still in the repo: `client/src/merchant.routes.js` and `client/src/lib/api.merchant.additions.js`. They are not imported anywhere, but use different endpoint names and no outlet scoping. Delete them.
 3. No automated tests cover the merchant routes. Add `server/tests/merchant.test.js` as a separate file (the login rate-limit test in `auth.test.js` locks `merchant-bistro` for 60 seconds inside that process).
-4. `Pos.jsx` demo date uses the UTC date (open). KOT numbering part is fixed.
+4. `Pos.jsx` demo date used the UTC date. FIXED (IST). KOT numbering also fixed.
 5. The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
 6. Students currently have no way to change consent, pause or delete history, or mark "Not interested" / "Show cheaper" (CLAUDE.md sections 7.1 and 8.2). These are server and Flutter work in the next phase.
 7. Student login is a static simulated OTP (`123456`). To be replaced by the email OTP.
 8. `combos.js`: combo ids are rank-based per request; favourites match by item name; combo hour uses server local time; `reasonsFor` has an unused parameter and combo objects carry an internal `now` field. Harmless, but note for cleanup.
 9. Only 3 staff accounts exist (2 cashiers, 1 merchant). Underbelly has a cashier but no merchant login.
-10. `.gitignore` and `.env` were not reviewed. Confirm `.env` and `data/runtime/` are ignored.
+10. `.gitignore` and `.env`: confirm with `git check-ignore .env data/runtime` that both are ignored before committing.
+11. `merchant.js` status change persists only because `addAudit` is called afterwards. Add an explicit `store.save()` if that ever changes.
 
 ## Not done yet
-- Email OTP login, student API, app ordering and counter flow, Flutter app.
+- Phase B email OTP login (next), student API, app ordering and counter flow, Flutter app.
+- Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit; add `server/tests/merchant.test.js`.
 - Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
 - Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).
 - Milestone 9: demo mode and polish, update README and CLAUDE.md.

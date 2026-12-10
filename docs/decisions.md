@@ -21,3 +21,9 @@
 - Rupee amounts in the UI use the rupee symbol with Intl en-IN formatting; server reason strings still say "Rs".
 - pg: PostgreSQL client for the Neon database.
 - nodemailer: sends student login codes over Gmail SMTP.
+- Storage (Phase A, confirmed 10 Dec 2026): Neon PostgreSQL online is the live store. `DATABASE_URL` in the root `.env` switches it on; without it the server uses `data/runtime/state.json`. Tests set `CAMPUS_NO_PERSIST=1` and never touch Neon or the runtime file. The server logs `Storage: Neon database` or `Storage: local JSON file` at start.
+- `.env` loading: `server/src/env.js` loads the project-root `.env` whatever folder the server starts from (`npm run dev -w server` runs inside `server/`, so the plain `dotenv/config` missed it). It must stay the first import in `index.js`.
+- Neon seeds its tables only when the `students` table is empty. Changed seed data (new student fields, corrected order times) reaches Neon only after the merchant Reset button or a migration.
+- `reset()` deletes the runtime JSON file only when `CAMPUS_NO_PERSIST` is not set, so a test can never wipe the demo state.
+- POS demo date uses the IST date (`Asia/Kolkata`), not the UTC date.
+- Order status changes persist because the status route calls `store.addAudit` after changing it. Add an explicit `store.save()` there if that audit call is ever removed.

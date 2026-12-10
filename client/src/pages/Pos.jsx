@@ -5,7 +5,7 @@ import { Kot, Bill } from '../components/Slips.jsx';
 
 const CHIPS = [50, 100, 150];
 const RANK = { veg: 0, eggetarian: 1, 'non-veg': 2 };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 const card = 'rounded-2xl bg-tint p-4';
 const btn = 'rounded-full bg-swiggy px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
 const input = 'rounded-xl border border-gray-300 px-3 py-2 focus:outline-none focus:border-swiggy';

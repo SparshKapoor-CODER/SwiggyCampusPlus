@@ -8,5 +8,11 @@
     "start": "node src/index.js",
     "test": "node --test --import ./tests/setup.js"
   },
-  "dependencies": { "cors": "^2.8.5", "dotenv": "^16.4.5", "express": "^4.21.0" }
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.23.1"
+  }
 }
