@@ -1,7 +1,6 @@
 # Build log: Swiggy Campus+ prototype (updated 10 Dec 2026)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
-This file replaces BUILD_LOG.md. Everything under "Done" up to milestone 4 is carried over from the old log.
 
 ## Done
 
@@ -31,6 +30,16 @@ This file replaces BUILD_LOG.md. Everything under "Done" up to milestone 4 is ca
 - Aggregation (`buildSummary`) was tested with made-up data; there is no automated test for the routes yet.
 - Left out on purpose: booking requests (Accept/Decline) and celebrations-per-week chart, because bookings arrive with milestone 7.
 
+### Phase A: Neon storage and fixes (code written 10 Dec, NOT yet confirmed on the owner's machine)
+- `store.js`: with `DATABASE_URL` set, data lives in Neon (one table per collection, one JSON row per record). Reads stay in memory; saves write only changed rows. First start seeds the tables. Same functions as before, so no async rewrite. Tested with a stand-in database only.
+- `generateSeed.mjs`: order hours are now IST on any machine. Run `npm run seed` before the first Neon start.
+- `index.js`: KOT numbers restart at IST midnight.
+- `scripts/checkSetup.mjs`: checks the Neon connection and sends a test email. Result not yet reported.
+- Still to confirm: `npm test` passes, order status survives a server restart, chart peaks 4 to 6 PM, test email reaches the college inbox.
+
+## New ordering flow decided 10 Dec 2026
+Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Not built yet.
+
 ## Direction change decided 10 Dec 2026
 - Students leave the website. The web app keeps only `/pos` (cashier) and `/merchant`.
 - Students use an Android app built with Flutter (Dart 3.12.2, Flutter 3.44.4 installed).
@@ -47,10 +56,10 @@ This file replaces BUILD_LOG.md. Everything under "Done" up to milestone 4 is ca
 
 ## Review findings (full file review, 10 Dec)
 Real issues found, in order of importance:
-1. **Seed order times are shifted.** Seeded orders are stored as UTC (`17:26Z`) but were meant as local evening times. In IST they show as 22:56, 23:17 and 23:59, so the busiest-hours chart peaks around midnight instead of 4 to 6 PM. Fix in `scripts/generateSeed.mjs` (write times with +05:30) and re-run `npm run seed`. Needs the generator file to fix.
+1. **Seed order times are shifted.** FIXED in `generateSeed.mjs`; needs `npm run seed` and a chart check.
 2. Two unmerged stub files are still in the repo: `client/src/merchant.routes.js` and `client/src/lib/api.merchant.additions.js`. They are not imported anywhere, but use different endpoint names and no outlet scoping. Delete them.
 3. No automated tests cover the merchant routes. Add `server/tests/merchant.test.js` as a separate file (the login rate-limit test in `auth.test.js` locks `merchant-bistro` for 60 seconds inside that process).
-4. `Pos.jsx` demo date uses `toISOString()` (UTC date), so between midnight and 5:30 AM IST it shows yesterday. KOT numbers also reset at UTC midnight (`index.js`).
+4. `Pos.jsx` demo date uses the UTC date (open). KOT numbering part is fixed.
 5. The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
 6. Students currently have no way to change consent, pause or delete history, or mark "Not interested" / "Show cheaper" (CLAUDE.md sections 7.1 and 8.2). These are server and Flutter work in the next phase.
 7. Student login is a static simulated OTP (`123456`). To be replaced by the email OTP.
@@ -59,7 +68,7 @@ Real issues found, in order of importance:
 10. `.gitignore` and `.env` were not reviewed. Confirm `.env` and `data/runtime/` are ignored.
 
 ## Not done yet
-- Postgres data layer, email OTP login, student API, Flutter app (new plan).
+- Email OTP login, student API, app ordering and counter flow, Flutter app.
 - Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
 - Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).
 - Milestone 9: demo mode and polish, update README and CLAUDE.md.

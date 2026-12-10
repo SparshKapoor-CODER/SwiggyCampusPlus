@@ -17,12 +17,12 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 ## server/src
 | File | Purpose | Status / notes |
 |---|---|---|
-| index.js | Express app and all routes: health, outlets, menu, staff login, student login (static OTP), student me/orders/share-code, POS (lookup, combos, quote, orders), merchant reset, now `registerMerchantRoutes(app)` | Mostly. Not seen: tail of share-code, `/api/demo/scan`, `/api/pos/menu`, `getSession()`. KOT numbering uses the UTC day |
+| index.js | Express app and all routes (health, outlets, menu, logins, student, POS, merchant reset, `registerMerchantRoutes`). KOT day now IST | Full |
 | merchant.js | NEW. Dashboard summary (`buildSummary`) and order status route, outlet-scoped, IST | Full (mine) |
-| store.js | Synchronous in-memory store, persists to `data/runtime/state.json`, `reset()`. To be replaced by an async store (Postgres + in-memory adapter) | Full |
+| store.js | Store: Neon when `DATABASE_URL` is set, otherwise JSON file; in memory for tests. New collections must be added to `KEYS` | Full (updated, unconfirmed) |
 | auth.js | HMAC-signed tokens, `requireAuth(...roles)`, scrypt PIN check, rate limiter, secret in `data/runtime/secret.txt` | Full |
 | pos.js | `priceCart`: server-side pricing, diet and availability checks, outlet combo discounts, illustrative tax | Full |
-| combos.js | Combo engine: filters, scoring, diversify, templated reasons, optional Grok ranking with validation and fallback | Full. See built.md finding 8 |
+| combos.js | Combo engine: filters, scoring, diversify, templated reasons, optional Grok ranking with validation and fallback | Full. See BUILD_LOG.md finding 8 |
 | swiggyMcp.js | Adapter: `searchRestaurants`, `getMenu`, returns `source: "mock"`; MCP not connected | Listed |
 | util.js | `maskRegNo` and helpers | Listed |
 | config/economics.js | Illustrative commission 10%, cost Rs 3/order, celebration Rs 3000 x 20/month | Full |
@@ -39,7 +39,8 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 ## scripts and data
 | File | Purpose | Status |
 |---|---|---|
-| scripts/generateSeed.mjs | Deterministic seed generator. **Writes order times as UTC, which shifts them 5h30 late in IST** | Listed (needs a fix) |
+| scripts/generateSeed.mjs | Deterministic seed generator, IST order hours | Full (fixed, needs `npm run seed`) |
+| scripts/checkSetup.mjs | Neon and Gmail check | New |
 | data/outlets.json | 5 outlets (illustrative) | Listed |
 | data/menus/*.json | One menu per outlet: items, diet, tags, availability, combos with discounts | Listed |
 | data/students.json | 4 students. Fields: regNo, name, diet, budget {min,max}, birthday, favourites, consent {personalisation, birthday, history}, dontShow, primaryOutlet, demo. **No `email` field yet** | First 2 read |
@@ -66,15 +67,16 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 ## docs, report, public
 | File | Purpose | Status |
 |---|---|---|
-| docs/BUILD_LOG.md | Old log; replaced by built.md | Full |
-| docs/built.md, file_detail.md, Next.md | New log, this file, and the plan | NEW |
+| docs/BUILD_LOG.md | Build log | Full |
+| docs/file_detail.md, Next.md | This file and the plan | Updated 10 Dec |
 | docs/decisions.md | Decisions and new-dependency notes (must record `pg`, `nodemailer`, Flutter packages) | Listed |
 | docs/swiggy-mcp-tools.md | Placeholder until MCP tools are known | Listed |
 | docs/research-results.md, survey.md, cafe-interview-guide.md | Research notes | Listed |
 | report/Swiggy_Campus_Plus.pptx | The 5-slide deck. Do not modify | Listed |
 | public/assets/swiggy-1.svg | Logo asset | Listed |
 
-## Files still to be created (new plan)
-- `server/src/db.js`, `server/src/store.pg.js`, `server/src/store.memory.js`, `server/src/emailOtp.js`, `server/src/studentApi.js`, `server/sql/schema.sql`, `scripts/seedDb.mjs`
-- `mobile/` Flutter project (screens listed in Next.md)
-- `server/tests/merchant.test.js`, `server/tests/studentOtp.test.js`, `server/tests/studentApi.test.js`
+## Files still to be created
+- `server/src/emailOtp.js`, `server/src/studentApi.js`, `server/src/tickets.js` (app orders, counter edits, payment, token)
+- `server/tests/studentOtp.test.js`, `studentApi.test.js`, `tickets.test.js`, `merchant.test.js`
+- `mobile/` Flutter project
+- No longer needed: `db.js`, `store.pg.js`, `store.memory.js`, `schema.sql`, `seedDb.mjs`
