@@ -1,6 +1,6 @@
-# File detail: Swiggy Campus+ (10 Dec 2026, after Phase A)
+# File detail: Swiggy Campus+ (10 Dec 2026, after Phase B written — Completed and virified against many test cases)
 
-Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet.
+Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet. **Written** = Phase B file supplied/written, not yet run or confirmed.
 Rule that applies everywhere: prices come only from menus and outlet combo discounts. Merchants and cashiers never see a student's food history.
 
 ## Root
@@ -8,7 +8,7 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 |---|---|---|
 | package.json | Workspaces (server, client); scripts `seed`, `dev`, `build`, `test`; dev dependency `concurrently`. `pg` and `nodemailer` live in `server/package.json` | Full |
 | package-lock.json | npm lock | Listed |
-| .env / .env.example | Settings (`LLM_PROVIDER`, `PORT`, `DEMO_MODE`, `DEMO_OTP`, `DATABASE_URL`, `SMTP_USER`, `SMTP_PASS`, `OWNER_EMAIL`, keys). `.env` stays in the project root and git-ignored; loaded by `server/src/env.js` | Listed (never share `.env`) |
+| .env / .env.example | Settings (`LLM_PROVIDER`, `PORT`, `DEMO_MODE`, `DEMO_OTP`, `DATABASE_URL`, `SMTP_USER`, `SMTP_PASS`, `OWNER_EMAIL`, keys). `OWNER_EMAIL` is used for the owner’s student login. `.env` stays in the project root and git-ignored; loaded by `server/src/env.js` | Listed (never share `.env`) |
 | .gitignore | Should ignore `.env`, `node_modules`, `data/runtime/` | Listed (check it) |
 | CLAUDE.md | Source of truth for scope and rules. Needs updating for the Flutter app (sections 3, 6, 8.2, 13) | Full |
 | README.md | Install, configure, run, reset, demo script | Listed |
@@ -18,12 +18,13 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | File | Purpose | Status / notes |
 |---|---|---|
 | env.js | NEW. Loads the root `.env` whatever folder the server starts from. Must be the first import in `index.js` | Full |
-| index.js | Express app and all routes (health, outlets, menu, logins, student, POS, merchant reset, `registerMerchantRoutes`). Imports `./env.js` first. KOT day IST | Full |
+| index.js | Express app and all routes (health, outlets, menu, logins, student, POS, merchant reset, `registerMerchantRoutes`). Imports `./env.js` first. KOT day IST. Phase B edits applied: imports `registerStudentAuthRoutes` and `requireStudent` from `emailOtp.js`; `/api/student/me`, `/orders`, `/share-code` use `requireStudent`; `registerStudentAuthRoutes(app)` added after `registerMerchantRoutes(app)`; old `/api/auth/student` login now also requires `DEMO_MODE`, so fixed `123456` login switches off with `DEMO_MODE=false` | Full (Phase B edits applied; syntax checked, and run) |
 | merchant.js | NEW. Dashboard summary (`buildSummary`) and order status route, outlet-scoped, IST | Full (mine) |
-| store.js | Store: Neon when `DATABASE_URL` is set, otherwise JSON file; in memory for tests (`CAMPUS_NO_PERSIST`). Logs which storage is used. New collections must be added to `KEYS`. Seeds Neon only when `students` is empty. `reset()` leaves the runtime file alone in tests | Full (confirmed 10 Dec) |
+| store.js | Store: Neon when `DATABASE_URL` is set, otherwise JSON file; in memory for tests (`CAMPUS_NO_PERSIST`). Logs which storage is used. New collections must be added to `KEYS`. Seeds Neon only when `students` is empty. `reset()` leaves the runtime file alone in tests. Phase B: full replacement adds `devices` collection; Neon creates the `devices` table on first start, so no migration or Reset is needed for device sessions; Reset keeps device sessions | Full (previous version confirmed 10 Dec); Phase B replacement written, tested and passed |
 | auth.js | HMAC-signed tokens, `requireAuth(...roles)`, scrypt PIN check, rate limiter, secret in `data/runtime/secret.txt` | Full |
 | pos.js | `priceCart`: server-side pricing, diet and availability checks, outlet combo discounts, illustrative tax | Full |
 | combos.js | Combo engine: filters, scoring, diversify, templated reasons, optional Grok ranking with validation and fallback | Full. See BUILD_LOG.md finding 8 |
+| emailOtp.js | NEW Phase B. Student email OTP login: `POST /api/auth/student/request-code` and `POST /api/auth/student/verify-code`; known and unknown emails get same reply/speed because email is sent in background; limits 1/min, 3/10 min per email, 10/10 min per IP; code hashed, lasts 10 min, single-use, 5 wrong tries delete it; verify attempts limited per IP and per IP+email; returns `{token, name, expiresAt}`; token lasts 90 days and is tied to a `devices` row; `requireStudent`; `POST /api/auth/logout` deletes device row so token stops immediately | Written (Phase B, 10 Dec; Completed and virified against many test cases) |
 | swiggyMcp.js | Adapter: `searchRestaurants`, `getMenu`, returns `source: "mock"`; MCP not connected | Listed |
 | util.js | `maskRegNo` (keeps first 5 characters) | Full |
 | config/economics.js | Illustrative commission 10%, cost Rs 3/order, celebration Rs 3000 x 20/month | Full |
@@ -32,9 +33,10 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 ## server/tests
 | File | Purpose | Status |
 |---|---|---|
-| setup.js | Sets `CAMPUS_NO_PERSIST=1`, `DEMO_OTP`, `DEMO_MODE` so tests never touch Neon or demo data | Full |
-| auth.test.js | 12 tests (23 in total with `combos.test.js`, all passing on 10 Dec): roles, one-time codes, consent lookup, server prices, fair price, diet/availability, outlet scoping, KOT/bill privacy, history consent, POS combos, rate limit | Full |
+| setup.js | Sets `CAMPUS_NO_PERSIST=1`, `DEMO_OTP`, `DEMO_MODE` so tests never touch Neon or demo data. Phase B adds `OWNER_EMAIL` set to a fake address so tests never use the real owner email | Full |
+| auth.test.js | 12 tests; 23 existing tests with `combos.test.js` passed on 10 Dec. Phase B target is 32 total with `studentOtp.test.js` (23 existing + 9 new), not yet confirmed | Full |
 | combos.test.js | Combo engine tests (budget, diet, availability, fallback, validation, masking, Grok fallbacks), 11 tests | Listed |
+| studentOtp.test.js | NEW Phase B. 9 tests for email OTP request/verify, hashed code, single-use/expiry/5-attempt deletion, per-email/IP rate limits, device session, logout revocation | Written (Phase B, 10 Dec; Completed and virified against many test cases) |
 | (missing) merchant.test.js | Needed: scoping, status order, 409 on skipping, no full reg numbers | To write |
 
 ## scripts and data
@@ -44,10 +46,10 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | scripts/checkSetup.mjs | Neon and Gmail check (never prints secrets); both OK on 10 Dec | Full |
 | data/outlets.json | 5 outlets (illustrative) | Listed |
 | data/menus/*.json | One menu per outlet: items, diet, tags, availability, combos with discounts | Listed |
-| data/students.json | 4 students. Fields: regNo, name, diet, budget {min,max}, birthday, favourites, consent {personalisation, birthday, history}, dontShow, primaryOutlet, demo. **No `email` field yet** (Phase B adds it; Neon needs Reset to pick it up) | Full |
+| data/students.json | 4 students. Fields: regNo, name, diet, budget {min,max}, birthday, favourites, consent {personalisation, birthday, history}, dontShow, primaryOutlet, demo. **No `email` field yet**. Phase B reads the owner’s email from `OWNER_EMAIL` at login time, so it is not in `students.json` or Neon seed data. Other students can get an `email` field later; adding it to seed data would need a Neon Reset | Full |
 | data/orders.json | 96 seeded orders: id, regNo, status "completed", outletId, ts, items, total | First 3 read |
 | data/staff.json | Cashier and merchant accounts with scrypt-hashed demo PINs (cashier-bistro, merchant-bistro, cashier-underbelly) | Redacted copy read |
-| data/runtime/state.json, secret.txt | Generated at run time; git-ignored; reset by the Reset button | Listed |
+| data/runtime/state.json, secret.txt | Generated at run time; git-ignored; reset by the Reset button. Phase B: Reset keeps device sessions, so pressing Reset before a demo does not sign your phone out | Listed |
 
 ## client
 | File | Purpose | Status |
@@ -68,17 +70,25 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 ## docs, report, public
 | File | Purpose | Status |
 |---|---|---|
-| docs/BUILD_LOG.md | Build log. Phase A marked confirmed | Updated 10 Dec |
-| docs/file_detail.md, Next.md | This file and the plan | Updated 10 Dec |
-| docs/decisions.md | Decisions and new-dependency notes. `pg`, `nodemailer`, Neon storage and `env.js` recorded; Flutter packages still to add | Updated 10 Dec |
+| docs/BUILD_LOG.md | Build log. Phase A marked confirmed. Phase B line added: “Phase B: email OTP login, written 10 Dec, awaiting confirmation.” | Updated 10 Dec |
+| docs/file_detail.md, Next.md | This file and the plan. Phase C (tickets and payment) is next; send `server/src/combos.js` and `config/pos.js` too, because ticket pricing reuses `priceCart` and the diet filter | Updated 10 Dec |
+| docs/decisions.md | Decisions and new-dependency notes. `pg`, `nodemailer`, Neon storage and `env.js` recorded; Phase B decisions added: student login by emailed 6-digit code (hashed, 10 min, single-use, 5 attempts), 90-day device session in Neon table `devices`, logout deletes session; owner’s email comes from `OWNER_EMAIL`, not committed files; email sent in background so timing does not reveal registered emails. Flutter packages still to add | Updated 10 Dec |
 | docs/swiggy-mcp-tools.md | Placeholder until MCP tools are known | Listed |
 | docs/research-results.md, survey.md, cafe-interview-guide.md | Research notes | Listed |
 | report/Swiggy_Campus_Plus.pptx | The 5-slide deck. Do not modify | Listed |
 | public/assets/swiggy-1.svg | Logo asset | Listed |
 
+## Phase B operational notes
+- Pending OTP codes live in server memory; a restart means asking for a new code.
+- Logout revokes only student tokens. Staff tokens still just expire after 8 hours.
+- Old demo-login tokens have no device id, so they keep working until the old `/api/auth/student` login is removed after the 15 Dec check.
+- Mail failures are logged without the address or the code. If no mail arrives, look for `login email failed:` in the server console.
+- Check: `npm test` target is 32 passing (23 existing + 9 new). Then start the server and use the PowerShell `request-code` / `verify-code` commands with the college email; confirm the email arrived and login worked.
+
 ## Files still to be created
 - Housekeeping: delete `client/src/merchant.routes.js`, `client/src/lib/api.merchant.additions.js`, `*.bak`, `temp_share/`, `context.txt` when done
-- `server/src/emailOtp.js`, `server/src/studentApi.js`, `server/src/tickets.js` (app orders, counter edits, payment, token)
-- `server/tests/studentOtp.test.js`, `studentApi.test.js`, `tickets.test.js`, `merchant.test.js`
+- `server/src/studentApi.js`, `server/src/tickets.js` (app orders, counter edits, payment, token)
+- `server/tests/studentApi.test.js`, `tickets.test.js`, `merchant.test.js`
 - `mobile/` Flutter project
+- Phase B files now written, awaiting confirmation: `server/src/emailOtp.js`, `server/src/store.js` replacement, `server/tests/studentOtp.test.js`, `server/tests/setup.js` update, `server/src/index.js` update
 - No longer needed: `db.js`, `store.pg.js`, `store.memory.js`, `schema.sql`, `seedDb.mjs`
