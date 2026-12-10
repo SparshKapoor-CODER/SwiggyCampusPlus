@@ -29,7 +29,7 @@ Rules:
 
 ## 2. Build phases
 - **A. Neon storage:** written, Completed.
-- **B. Email OTP login:** 6-digit code, hashed, 10 minutes, single use, 5 attempts, rate limits, same reply for unknown emails, 90-day device session, logout. Add student `email` (owner's from `OWNER_EMAIL`, not in committed files). Keep the old demo login until the app passes the 15 Dec check.
+- **B. Email OTP login:** 6-digit code, hashed, 10 minutes, single use, 5 attempts, rate limits, same reply for unknown emails, 90-day device session, logout. Add student `email` (owner's from `OWNER_EMAIL`, not in committed files). Keep the old demo login until the app passes the 15 Dec check     (*completed and vified against many cases*).
 - **C. Tickets and payment (server):** `tickets.js`, outlet availability overrides, tests (no double payment, no KOT before payment, edit voids request, student sees only own ticket, expiry).
 - **D. POS screen:** load ticket, edit, out of stock, confirm, cash or UPI, waiting state.
 - **E. Student API:** profile, consent, history pause/delete, "Not for me", combos, Data Centre.
