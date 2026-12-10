@@ -13,6 +13,8 @@ import { maskRegNo } from './util.js';
 import { posConfig } from './config/pos.js';
 import { registerMerchantRoutes } from './merchant.js';
 import { registerStudentAuthRoutes, requireStudent } from './emailOtp.js';
+// Phase C: tickets, simulated UPI, and per-outlet out-of-stock marks.
+import { registerTicketRoutes, menuResponse, menuFor, attachTicket, issueOrder, sweep } from './tickets.js';
 
 const DEMO_MODE = process.env.DEMO_MODE !== 'false'; // simulated QR scan and demo logins; set DEMO_MODE=false to disable
 const DEMO_OTP = process.env.DEMO_OTP || '123456';   // simulated OTP, labelled Simulated in the UI
@@ -30,14 +32,15 @@ const useLimit = makeLimiter(60, 60_000);    // lookups/orders per staff member 
 const limitUse = (req, res, next) => { const k = req.auth.sub; if (useLimit.blocked(k)) return res.status(429).json({ error: 'too-many-requests' }); useLimit.hit(k); next(); };
 
 const codes = new Map();    // one-time student share codes: code -> { regNo, exp }
-const sessions = new Map(); // POS sessions created by a verified lookup: id -> { regNo, outletId, staffId, exp }
+const sessions = new Map(); // POS sessions created by a verified lookup: id -> { regNo, outletId, staffId, ticketId, exp }
 const outletName = (id) => store.outlets.find((o) => o.id === id)?.name ?? id;
 
 // ---------- public ----------
 app.get('/api/health', (_req, res) => res.json({ ok: true, llm: process.env.LLM_PROVIDER || 'none', demoMode: DEMO_MODE }));
 app.get('/api/outlets', ah(async (_req, res) => res.json(await searchRestaurants(''))));
+// Menu goes through menuResponse so outlet out-of-stock marks are reflected on the student side too.
 app.get('/api/menu/:outletId', ah(async (req, res) => {
-  const r = await getMenu(req.params.outletId);
+  const r = await menuResponse(req.params.outletId);
   r.data ? res.json(r) : res.status(404).json({ error: 'outlet-not-found' });
 }));
 
@@ -88,7 +91,8 @@ const getSession = (req, res) => {
   return s;
 };
 
-app.get('/api/pos/menu', requireAuth('cashier'), ah(async (req, res) => res.json(await getMenu(req.auth.outletId))));
+// Menu for the cashier also reflects outlet out-of-stock marks.
+app.get('/api/pos/menu', requireAuth('cashier'), ah(async (req, res) => res.json(await menuResponse(req.auth.outletId))));
 
 // Simulated QR scan for demo mode only: issues a code for the demo student, as if the student had shown their QR.
 app.post('/api/demo/scan', requireAuth('cashier'), (req, res) => {
@@ -105,14 +109,16 @@ app.post('/api/pos/lookup', requireAuth('cashier'), limitUse, (req, res) => {
   if (!ok) { store.addAudit({ actor: req.auth.sub, action: 'lookup-failed' }); return res.status(403).json({ error: 'invalid-or-expired-code' }); }
   codes.delete(code);
   const s = store.getStudent(c.regNo);
+  // Phase C: if the student has a live app order at this outlet, load it into the POS session.
+  const ticket = attachTicket({ regNo: s.regNo, outletId: req.auth.outletId, staffId: req.auth.sub });
   const id = crypto.randomBytes(16).toString('hex');
-  sessions.set(id, { regNo: s.regNo, outletId: req.auth.outletId, staffId: req.auth.sub, exp: Date.now() + 15 * 60_000 });
+  sessions.set(id, { regNo: s.regNo, outletId: req.auth.outletId, staffId: req.auth.sub, ticketId: ticket?.id ?? null, exp: Date.now() + 15 * 60_000 });
   store.addAudit({ actor: req.auth.sub, action: 'lookup', student: maskRegNo(s.regNo) });
   // The cashier sees declared preferences only, and only with consent. Never order history, never dontShow.
   const student = s.consent.personalisation
     ? { name: s.name, regNo: maskRegNo(s.regNo), diet: s.diet, budget: s.budget, favourites: s.favourites, birthday: s.consent.birthday ? s.birthday : null, consent: s.consent }
     : { name: s.name, regNo: maskRegNo(s.regNo), consent: s.consent, plain: true };
-  res.json({ sessionId: id, student, source: 'simulated' });
+  res.json({ sessionId: id, student, ticketId: ticket?.id ?? null, source: 'simulated' });
 });
 
 app.post('/api/pos/combos', requireAuth('cashier'), limitUse, ah(async (req, res) => {
@@ -125,38 +131,27 @@ app.post('/api/pos/combos', requireAuth('cashier'), limitUse, ah(async (req, res
 
 app.post('/api/pos/quote', requireAuth('cashier'), limitUse, ah(async (req, res) => {
   const s = getSession(req, res); if (!s) return;
-  const menu = (await getMenu(s.outletId)).data;
+  const menu = await menuFor(s.outletId);
   const p = priceCart({ menu, items: req.body?.items, student: store.getStudent(s.regNo) });
   p.error ? res.status(422).json(p) : res.json(p);
 }));
 
+// Walk-in POS order: delegate to issueOrder so the KOT, token and bill match ticket-paid orders exactly.
 app.post('/api/pos/orders', requireAuth('cashier'), limitUse, ah(async (req, res) => {
   const s = getSession(req, res); if (!s) return;
   const method = ['cash', 'upi'].includes(req.body?.payment) ? req.body.payment : null;
   if (!method) return res.status(400).json({ error: 'payment-invalid' });
   const student = store.getStudent(s.regNo);
-  const menu = (await getMenu(s.outletId)).data;
+  const menu = await menuFor(s.outletId);
   const p = priceCart({ menu, items: req.body?.items, student });
   if (p.error) return res.status(422).json(p);
-  const now = new Date();
-  const orderId = `ord-${now.getTime().toString(36)}-${crypto.randomBytes(2).toString('hex')}`;
-  const istDay = (t) => new Date(new Date(t).getTime() + 330 * 60000).toISOString().slice(0, 10); // KOT numbers restart at IST midnight
-  const day = istDay(now);
-  const kotNo = 'K-' + String(store.getState().kots.filter((k) => k.outletId === s.outletId && istDay(k.time) === day).length + 1).padStart(3, '0');
-  const billNo = 'B-' + orderId.slice(4).toUpperCase();
-  const masked = maskRegNo(s.regNo);
-  const payment = { method, status: 'paid (simulated)' };
-  // History is stored against the student only if they consented to history; otherwise the order is a guest order.
-  const order = { id: orderId, regNo: student.consent.history ? s.regNo : null, outletId: s.outletId, ts: now.toISOString(), items: p.lines.map(({ itemId, name, price, qty }) => ({ itemId, name, price, qty })), subtotal: p.subtotal, discount: p.discount, tax: p.tax, total: p.total, payment, status: 'new', kotNo, billNo };
-  // KOT: items and quantities only. No prices, no payment, masked ID. The bill is a separate document.
-  const kot = { kotNo, outletId: s.outletId, outletName: outletName(s.outletId), orderType: posConfig.orderType, time: order.ts, student: masked, items: p.lines.map((l) => ({ name: l.name, qty: l.qty })), note: 'PLEASE PREPARE ORDER' };
-  const bill = { billNo, outletName: outletName(s.outletId), time: order.ts, student: masked, items: p.lines, subtotal: p.subtotal, discount: p.discount, appliedCombos: p.appliedCombos, taxLabel: p.taxLabel, tax: p.tax, total: p.total, payment };
-  store.addOrder({ ...order, orderId });
-  store.addKot({ ...kot, orderId, status: 'new' });
-  store.addAudit({ actor: req.auth.sub, action: 'order', student: masked, orderId });
+  const { order, kot, bill } = issueOrder({ student, outletId: s.outletId, pricing: p, method, actor: req.auth.sub, via: 'pos' });
   sessions.delete(String(req.body.sessionId));
-  res.status(201).json({ order: { id: orderId, total: p.total }, kot, bill });
+  res.status(201).json({ order: { id: order.id, total: order.total }, kot, bill });
 }));
+
+// ---------- Phase C: student tickets, simulated UPI, POS ticket flow, availability ----------
+registerTicketRoutes(app, { sessions, limitUse });
 
 // ---------- merchant ----------
 app.post('/api/merchant/reset', requireAuth('merchant'), (req, res) => {
@@ -168,6 +163,9 @@ registerMerchantRoutes(app);
 registerStudentAuthRoutes(app);
 
 app.use((err, _req, res, _next) => { console.error('server error:', err.message); res.status(500).json({ error: 'server-error' }); });
+
+// Expire stale tickets on boot (no timers; tickets.js sweeps on every ticket route).
+sweep();
 
 const port = process.env.PORT || 4000;
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) app.listen(port, () => console.log(`Campus+ server on :${port}`));

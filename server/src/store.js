@@ -15,12 +15,12 @@ export const menus = Object.fromEntries(outlets.map((o) => [o.id, readJson(`menu
 
 let state;
 function loadSeed() {
-  return { students: readJson('students.json'), orders: readJson('orders.json'), kots: [], bookings: [], audit: [], devices: [] };
+  return { students: readJson('students.json'), orders: readJson('orders.json'), kots: [], bookings: [], audit: [], devices: [], tickets: [], overrides: [] };
 }
 function load() {
   if (process.env.CAMPUS_NO_PERSIST) { state = loadSeed(); return; }
   try { state = JSON.parse(fs.readFileSync(RUNTIME, 'utf8')); } catch { state = loadSeed(); }
-  state.audit ??= []; state.kots ??= []; state.bookings ??= []; state.devices ??= [];
+  state.audit ??= []; state.kots ??= []; state.bookings ??= []; state.devices ??= []; state.tickets ??= []; state.overrides ??= [];
 }
 function persist() {
   if (process.env.CAMPUS_NO_PERSIST) return; // tests must never touch the demo's runtime file
@@ -34,6 +34,8 @@ function persist() {
 const KEYS = {
   students: (r) => r.regNo, orders: (r) => r.id, kots: (r) => r.orderId, bookings: (r) => r.id,
   devices: (r) => r.id, // student device sessions (email login), 90 days
+  tickets: (r) => r.id, // Phase C: app orders waiting for the counter (open -> at_counter -> awaiting_payment -> paid)
+  overrides: (r) => r.id, // Phase C: items an outlet marked out of stock ("outletId:itemId")
   audit: (r) => crypto.createHash('sha1').update(JSON.stringify(r)).digest('hex'),
 };
 const saved = Object.fromEntries(Object.keys(KEYS).map((t) => [t, new Map()])); // what the database has now
@@ -74,8 +76,13 @@ export const getState = () => state;
 export const getStudent = (regNo) => state.students.find((s) => s.regNo.toLowerCase() === String(regNo).toLowerCase());
 export const ordersOf = (regNo) => state.orders.filter((o) => o.regNo === regNo);
 export function save() { persist(); }
-// Reset restores the seed but keeps device sessions, so pressing Reset before a demo does not sign the phone out.
-export function reset() { const devices = state.devices || []; fs.rmSync(RUNTIME, { force: true }); state = loadSeed(); state.devices = devices; persist(); }
+// Reset restores the seed (tickets and out-of-stock marks go too) but keeps device sessions, so pressing Reset before a demo
+// does not sign the phone out. The runtime file is only deleted outside tests, so a test can never wipe the demo state.
+export function reset() {
+  const devices = state.devices || [];
+  if (!process.env.CAMPUS_NO_PERSIST) fs.rmSync(RUNTIME, { force: true });
+  state = loadSeed(); state.devices = devices; persist();
+}
 
 export function addOrder(o) { state.orders.push(o); persist(); }
 export function addKot(k) { state.kots.push(k); persist(); }
@@ -86,3 +93,18 @@ export function addAudit(a) { state.audit.push({ ts: new Date().toISOString(), .
 export const getDevice = (id) => state.devices.find((d) => d.id === id);
 export function addDevice(d) { state.devices = state.devices.filter((x) => x.exp > Date.now()); state.devices.push(d); persist(); }
 export function removeDevice(id) { state.devices = state.devices.filter((d) => d.id !== id); persist(); }
+
+// Tickets are plain objects edited in place by tickets.js, which calls save() afterwards.
+export const getTicket = (id) => state.tickets.find((t) => t.id === id);
+export function addTicket(t) { state.tickets.push(t); persist(); }
+
+// Out-of-stock marks, per outlet: { id: "outletId:itemId", outletId, itemId, by, ts }. They only ever switch an item OFF.
+export const outOfStock = (outletId) => state.overrides.filter((o) => o.outletId === outletId);
+export function setOutOfStock(outletId, itemId, by) {
+  const id = `${outletId}:${itemId}`;
+  if (!state.overrides.some((o) => o.id === id)) { state.overrides.push({ id, outletId, itemId, by, ts: new Date().toISOString() }); persist(); }
+}
+export function clearOutOfStock(outletId, itemId) {
+  const id = `${outletId}:${itemId}`;
+  if (state.overrides.some((o) => o.id === id)) { state.overrides = state.overrides.filter((o) => o.id !== id); persist(); }
+}
