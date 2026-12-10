@@ -12,6 +12,7 @@ import { sign, requireAuth, pinMatches, makeLimiter } from './auth.js';
 import { maskRegNo } from './util.js';
 import { posConfig } from './config/pos.js';
 import { registerMerchantRoutes } from './merchant.js';
+import { registerStudentAuthRoutes, requireStudent } from './emailOtp.js';
 
 const DEMO_MODE = process.env.DEMO_MODE !== 'false'; // simulated QR scan and demo logins; set DEMO_MODE=false to disable
 const DEMO_OTP = process.env.DEMO_OTP || '123456';   // simulated OTP, labelled Simulated in the UI
@@ -57,23 +58,23 @@ app.post('/api/auth/student', (req, res) => {
   const key = `${req.ip}|${String(regNo)}`;
   if (loginLimit.blocked(key)) return res.status(429).json({ error: 'too-many-attempts' });
   const s = store.getStudent(String(regNo ?? ''));
-  if (!s || otp !== DEMO_OTP) { loginLimit.hit(key); return res.status(401).json({ error: 'invalid-credentials' }); }
+  if (!DEMO_MODE || !s || otp !== DEMO_OTP) { loginLimit.hit(key); return res.status(401).json({ error: 'invalid-credentials' }); }
   loginLimit.clear(key);
   store.addAudit({ actor: maskRegNo(s.regNo), action: 'student-login' });
   res.json({ token: sign({ role: 'student', sub: s.regNo }, 2 * 3600), role: 'student', name: s.name });
 });
 
 // ---------- student (own data only: the token decides whose, never a request parameter) ----------
-app.get('/api/student/me', requireAuth('student'), (req, res) => {
+app.get('/api/student/me', requireStudent, (req, res) => {
   const s = store.getStudent(req.auth.sub);
   res.json({ ...s, regNoMasked: maskRegNo(s.regNo), source: 'simulated' });
 });
-app.get('/api/student/orders', requireAuth('student'), (req, res) => {
+app.get('/api/student/orders', requireStudent, (req, res) => {
   const list = store.ordersOf(req.auth.sub).slice().reverse().map((o) => ({ id: o.id, ts: o.ts, outlet: outletName(o.outletId), items: o.items, total: o.total }));
   res.json({ orders: list, source: 'simulated' });
 });
 // The student shows this one-time code (the simulated QR) so a cashier can load their profile. 2 minutes, single use.
-app.post('/api/student/share-code', requireAuth('student'), (req, res) => {
+app.post('/api/student/share-code', requireStudent, (req, res) => {
   for (const [c, v] of codes) if (v.regNo === req.auth.sub) codes.delete(c);
   const code = String(crypto.randomInt(100000, 1000000));
   codes.set(code, { regNo: req.auth.sub, exp: Date.now() + 120_000 });
@@ -164,6 +165,7 @@ app.post('/api/merchant/reset', requireAuth('merchant'), (req, res) => {
 });
 
 registerMerchantRoutes(app);
+registerStudentAuthRoutes(app);
 
 app.use((err, _req, res, _next) => { console.error('server error:', err.message); res.status(500).json({ error: 'server-error' }); });
 

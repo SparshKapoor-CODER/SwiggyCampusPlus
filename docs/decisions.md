@@ -27,3 +27,6 @@
 - `reset()` deletes the runtime JSON file only when `CAMPUS_NO_PERSIST` is not set, so a test can never wipe the demo state.
 - POS demo date uses the IST date (`Asia/Kolkata`), not the UTC date.
 - Order status changes persist because the status route calls `store.addAudit` after changing it. Add an explicit `store.save()` there if that audit call is ever removed.
+- Student login: emailed 6-digit code (hashed, 10 min, single use, 5 attempts), 90-day device session stored in Neon table devices; logout deletes the session.
+- Owner's email comes from OWNER_EMAIL, not from committed files.
+- The email is sent in the background so timing does not reveal registered emails.

@@ -15,12 +15,12 @@ export const menus = Object.fromEntries(outlets.map((o) => [o.id, readJson(`menu
 
 let state;
 function loadSeed() {
-  return { students: readJson('students.json'), orders: readJson('orders.json'), kots: [], bookings: [], audit: [] };
+  return { students: readJson('students.json'), orders: readJson('orders.json'), kots: [], bookings: [], audit: [], devices: [] };
 }
 function load() {
   if (process.env.CAMPUS_NO_PERSIST) { state = loadSeed(); return; }
   try { state = JSON.parse(fs.readFileSync(RUNTIME, 'utf8')); } catch { state = loadSeed(); }
-  state.audit ??= []; state.kots ??= []; state.bookings ??= [];
+  state.audit ??= []; state.kots ??= []; state.bookings ??= []; state.devices ??= [];
 }
 function persist() {
   if (process.env.CAMPUS_NO_PERSIST) return; // tests must never touch the demo's runtime file
@@ -33,6 +33,7 @@ function persist() {
 // Reads stay in memory (single server); each save writes only the rows that changed.
 const KEYS = {
   students: (r) => r.regNo, orders: (r) => r.id, kots: (r) => r.orderId, bookings: (r) => r.id,
+  devices: (r) => r.id, // student device sessions (email login), 90 days
   audit: (r) => crypto.createHash('sha1').update(JSON.stringify(r)).digest('hex'),
 };
 const saved = Object.fromEntries(Object.keys(KEYS).map((t) => [t, new Map()])); // what the database has now
@@ -66,16 +67,22 @@ async function loadDb() {
   state = loaded;
 }
 
-if (process.env.DATABASE_URL && !process.env.CAMPUS_NO_PERSIST) { await loadDb(); console.log('Storage: Neon database'); }
-else { load(); if (!process.env.CAMPUS_NO_PERSIST) console.log('Storage: local JSON file'); }
+if (process.env.DATABASE_URL && !process.env.CAMPUS_NO_PERSIST) await loadDb();
+else load();
 
 export const getState = () => state;
 export const getStudent = (regNo) => state.students.find((s) => s.regNo.toLowerCase() === String(regNo).toLowerCase());
 export const ordersOf = (regNo) => state.orders.filter((o) => o.regNo === regNo);
 export function save() { persist(); }
-export function reset() { if (!process.env.CAMPUS_NO_PERSIST) fs.rmSync(RUNTIME, { force: true }); state = loadSeed(); if (db) persist(); }
+// Reset restores the seed but keeps device sessions, so pressing Reset before a demo does not sign the phone out.
+export function reset() { const devices = state.devices || []; fs.rmSync(RUNTIME, { force: true }); state = loadSeed(); state.devices = devices; persist(); }
 
 export function addOrder(o) { state.orders.push(o); persist(); }
 export function addKot(k) { state.kots.push(k); persist(); }
 // Audit log keeps masked IDs only, never food history.
 export function addAudit(a) { state.audit.push({ ts: new Date().toISOString(), ...a }); if (state.audit.length > 500) state.audit.splice(0, state.audit.length - 500); persist(); }
+
+// Device sessions: { id, regNo, createdAt, exp (ms) }. Expired ones are dropped whenever a new one is added.
+export const getDevice = (id) => state.devices.find((d) => d.id === id);
+export function addDevice(d) { state.devices = state.devices.filter((x) => x.exp > Date.now()); state.devices.push(d); persist(); }
+export function removeDevice(id) { state.devices = state.devices.filter((d) => d.id !== id); persist(); }
