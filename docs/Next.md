@@ -28,7 +28,7 @@ Rules:
 - Same price for everyone; diet check stays on the server. The app updates by polling every 3 seconds (no push notifications).
 
 ## 2. Build phases
-- **A. Neon storage:** written, awaiting confirmation.
+- **A. Neon storage:** written, Completed.
 - **B. Email OTP login:** 6-digit code, hashed, 10 minutes, single use, 5 attempts, rate limits, same reply for unknown emails, 90-day device session, logout. Add student `email` (owner's from `OWNER_EMAIL`, not in committed files). Keep the old demo login until the app passes the 15 Dec check.
 - **C. Tickets and payment (server):** `tickets.js`, outlet availability overrides, tests (no double payment, no KOT before payment, edit voids request, student sees only own ticket, expiry).
 - **D. POS screen:** load ticket, edit, out of stock, confirm, cash or UPI, waiting state.
