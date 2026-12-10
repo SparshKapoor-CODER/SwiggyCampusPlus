@@ -19,3 +19,5 @@
 - The old unauthenticated `/api/students/:regNo`, `/api/combos` and `/api/admin/reset` routes were removed. Reset is now `POST /api/merchant/reset` (merchant only).
 - Combo variety: top picks are chosen greedily with an overlap penalty, and a discounted outlet combo is guaranteed in the first three when one exists.
 - Rupee amounts in the UI use the rupee symbol with Intl en-IN formatting; server reason strings still say "Rs".
+- pg: PostgreSQL client for the Neon database.
+- nodemailer: sends student login codes over Gmail SMTP.

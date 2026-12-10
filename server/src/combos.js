@@ -158,12 +158,12 @@ async function llmRank(student, candidates, budget) {
 }
 
 export async function getCombos({ regNo, outletId, budget, now = new Date() }, deps = {}) {
-  const student = (deps.getStudent || getStudent)(regNo);
+  const student = await (deps.getStudent || getStudent)(regNo);
   if (!student) return { error: 'student-not-found', combos: [] };
   const menu = (deps.menus || menus)[outletId];
   if (!menu) return { error: 'outlet-not-found', combos: [] };
   if (!student.consent.personalisation) return { combos: [], noConsent: true };
-  const orders = (deps.ordersOf || ordersOf)(student.regNo);
+  const orders = await (deps.ordersOf || ordersOf)(student.regNo); // must be oldest first: the last entry counts as the last order
   const cands = buildCombos({ student, menu, orders, budget, now });
   let picks = null;
   try { picks = validateLlmPick(await llmRank(student, cands, budget), cands, budget); } catch { picks = null; }

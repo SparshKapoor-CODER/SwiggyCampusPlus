@@ -139,8 +139,9 @@ app.post('/api/pos/orders', requireAuth('cashier'), limitUse, ah(async (req, res
   if (p.error) return res.status(422).json(p);
   const now = new Date();
   const orderId = `ord-${now.getTime().toString(36)}-${crypto.randomBytes(2).toString('hex')}`;
-  const day = now.toISOString().slice(0, 10);
-  const kotNo = 'K-' + String(store.getState().kots.filter((k) => k.outletId === s.outletId && k.time.slice(0, 10) === day).length + 1).padStart(3, '0');
+  const istDay = (t) => new Date(new Date(t).getTime() + 330 * 60000).toISOString().slice(0, 10); // KOT numbers restart at IST midnight
+  const day = istDay(now);
+  const kotNo = 'K-' + String(store.getState().kots.filter((k) => k.outletId === s.outletId && istDay(k.time) === day).length + 1).padStart(3, '0');
   const billNo = 'B-' + orderId.slice(4).toUpperCase();
   const masked = maskRegNo(s.regNo);
   const payment = { method, status: 'paid (simulated)' };

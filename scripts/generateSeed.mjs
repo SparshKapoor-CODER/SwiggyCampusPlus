@@ -168,7 +168,10 @@ for (const s of students) {
     const items = [...chosen.values()].map((it) => ({ itemId: it.id, name: it.name, price: it.price, qty: 1 }));
     const day = Math.floor(rnd() * 60);
     const hour = rnd() < 0.7 ? 16 + Math.floor(rnd() * 3) : 9 + Math.floor(rnd() * 13);
-    const ts = new Date(NOW - day * 86400000); ts.setHours(hour, Math.floor(rnd() * 60), 0, 0);
+    // Hours are IST whatever the time zone of the machine running the seed.
+    const IST = 330 * 60000;
+    const ist = new Date(NOW - day * 86400000 + IST); ist.setUTCHours(hour, Math.floor(rnd() * 60), 0, 0);
+    const ts = new Date(ist.getTime() - IST);
     list.push({ outletId, ts: ts.toISOString(), items, total: items.reduce((x, i) => x + i.price * i.qty, 0) });
   }
   list.sort((x, y) => x.ts.localeCompare(y.ts)).forEach((o, i) => orders.push({ id: `seed-${s.regNo}-${i + 1}`, regNo: s.regNo, status: 'completed', ...o }));

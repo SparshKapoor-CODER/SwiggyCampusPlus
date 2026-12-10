@@ -1,5 +1,6 @@
 // In-memory store loaded from data/*.json, with live changes persisted to data/runtime/state.json
 // so a demo survives a restart. "reset()" wipes the runtime file and reloads the seed.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,16 +24,56 @@ function load() {
 }
 function persist() {
   if (process.env.CAMPUS_NO_PERSIST) return; // tests must never touch the demo's runtime file
+  if (db) { queue = queue.then(sync).catch((e) => console.error('database save failed:', e.message)); return; }
   fs.mkdirSync(path.dirname(RUNTIME), { recursive: true });
   fs.writeFileSync(RUNTIME, JSON.stringify(state));
 }
-load();
+
+// With DATABASE_URL set, Neon holds the data: one table per collection, one JSON row per record.
+// Reads stay in memory (single server); each save writes only the rows that changed.
+const KEYS = {
+  students: (r) => r.regNo, orders: (r) => r.id, kots: (r) => r.orderId, bookings: (r) => r.id,
+  audit: (r) => crypto.createHash('sha1').update(JSON.stringify(r)).digest('hex'),
+};
+const saved = Object.fromEntries(Object.keys(KEYS).map((t) => [t, new Map()])); // what the database has now
+let db = null;
+let queue = Promise.resolve();
+
+async function sync() {
+  for (const [table, keyOf] of Object.entries(KEYS)) {
+    const now = new Map(state[table].map((r) => [String(keyOf(r)), JSON.stringify(r)]));
+    const changed = [...now].filter(([id, json]) => saved[table].get(id) !== json).map(([id, json]) => ({ id, data: JSON.parse(json) }));
+    const gone = [...saved[table].keys()].filter((id) => !now.has(id));
+    if (gone.length) await db.query(`delete from ${table} where id = any($1)`, [gone]);
+    if (changed.length) await db.query(`insert into ${table} (id, data) select id, data from jsonb_to_recordset($1::jsonb) as x(id text, data jsonb) on conflict (id) do update set data = excluded.data`, [JSON.stringify(changed)]);
+    saved[table] = now;
+  }
+}
+
+async function loadDb() {
+  const { default: pg } = await import('pg');
+  db = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 });
+  db.on('error', (e) => console.error('database connection:', e.message));
+  const loaded = {};
+  for (const table of Object.keys(KEYS)) {
+    await db.query(`create table if not exists ${table} (seq bigserial, id text primary key, data jsonb not null)`);
+    const { rows } = await db.query(`select id, data from ${table} order by seq`);
+    loaded[table] = rows.map((r) => r.data);
+    saved[table] = new Map(rows.map((r) => [r.id, JSON.stringify(r.data)]));
+  }
+  if (!loaded.students.length) { state = loadSeed(); await sync(); return; } // first run: seed the database
+  loaded.orders.sort((a, b) => new Date(a.ts) - new Date(b.ts)); // combo engine expects oldest first
+  state = loaded;
+}
+
+if (process.env.DATABASE_URL && !process.env.CAMPUS_NO_PERSIST) await loadDb();
+else load();
 
 export const getState = () => state;
 export const getStudent = (regNo) => state.students.find((s) => s.regNo.toLowerCase() === String(regNo).toLowerCase());
 export const ordersOf = (regNo) => state.orders.filter((o) => o.regNo === regNo);
 export function save() { persist(); }
-export function reset() { fs.rmSync(RUNTIME, { force: true }); state = loadSeed(); }
+export function reset() { fs.rmSync(RUNTIME, { force: true }); state = loadSeed(); if (db) persist(); }
 
 export function addOrder(o) { state.orders.push(o); persist(); }
 export function addKot(k) { state.kots.push(k); persist(); }
