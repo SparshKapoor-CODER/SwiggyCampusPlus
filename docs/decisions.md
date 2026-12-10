@@ -1,4 +1,21 @@
-﻿# Decisions log
+# Decisions
 
-Claude Code appends design decisions and new dependencies here.
-
+- Test runner: Node's built-in `node:test` (no extra dependency).
+- Student favourites are stored as item **names** and matched by name across outlets (item ids are per outlet).
+- Students without personalisation consent get no combos and no profile data (POS shows a plain menu); diet is profile data, so it is not used either.
+- Combo prices come only from outlet menus and outlet-defined combo discounts. No per-student price path exists (tested).
+- Ad hoc combos are 1-3 distinct items, qty 1. Outlet-defined combos get their discount only when all their items are available and pass the diet filter.
+- Combo ids are rank-based per request, not stable across requests.
+- LLM provider: Grok (xAI) via its OpenAI-compatible Chat Completions endpoint (`XAI_API_KEY`, `GROK_MODEL`, optional `XAI_BASE_URL`). xAI marks Chat Completions as legacy in favour of its Responses API; switch later if needed. Output is prompted as JSON-only, parsed defensively, then checked by `validateLlmPick()`. `anthropic`/`gemini` from CLAUDE.md are not wired. Uses built-in `fetch`, no new dependency.
+- Swiggy MCP: not configured. `swiggyMcp.js` returns mock data with `source: "mock"`. No tool names invented; see docs/swiggy-mcp-tools.md once discovered.
+- Dependencies: express, cors, dotenv (server); react, react-router-dom, recharts, vite, tailwind v3 (client); concurrently (root).
+- `report/` is empty here: copy `Swiggy_Campus_Plus.pptx` into it locally.
+- Security (added after review): single app with role-based login (student, cashier, merchant), server-signed HMAC tokens using Node crypto (no new dependency), role checks on every route, outlet taken from the cashier's token. Staff PINs are scrypt-hashed in `data/staff.json`; PINs and the student OTP are fictional demo values. Signing secret comes from `AUTH_SECRET` or is generated once into `data/runtime/secret.txt`.
+- Deviation from CLAUDE.md 8.1: the cashier cannot look up a student by registration number alone. They need the student's one-time code (the simulated QR). Reason: registration numbers follow a guessable pattern. Demo mode adds a "Scan QR (simulated)" button that issues the demo student's code server-side.
+- A successful lookup creates a 15-minute POS session bound to that cashier. Combos, quotes and orders use the session, so a cashier cannot request combos for arbitrary students.
+- Cashier sees declared preferences only (diet, budget band, favourites, birthday if shared), never order history or the don't-show list.
+- Students without history consent: orders are stored as guest orders (no registration number).
+- Prices are never accepted from the client; the server prices carts from the menu and applies outlet-defined combo discounts greedily. Tax is an illustrative 5%, labelled as such.
+- The old unauthenticated `/api/students/:regNo`, `/api/combos` and `/api/admin/reset` routes were removed. Reset is now `POST /api/merchant/reset` (merchant only).
+- Combo variety: top picks are chosen greedily with an overlap penalty, and a discounted outlet combo is guaranteed in the first three when one exists.
+- Rupee amounts in the UI use the rupee symbol with Intl en-IN formatting; server reason strings still say "Rs".

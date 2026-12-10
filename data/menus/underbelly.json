@@ -1,0 +1,274 @@
+{
+  "outletId": "underbelly",
+  "illustrative": true,
+  "note": "Illustrative menu and prices, not the real campus menu.",
+  "items": [
+    {
+      "id": "underbelly-margherita-pizza",
+      "name": "Margherita Pizza",
+      "category": "Pizza",
+      "price": 120,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-farmhouse-pizza",
+      "name": "Farmhouse Pizza",
+      "category": "Pizza",
+      "price": 150,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-chicken-tikka-pizza",
+      "name": "Chicken Tikka Pizza",
+      "category": "Pizza",
+      "price": 170,
+      "diet": "non-veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-penne-alfredo",
+      "name": "Penne Alfredo",
+      "category": "Pasta",
+      "price": 110,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-chicken-pasta",
+      "name": "Chicken Pasta",
+      "category": "Pasta",
+      "price": 140,
+      "diet": "non-veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-garlic-bread",
+      "name": "Garlic Bread",
+      "category": "Sides",
+      "price": 60,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-veg-wrap",
+      "name": "Veg Wrap",
+      "category": "Wraps",
+      "price": 80,
+      "diet": "veg",
+      "tags": [
+        "meal",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-egg-wrap",
+      "name": "Egg Wrap",
+      "category": "Wraps",
+      "price": 80,
+      "diet": "eggetarian",
+      "tags": [
+        "meal",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-chicken-wrap",
+      "name": "Chicken Wrap",
+      "category": "Wraps",
+      "price": 100,
+      "diet": "non-veg",
+      "tags": [
+        "meal",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-veg-burger",
+      "name": "Veg Burger",
+      "category": "Burgers",
+      "price": 70,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-loaded-nachos",
+      "name": "Loaded Nachos",
+      "category": "Snacks",
+      "price": 90,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-peri-peri-fries",
+      "name": "Peri Peri Fries",
+      "category": "Snacks",
+      "price": 70,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-chicken-wings",
+      "name": "Chicken Wings",
+      "category": "Snacks",
+      "price": 130,
+      "diet": "non-veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": false
+    },
+    {
+      "id": "underbelly-masala-chai",
+      "name": "Masala Chai",
+      "category": "Beverages",
+      "price": 25,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-iced-tea",
+      "name": "Iced Tea",
+      "category": "Beverages",
+      "price": 50,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-cold-coffee",
+      "name": "Cold Coffee",
+      "category": "Beverages",
+      "price": 70,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-oreo-shake",
+      "name": "Oreo Shake",
+      "category": "Beverages",
+      "price": 90,
+      "diet": "veg",
+      "tags": [
+        "dessert",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-mango-smoothie",
+      "name": "Mango Smoothie",
+      "category": "Beverages",
+      "price": 80,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-brownie-with-ice-cream",
+      "name": "Brownie with Ice Cream",
+      "category": "Desserts",
+      "price": 90,
+      "diet": "veg",
+      "tags": [
+        "dessert"
+      ],
+      "available": true
+    },
+    {
+      "id": "underbelly-choco-lava-cake",
+      "name": "Choco Lava Cake",
+      "category": "Desserts",
+      "price": 80,
+      "diet": "eggetarian",
+      "tags": [
+        "dessert"
+      ],
+      "available": true
+    }
+  ],
+  "combos": [
+    {
+      "id": "underbelly-combo-pizza-cold-coffee",
+      "name": "Pizza + Cold Coffee",
+      "itemIds": [
+        "underbelly-margherita-pizza",
+        "underbelly-cold-coffee"
+      ],
+      "discount": 15
+    },
+    {
+      "id": "underbelly-combo-wrap-fries",
+      "name": "Wrap + Fries",
+      "itemIds": [
+        "underbelly-veg-wrap",
+        "underbelly-peri-peri-fries"
+      ],
+      "discount": 10
+    },
+    {
+      "id": "underbelly-combo-pasta-garlic-bread",
+      "name": "Pasta + Garlic Bread",
+      "itemIds": [
+        "underbelly-penne-alfredo",
+        "underbelly-garlic-bread"
+      ],
+      "discount": 10
+    },
+    {
+      "id": "underbelly-combo-nachos-iced-tea",
+      "name": "Nachos + Iced Tea",
+      "itemIds": [
+        "underbelly-loaded-nachos",
+        "underbelly-iced-tea"
+      ],
+      "discount": 8
+    }
+  ]
+}

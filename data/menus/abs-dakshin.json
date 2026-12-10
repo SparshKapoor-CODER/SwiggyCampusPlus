@@ -1,0 +1,230 @@
+{
+  "outletId": "abs-dakshin",
+  "illustrative": true,
+  "note": "Illustrative menu and prices, not the real campus menu.",
+  "items": [
+    {
+      "id": "abs-dakshin-idli-2-pcs",
+      "name": "Idli (2 pcs)",
+      "category": "Tiffin",
+      "price": 40,
+      "diet": "veg",
+      "tags": [
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-medu-vada",
+      "name": "Medu Vada",
+      "category": "Tiffin",
+      "price": 40,
+      "diet": "veg",
+      "tags": [
+        "breakfast",
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-plain-dosa",
+      "name": "Plain Dosa",
+      "category": "Dosa",
+      "price": 50,
+      "diet": "veg",
+      "tags": [
+        "breakfast",
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-masala-dosa",
+      "name": "Masala Dosa",
+      "category": "Dosa",
+      "price": 70,
+      "diet": "veg",
+      "tags": [
+        "breakfast",
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-rava-dosa",
+      "name": "Rava Dosa",
+      "category": "Dosa",
+      "price": 65,
+      "diet": "veg",
+      "tags": [
+        "breakfast",
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-egg-dosa",
+      "name": "Egg Dosa",
+      "category": "Dosa",
+      "price": 75,
+      "diet": "eggetarian",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-onion-uttapam",
+      "name": "Onion Uttapam",
+      "category": "Dosa",
+      "price": 70,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-upma",
+      "name": "Upma",
+      "category": "Tiffin",
+      "price": 40,
+      "diet": "veg",
+      "tags": [
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-pongal",
+      "name": "Pongal",
+      "category": "Tiffin",
+      "price": 50,
+      "diet": "veg",
+      "tags": [
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-curd-rice",
+      "name": "Curd Rice",
+      "category": "Rice",
+      "price": 50,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-sambar-rice",
+      "name": "Sambar Rice",
+      "category": "Rice",
+      "price": 60,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-lemon-rice",
+      "name": "Lemon Rice",
+      "category": "Rice",
+      "price": 55,
+      "diet": "veg",
+      "tags": [
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-rasam-vada",
+      "name": "Rasam Vada",
+      "category": "Tiffin",
+      "price": 45,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-filter-coffee",
+      "name": "Filter Coffee",
+      "category": "Beverages",
+      "price": 25,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-masala-chai",
+      "name": "Masala Chai",
+      "category": "Beverages",
+      "price": 20,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-payasam",
+      "name": "Payasam",
+      "category": "Desserts",
+      "price": 40,
+      "diet": "veg",
+      "tags": [
+        "dessert"
+      ],
+      "available": true
+    },
+    {
+      "id": "abs-dakshin-mysore-pak",
+      "name": "Mysore Pak",
+      "category": "Desserts",
+      "price": 30,
+      "diet": "veg",
+      "tags": [
+        "dessert"
+      ],
+      "available": false
+    }
+  ],
+  "combos": [
+    {
+      "id": "abs-dakshin-combo-idli-vada-filter-coffee",
+      "name": "Idli + Vada + Filter Coffee",
+      "itemIds": [
+        "abs-dakshin-idli-2-pcs",
+        "abs-dakshin-medu-vada",
+        "abs-dakshin-filter-coffee"
+      ],
+      "discount": 10
+    },
+    {
+      "id": "abs-dakshin-combo-masala-dosa-filter-coffee",
+      "name": "Masala Dosa + Filter Coffee",
+      "itemIds": [
+        "abs-dakshin-masala-dosa",
+        "abs-dakshin-filter-coffee"
+      ],
+      "discount": 8
+    },
+    {
+      "id": "abs-dakshin-combo-pongal-filter-coffee",
+      "name": "Pongal + Filter Coffee",
+      "itemIds": [
+        "abs-dakshin-pongal",
+        "abs-dakshin-filter-coffee"
+      ],
+      "discount": 5
+    }
+  ]
+}

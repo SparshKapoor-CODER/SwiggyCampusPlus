@@ -1,0 +1,87 @@
+[
+  {
+    "regNo": "24BAI10017",
+    "name": "Sparsh",
+    "diet": "eggetarian",
+    "budget": {
+      "min": 100,
+      "max": 150
+    },
+    "birthday": null,
+    "favourites": [
+      "Masala Chai",
+      "Veg Sandwich"
+    ],
+    "consent": {
+      "personalisation": true,
+      "birthday": false,
+      "history": true
+    },
+    "dontShow": [],
+    "primaryOutlet": "bistro",
+    "demo": "owner"
+  },
+  {
+    "regNo": "24BCE10101",
+    "name": "Ananya Rao",
+    "diet": "veg",
+    "budget": {
+      "min": 60,
+      "max": 100
+    },
+    "birthday": "2006-12-15",
+    "favourites": [
+      "Masala Dosa",
+      "Filter Coffee"
+    ],
+    "consent": {
+      "personalisation": true,
+      "birthday": true,
+      "history": true
+    },
+    "dontShow": [],
+    "primaryOutlet": "abs-dakshin",
+    "demo": "fictional"
+  },
+  {
+    "regNo": "24BCS10102",
+    "name": "Rohan Verma",
+    "diet": "non-veg",
+    "budget": {
+      "min": 80,
+      "max": 150
+    },
+    "birthday": null,
+    "favourites": [
+      "Chicken Momos",
+      "Chicken Sandwich"
+    ],
+    "consent": {
+      "personalisation": true,
+      "birthday": false,
+      "history": true
+    },
+    "dontShow": [],
+    "primaryOutlet": "bistro",
+    "demo": "fictional"
+  },
+  {
+    "regNo": "24BEC10103",
+    "name": "Dev Malhotra",
+    "diet": "veg",
+    "budget": {
+      "min": 40,
+      "max": 80
+    },
+    "birthday": null,
+    "favourites": [],
+    "consent": {
+      "personalisation": false,
+      "birthday": false,
+      "history": false
+    },
+    "dontShow": [],
+    "primaryOutlet": "mayuri-cafe",
+    "demo": "fictional-no-consent"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "bistro",
+    "name": "Bistro",
+    "type": "Cafe and fast food",
+    "hours": {
+      "open": "08:00",
+      "close": "23:00"
+    },
+    "acceptsCelebrations": true,
+    "illustrative": true
+  },
+  {
+    "id": "mayuri-cafe",
+    "name": "Mayuri Cafe",
+    "type": "Tea, snacks and rolls",
+    "hours": {
+      "open": "07:00",
+      "close": "22:00"
+    },
+    "acceptsCelebrations": false,
+    "illustrative": true
+  },
+  {
+    "id": "underbelly",
+    "name": "Underbelly",
+    "type": "Pizza, pasta and shakes",
+    "hours": {
+      "open": "11:00",
+      "close": "00:00"
+    },
+    "acceptsCelebrations": true,
+    "illustrative": true
+  },
+  {
+    "id": "abs-dakshin",
+    "name": "AB's Dakshin",
+    "type": "South Indian",
+    "hours": {
+      "open": "07:30",
+      "close": "22:00"
+    },
+    "acceptsCelebrations": true,
+    "illustrative": true
+  },
+  {
+    "id": "mayuri-ab1",
+    "name": "Mayuri AB1",
+    "type": "Quick bites and drinks",
+    "hours": {
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "acceptsCelebrations": false,
+    "illustrative": true
+  }
+]

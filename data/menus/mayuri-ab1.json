@@ -1,0 +1,208 @@
+{
+  "outletId": "mayuri-ab1",
+  "illustrative": true,
+  "note": "Illustrative menu and prices, not the real campus menu.",
+  "items": [
+    {
+      "id": "mayuri-ab1-masala-chai",
+      "name": "Masala Chai",
+      "category": "Beverages",
+      "price": 15,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-coffee",
+      "name": "Coffee",
+      "category": "Beverages",
+      "price": 25,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-fresh-lime-soda",
+      "name": "Fresh Lime Soda",
+      "category": "Beverages",
+      "price": 30,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-soft-drink",
+      "name": "Soft Drink",
+      "category": "Beverages",
+      "price": 30,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-lassi",
+      "name": "Lassi",
+      "category": "Beverages",
+      "price": 40,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "dessert"
+      ],
+      "available": false
+    },
+    {
+      "id": "mayuri-ab1-veg-maggi",
+      "name": "Veg Maggi",
+      "category": "Snacks",
+      "price": 35,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-cheese-maggi",
+      "name": "Cheese Maggi",
+      "category": "Snacks",
+      "price": 50,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-egg-maggi",
+      "name": "Egg Maggi",
+      "category": "Snacks",
+      "price": 45,
+      "diet": "eggetarian",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-samosa",
+      "name": "Samosa",
+      "category": "Snacks",
+      "price": 15,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-veg-puff",
+      "name": "Veg Puff",
+      "category": "Snacks",
+      "price": 20,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-egg-puff",
+      "name": "Egg Puff",
+      "category": "Snacks",
+      "price": 25,
+      "diet": "eggetarian",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-chicken-puff",
+      "name": "Chicken Puff",
+      "category": "Snacks",
+      "price": 35,
+      "diet": "non-veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-veg-sandwich",
+      "name": "Veg Sandwich",
+      "category": "Sandwiches",
+      "price": 40,
+      "diet": "veg",
+      "tags": [
+        "breakfast",
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-ice-cream-cup",
+      "name": "Ice Cream Cup",
+      "category": "Desserts",
+      "price": 35,
+      "diet": "veg",
+      "tags": [
+        "dessert"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-ab1-cookies",
+      "name": "Cookies",
+      "category": "Desserts",
+      "price": 30,
+      "diet": "veg",
+      "tags": [
+        "dessert"
+      ],
+      "available": true
+    }
+  ],
+  "combos": [
+    {
+      "id": "mayuri-ab1-combo-chai-veg-puff",
+      "name": "Chai + Veg Puff",
+      "itemIds": [
+        "mayuri-ab1-masala-chai",
+        "mayuri-ab1-veg-puff"
+      ],
+      "discount": 3
+    },
+    {
+      "id": "mayuri-ab1-combo-maggi-soft-drink",
+      "name": "Maggi + Soft Drink",
+      "itemIds": [
+        "mayuri-ab1-veg-maggi",
+        "mayuri-ab1-soft-drink"
+      ],
+      "discount": 5
+    },
+    {
+      "id": "mayuri-ab1-combo-sandwich-lassi",
+      "name": "Sandwich + Lassi",
+      "itemIds": [
+        "mayuri-ab1-veg-sandwich",
+        "mayuri-ab1-lassi"
+      ],
+      "discount": 5
+    }
+  ]
+}

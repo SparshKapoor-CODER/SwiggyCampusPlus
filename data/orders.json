@@ -1,0 +1,2054 @@
+[
+  {
+    "id": "seed-24BAI10017-1",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-13T17:26:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-coffee",
+        "name": "Coffee",
+        "price": 30,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 110
+  },
+  {
+    "id": "seed-24BAI10017-2",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-20T17:47:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-grilled-cheese-sandwich",
+        "name": "Grilled Cheese Sandwich",
+        "price": 70,
+        "qty": 1
+      }
+    ],
+    "total": 70
+  },
+  {
+    "id": "seed-24BAI10017-3",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-21T18:29:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-burger",
+        "name": "Veg Burger",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 80
+  },
+  {
+    "id": "seed-24BAI10017-4",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-22T21:01:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-chocolate-shake",
+        "name": "Chocolate Shake",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 80
+  },
+  {
+    "id": "seed-24BAI10017-5",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-26T09:23:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 50
+  },
+  {
+    "id": "seed-24BAI10017-6",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-27T16:21:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-coffee",
+        "name": "Coffee",
+        "price": 30,
+        "qty": 1
+      }
+    ],
+    "total": 30
+  },
+  {
+    "id": "seed-24BAI10017-7",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-27T16:26:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-sandwich",
+        "name": "Egg Sandwich",
+        "price": 55,
+        "qty": 1
+      }
+    ],
+    "total": 55
+  },
+  {
+    "id": "seed-24BAI10017-8",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-31T17:59:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-egg-maggi",
+        "name": "Egg Maggi",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 65
+  },
+  {
+    "id": "seed-24BAI10017-9",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-02T16:43:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-momos",
+        "name": "Veg Momos",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-brownie",
+        "name": "Brownie",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 120
+  },
+  {
+    "id": "seed-24BAI10017-10",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-04T17:37:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-french-fries",
+        "name": "French Fries",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-egg-bhurji-pav",
+        "name": "Egg Bhurji Pav",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 110
+  },
+  {
+    "id": "seed-24BAI10017-11",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "mayuri-ab1",
+    "ts": "2026-11-05T16:33:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-ab1-egg-puff",
+        "name": "Egg Puff",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-ab1-cheese-maggi",
+        "name": "Cheese Maggi",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 75
+  },
+  {
+    "id": "seed-24BAI10017-12",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-07T18:42:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-maggi",
+        "name": "Veg Maggi",
+        "price": 40,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-egg-maggi",
+        "name": "Egg Maggi",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 90
+  },
+  {
+    "id": "seed-24BAI10017-13",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-09T16:04:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 15
+  },
+  {
+    "id": "seed-24BAI10017-14",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-10T18:36:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 15
+  },
+  {
+    "id": "seed-24BAI10017-15",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-11T18:34:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-brownie",
+        "name": "Brownie",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-grilled-cheese-sandwich",
+        "name": "Grilled Cheese Sandwich",
+        "price": 70,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 180
+  },
+  {
+    "id": "seed-24BAI10017-16",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-11T20:07:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-grilled-cheese-sandwich",
+        "name": "Grilled Cheese Sandwich",
+        "price": 70,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-french-fries",
+        "name": "French Fries",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 120
+  },
+  {
+    "id": "seed-24BAI10017-17",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-13T17:23:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chocolate-shake",
+        "name": "Chocolate Shake",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 155
+  },
+  {
+    "id": "seed-24BAI10017-18",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-15T16:10:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-maggi",
+        "name": "Egg Maggi",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 115
+  },
+  {
+    "id": "seed-24BAI10017-19",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-15T16:34:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 50
+  },
+  {
+    "id": "seed-24BAI10017-20",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-18T17:59:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-momos",
+        "name": "Veg Momos",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 80
+  },
+  {
+    "id": "seed-24BAI10017-21",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-19T09:09:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-rasam-vada",
+        "name": "Rasam Vada",
+        "price": 45,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-lemon-rice",
+        "name": "Lemon Rice",
+        "price": 55,
+        "qty": 1
+      }
+    ],
+    "total": 100
+  },
+  {
+    "id": "seed-24BAI10017-22",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-20T16:35:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 50
+  },
+  {
+    "id": "seed-24BAI10017-23",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-22T18:11:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 110
+  },
+  {
+    "id": "seed-24BAI10017-24",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "underbelly",
+    "ts": "2026-11-23T18:53:00.000Z",
+    "items": [
+      {
+        "itemId": "underbelly-oreo-shake",
+        "name": "Oreo Shake",
+        "price": 90,
+        "qty": 1
+      },
+      {
+        "itemId": "underbelly-garlic-bread",
+        "name": "Garlic Bread",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 150
+  },
+  {
+    "id": "seed-24BAI10017-25",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-24T16:45:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 95
+  },
+  {
+    "id": "seed-24BAI10017-26",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-27T16:36:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 110
+  },
+  {
+    "id": "seed-24BAI10017-27",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-01T17:09:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-lemon-iced-tea",
+        "name": "Lemon Iced Tea",
+        "price": 40,
+        "qty": 1
+      }
+    ],
+    "total": 40
+  },
+  {
+    "id": "seed-24BAI10017-28",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-01T19:28:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-maggi",
+        "name": "Egg Maggi",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 70
+  },
+  {
+    "id": "seed-24BAI10017-29",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-03T13:17:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 20
+  },
+  {
+    "id": "seed-24BAI10017-30",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-09T17:52:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 70
+  },
+  {
+    "id": "seed-24BAI10017-31",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-10T17:47:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-burger",
+        "name": "Veg Burger",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 110
+  },
+  {
+    "id": "seed-24BAI10017-32",
+    "regNo": "24BAI10017",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-10T19:36:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-sandwich",
+        "name": "Egg Sandwich",
+        "price": 55,
+        "qty": 1
+      }
+    ],
+    "total": 55
+  },
+  {
+    "id": "seed-24BCE10101-1",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-10-12T18:23:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-masala-dosa",
+        "name": "Masala Dosa",
+        "price": 70,
+        "qty": 1
+      }
+    ],
+    "total": 70
+  },
+  {
+    "id": "seed-24BCE10101-2",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-10-14T17:31:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-lemon-rice",
+        "name": "Lemon Rice",
+        "price": 55,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-payasam",
+        "name": "Payasam",
+        "price": 40,
+        "qty": 1
+      }
+    ],
+    "total": 95
+  },
+  {
+    "id": "seed-24BCE10101-3",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-10-15T18:14:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-rasam-vada",
+        "name": "Rasam Vada",
+        "price": 45,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-masala-dosa",
+        "name": "Masala Dosa",
+        "price": 70,
+        "qty": 1
+      }
+    ],
+    "total": 115
+  },
+  {
+    "id": "seed-24BCE10101-4",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-10-17T11:30:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-rasam-vada",
+        "name": "Rasam Vada",
+        "price": 45,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-masala-dosa",
+        "name": "Masala Dosa",
+        "price": 70,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 135
+  },
+  {
+    "id": "seed-24BCE10101-5",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-10-17T17:31:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-filter-coffee",
+        "name": "Filter Coffee",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-rava-dosa",
+        "name": "Rava Dosa",
+        "price": 65,
+        "qty": 1
+      }
+    ],
+    "total": 90
+  },
+  {
+    "id": "seed-24BCE10101-6",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-10-24T19:04:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-medu-vada",
+        "name": "Medu Vada",
+        "price": 40,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-rava-dosa",
+        "name": "Rava Dosa",
+        "price": 65,
+        "qty": 1
+      }
+    ],
+    "total": 105
+  },
+  {
+    "id": "seed-24BCE10101-7",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-10-31T16:30:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-masala-dosa",
+        "name": "Masala Dosa",
+        "price": 70,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-lemon-rice",
+        "name": "Lemon Rice",
+        "price": 55,
+        "qty": 1
+      }
+    ],
+    "total": 125
+  },
+  {
+    "id": "seed-24BCE10101-8",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-05T18:10:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-masala-dosa",
+        "name": "Masala Dosa",
+        "price": 70,
+        "qty": 1
+      }
+    ],
+    "total": 70
+  },
+  {
+    "id": "seed-24BCE10101-9",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "mayuri-ab1",
+    "ts": "2026-11-07T16:16:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-ab1-veg-puff",
+        "name": "Veg Puff",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-ab1-veg-maggi",
+        "name": "Veg Maggi",
+        "price": 35,
+        "qty": 1
+      }
+    ],
+    "total": 55
+  },
+  {
+    "id": "seed-24BCE10101-10",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-09T21:45:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-masala-dosa",
+        "name": "Masala Dosa",
+        "price": 70,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-sambar-rice",
+        "name": "Sambar Rice",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 130
+  },
+  {
+    "id": "seed-24BCE10101-11",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-15T17:37:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-idli-2-pcs",
+        "name": "Idli (2 pcs)",
+        "price": 40,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-filter-coffee",
+        "name": "Filter Coffee",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-masala-dosa",
+        "name": "Masala Dosa",
+        "price": 70,
+        "qty": 1
+      }
+    ],
+    "total": 135
+  },
+  {
+    "id": "seed-24BCE10101-12",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-16T18:49:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-payasam",
+        "name": "Payasam",
+        "price": 40,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-filter-coffee",
+        "name": "Filter Coffee",
+        "price": 25,
+        "qty": 1
+      }
+    ],
+    "total": 85
+  },
+  {
+    "id": "seed-24BCE10101-13",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-17T17:50:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-brownie",
+        "name": "Brownie",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-burger",
+        "name": "Veg Burger",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-coffee",
+        "name": "Coffee",
+        "price": 30,
+        "qty": 1
+      }
+    ],
+    "total": 150
+  },
+  {
+    "id": "seed-24BCE10101-14",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-17T19:46:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-rasam-vada",
+        "name": "Rasam Vada",
+        "price": 45,
+        "qty": 1
+      }
+    ],
+    "total": 45
+  },
+  {
+    "id": "seed-24BCE10101-15",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-18T16:08:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-filter-coffee",
+        "name": "Filter Coffee",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-curd-rice",
+        "name": "Curd Rice",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 75
+  },
+  {
+    "id": "seed-24BCE10101-16",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "underbelly",
+    "ts": "2026-11-21T17:01:00.000Z",
+    "items": [
+      {
+        "itemId": "underbelly-penne-alfredo",
+        "name": "Penne Alfredo",
+        "price": 110,
+        "qty": 1
+      }
+    ],
+    "total": 110
+  },
+  {
+    "id": "seed-24BCE10101-17",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-23T17:50:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-filter-coffee",
+        "name": "Filter Coffee",
+        "price": 25,
+        "qty": 1
+      }
+    ],
+    "total": 25
+  },
+  {
+    "id": "seed-24BCE10101-18",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-26T16:27:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-filter-coffee",
+        "name": "Filter Coffee",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-curd-rice",
+        "name": "Curd Rice",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 75
+  },
+  {
+    "id": "seed-24BCE10101-19",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-29T18:05:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-pongal",
+        "name": "Pongal",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 50
+  },
+  {
+    "id": "seed-24BCE10101-20",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-12-01T18:39:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-lemon-rice",
+        "name": "Lemon Rice",
+        "price": 55,
+        "qty": 1
+      }
+    ],
+    "total": 55
+  },
+  {
+    "id": "seed-24BCE10101-21",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-03T16:34:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-grilled-cheese-sandwich",
+        "name": "Grilled Cheese Sandwich",
+        "price": 70,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-coffee",
+        "name": "Coffee",
+        "price": 30,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 150
+  },
+  {
+    "id": "seed-24BCE10101-22",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-12-07T16:26:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-filter-coffee",
+        "name": "Filter Coffee",
+        "price": 25,
+        "qty": 1
+      }
+    ],
+    "total": 25
+  },
+  {
+    "id": "seed-24BCE10101-23",
+    "regNo": "24BCE10101",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-08T18:39:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-burger",
+        "name": "Veg Burger",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 60
+  },
+  {
+    "id": "seed-24BCS10102-1",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-14T17:25:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-chicken-sandwich",
+        "name": "Chicken Sandwich",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 80
+  },
+  {
+    "id": "seed-24BCS10102-2",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-15T18:43:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-lemon-iced-tea",
+        "name": "Lemon Iced Tea",
+        "price": 40,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 100
+  },
+  {
+    "id": "seed-24BCS10102-3",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-18T15:20:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-sandwich",
+        "name": "Egg Sandwich",
+        "price": 55,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chocolate-shake",
+        "name": "Chocolate Shake",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 135
+  },
+  {
+    "id": "seed-24BCS10102-4",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-24T17:07:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-maggi",
+        "name": "Egg Maggi",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 50
+  },
+  {
+    "id": "seed-24BCS10102-5",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-30T17:37:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-bhurji-pav",
+        "name": "Egg Bhurji Pav",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chicken-momos",
+        "name": "Chicken Momos",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 140
+  },
+  {
+    "id": "seed-24BCS10102-6",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-10-30T17:53:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-momos",
+        "name": "Veg Momos",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 60
+  },
+  {
+    "id": "seed-24BCS10102-7",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "abs-dakshin",
+    "ts": "2026-11-01T12:13:00.000Z",
+    "items": [
+      {
+        "itemId": "abs-dakshin-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "abs-dakshin-lemon-rice",
+        "name": "Lemon Rice",
+        "price": 55,
+        "qty": 1
+      }
+    ],
+    "total": 75
+  },
+  {
+    "id": "seed-24BCS10102-8",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-01T16:09:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-burger",
+        "name": "Veg Burger",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-maggi",
+        "name": "Veg Maggi",
+        "price": 40,
+        "qty": 1
+      }
+    ],
+    "total": 100
+  },
+  {
+    "id": "seed-24BCS10102-9",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-13T16:47:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-momos",
+        "name": "Veg Momos",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 120
+  },
+  {
+    "id": "seed-24BCS10102-10",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-17T16:51:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-sandwich",
+        "name": "Egg Sandwich",
+        "price": 55,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chicken-sandwich",
+        "name": "Chicken Sandwich",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 135
+  },
+  {
+    "id": "seed-24BCS10102-11",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-19T18:23:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-egg-sandwich",
+        "name": "Egg Sandwich",
+        "price": 55,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-french-fries",
+        "name": "French Fries",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 105
+  },
+  {
+    "id": "seed-24BCS10102-12",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-20T17:59:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-grilled-cheese-sandwich",
+        "name": "Grilled Cheese Sandwich",
+        "price": 70,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chicken-momos",
+        "name": "Chicken Momos",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 150
+  },
+  {
+    "id": "seed-24BCS10102-13",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-23T16:06:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-burger",
+        "name": "Veg Burger",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-masala-chai",
+        "name": "Masala Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 80
+  },
+  {
+    "id": "seed-24BCS10102-14",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-26T12:42:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-momos",
+        "name": "Veg Momos",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-egg-maggi",
+        "name": "Egg Maggi",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-egg-sandwich",
+        "name": "Egg Sandwich",
+        "price": 55,
+        "qty": 1
+      }
+    ],
+    "total": 165
+  },
+  {
+    "id": "seed-24BCS10102-15",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-27T18:19:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-chocolate-shake",
+        "name": "Chocolate Shake",
+        "price": 80,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chicken-momos",
+        "name": "Chicken Momos",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 160
+  },
+  {
+    "id": "seed-24BCS10102-16",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-28T18:52:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-chicken-sandwich",
+        "name": "Chicken Sandwich",
+        "price": 80,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 140
+  },
+  {
+    "id": "seed-24BCS10102-17",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-11-29T11:45:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-french-fries",
+        "name": "French Fries",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 50
+  },
+  {
+    "id": "seed-24BCS10102-18",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-02T16:03:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-chicken-burger",
+        "name": "Chicken Burger",
+        "price": 90,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chicken-sandwich",
+        "name": "Chicken Sandwich",
+        "price": 80,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chicken-momos",
+        "name": "Chicken Momos",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 250
+  },
+  {
+    "id": "seed-24BCS10102-19",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-03T18:12:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-coffee",
+        "name": "Coffee",
+        "price": 30,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 90
+  },
+  {
+    "id": "seed-24BCS10102-20",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-12-09T12:55:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-veg-roll",
+        "name": "Veg Roll",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 65
+  },
+  {
+    "id": "seed-24BCS10102-21",
+    "regNo": "24BCS10102",
+    "status": "completed",
+    "outletId": "bistro",
+    "ts": "2026-12-10T17:27:00.000Z",
+    "items": [
+      {
+        "itemId": "bistro-veg-maggi",
+        "name": "Veg Maggi",
+        "price": 40,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-veg-burger",
+        "name": "Veg Burger",
+        "price": 60,
+        "qty": 1
+      },
+      {
+        "itemId": "bistro-chicken-momos",
+        "name": "Chicken Momos",
+        "price": 80,
+        "qty": 1
+      }
+    ],
+    "total": 180
+  },
+  {
+    "id": "seed-24BEC10103-1",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-10-16T17:19:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-jalebi",
+        "name": "Jalebi",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-paneer-paratha",
+        "name": "Paneer Paratha",
+        "price": 60,
+        "qty": 1
+      }
+    ],
+    "total": 85
+  },
+  {
+    "id": "seed-24BEC10103-2",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-10-16T21:05:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-adrak-chai",
+        "name": "Adrak Chai",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-poha",
+        "name": "Poha",
+        "price": 30,
+        "qty": 1
+      }
+    ],
+    "total": 50
+  },
+  {
+    "id": "seed-24BEC10103-3",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-10-22T16:57:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-coffee",
+        "name": "Coffee",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-bread-pakora",
+        "name": "Bread Pakora",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 45
+  },
+  {
+    "id": "seed-24BEC10103-4",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-10-23T18:55:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-masala-chai",
+        "name": "Masala Chai",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 15
+  },
+  {
+    "id": "seed-24BEC10103-5",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-10-29T18:42:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-poha",
+        "name": "Poha",
+        "price": 30,
+        "qty": 1
+      }
+    ],
+    "total": 45
+  },
+  {
+    "id": "seed-24BEC10103-6",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-10-30T21:45:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-gulab-jamun",
+        "name": "Gulab Jamun",
+        "price": 30,
+        "qty": 1
+      }
+    ],
+    "total": 30
+  },
+  {
+    "id": "seed-24BEC10103-7",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-11-01T09:56:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-bread-pakora",
+        "name": "Bread Pakora",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-veg-roll",
+        "name": "Veg Roll",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 85
+  },
+  {
+    "id": "seed-24BEC10103-8",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-11-01T18:24:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-coffee",
+        "name": "Coffee",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-aloo-paratha",
+        "name": "Aloo Paratha",
+        "price": 45,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 85
+  },
+  {
+    "id": "seed-24BEC10103-9",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-11-10T18:41:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-kachori",
+        "name": "Kachori",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 20
+  },
+  {
+    "id": "seed-24BEC10103-10",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-11-12T09:54:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-samosa",
+        "name": "Samosa",
+        "price": 15,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-veg-roll",
+        "name": "Veg Roll",
+        "price": 50,
+        "qty": 1
+      }
+    ],
+    "total": 65
+  },
+  {
+    "id": "seed-24BEC10103-11",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-ab1",
+    "ts": "2026-11-15T18:56:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-ab1-fresh-lime-soda",
+        "name": "Fresh Lime Soda",
+        "price": 30,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-ab1-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 40,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-ab1-lassi",
+        "name": "Lassi",
+        "price": 40,
+        "qty": 1
+      }
+    ],
+    "total": 110
+  },
+  {
+    "id": "seed-24BEC10103-12",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-11-23T14:35:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-masala-chai",
+        "name": "Masala Chai",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 15
+  },
+  {
+    "id": "seed-24BEC10103-13",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-11-23T15:24:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-veg-roll",
+        "name": "Veg Roll",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-adrak-chai",
+        "name": "Adrak Chai",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 45,
+        "qty": 1
+      }
+    ],
+    "total": 115
+  },
+  {
+    "id": "seed-24BEC10103-14",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-ab1",
+    "ts": "2026-11-26T17:35:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-ab1-cookies",
+        "name": "Cookies",
+        "price": 30,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-ab1-veg-maggi",
+        "name": "Veg Maggi",
+        "price": 35,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-ab1-masala-chai",
+        "name": "Masala Chai",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 80
+  },
+  {
+    "id": "seed-24BEC10103-15",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-12-01T10:58:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-cold-coffee",
+        "name": "Cold Coffee",
+        "price": 55,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-kachori",
+        "name": "Kachori",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-coffee",
+        "name": "Coffee",
+        "price": 25,
+        "qty": 1
+      }
+    ],
+    "total": 100
+  },
+  {
+    "id": "seed-24BEC10103-16",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-12-02T16:08:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-veg-sandwich",
+        "name": "Veg Sandwich",
+        "price": 45,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-kachori",
+        "name": "Kachori",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 65
+  },
+  {
+    "id": "seed-24BEC10103-17",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-12-02T16:36:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-kachori",
+        "name": "Kachori",
+        "price": 20,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-adrak-chai",
+        "name": "Adrak Chai",
+        "price": 20,
+        "qty": 1
+      }
+    ],
+    "total": 40
+  },
+  {
+    "id": "seed-24BEC10103-18",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-12-04T16:48:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-aloo-paratha",
+        "name": "Aloo Paratha",
+        "price": 45,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-veg-roll",
+        "name": "Veg Roll",
+        "price": 50,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-coffee",
+        "name": "Coffee",
+        "price": 25,
+        "qty": 1
+      }
+    ],
+    "total": 120
+  },
+  {
+    "id": "seed-24BEC10103-19",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-12-06T17:44:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-coffee",
+        "name": "Coffee",
+        "price": 25,
+        "qty": 1
+      },
+      {
+        "itemId": "mayuri-cafe-masala-chai",
+        "name": "Masala Chai",
+        "price": 15,
+        "qty": 1
+      }
+    ],
+    "total": 40
+  },
+  {
+    "id": "seed-24BEC10103-20",
+    "regNo": "24BEC10103",
+    "status": "completed",
+    "outletId": "mayuri-cafe",
+    "ts": "2026-12-09T16:01:00.000Z",
+    "items": [
+      {
+        "itemId": "mayuri-cafe-gulab-jamun",
+        "name": "Gulab Jamun",
+        "price": 30,
+        "qty": 1
+      }
+    ],
+    "total": 30
+  }
+]

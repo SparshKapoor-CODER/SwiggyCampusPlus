@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-white text-charcoal antialiased; }
+
+@media print {
+  .no-print { display: none !important; }
+  body[data-print='kot'] #slip-bill, body[data-print='bill'] #slip-kot { display: none !important; }
+}

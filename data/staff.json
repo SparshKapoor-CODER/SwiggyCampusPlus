@@ -1,0 +1,26 @@
+[
+  {
+    "staffId": "cashier-bistro",
+    "name": "Bistro Cashier",
+    "role": "cashier",
+    "outletId": "bistro",
+    "salt": "seed-salt-cb",
+    "hash": "41020417df0ae1d0ac39a3a6065d995c77d87ed332f9d26902560960e6636dda"
+  },
+  {
+    "staffId": "merchant-bistro",
+    "name": "Bistro Manager",
+    "role": "merchant",
+    "outletId": "bistro",
+    "salt": "seed-salt-mb",
+    "hash": "4555bbdbb09f3d20e27ba29f11d2d4b84c11475337e3d2d7047b2b251b0b2d61"
+  },
+  {
+    "staffId": "cashier-underbelly",
+    "name": "Underbelly Cashier",
+    "role": "cashier",
+    "outletId": "underbelly",
+    "salt": "seed-salt-cu",
+    "hash": "bb275f15755a7fa2cefc68d759d13aa9d667d0234ee19816ca598bf5f7ff51cb"
+  }
+]

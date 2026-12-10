@@ -1,0 +1,253 @@
+{
+  "outletId": "mayuri-cafe",
+  "illustrative": true,
+  "note": "Illustrative menu and prices, not the real campus menu.",
+  "items": [
+    {
+      "id": "mayuri-cafe-masala-chai",
+      "name": "Masala Chai",
+      "category": "Beverages",
+      "price": 15,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-adrak-chai",
+      "name": "Adrak Chai",
+      "category": "Beverages",
+      "price": 20,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-coffee",
+      "name": "Coffee",
+      "category": "Beverages",
+      "price": 25,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-cold-coffee",
+      "name": "Cold Coffee",
+      "category": "Beverages",
+      "price": 55,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-samosa",
+      "name": "Samosa",
+      "category": "Snacks",
+      "price": 15,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-kachori",
+      "name": "Kachori",
+      "category": "Snacks",
+      "price": 20,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-bread-pakora",
+      "name": "Bread Pakora",
+      "category": "Snacks",
+      "price": 20,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-poha",
+      "name": "Poha",
+      "category": "Meals",
+      "price": 30,
+      "diet": "veg",
+      "tags": [
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-aloo-paratha",
+      "name": "Aloo Paratha",
+      "category": "Meals",
+      "price": 45,
+      "diet": "veg",
+      "tags": [
+        "breakfast",
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-paneer-paratha",
+      "name": "Paneer Paratha",
+      "category": "Meals",
+      "price": 60,
+      "diet": "veg",
+      "tags": [
+        "breakfast",
+        "meal"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-egg-omelette",
+      "name": "Egg Omelette",
+      "category": "Meals",
+      "price": 35,
+      "diet": "eggetarian",
+      "tags": [
+        "breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-bread-omelette",
+      "name": "Bread Omelette",
+      "category": "Meals",
+      "price": 40,
+      "diet": "eggetarian",
+      "tags": [
+        "breakfast",
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-veg-sandwich",
+      "name": "Veg Sandwich",
+      "category": "Sandwiches",
+      "price": 45,
+      "diet": "veg",
+      "tags": [
+        "chai-snack"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-veg-roll",
+      "name": "Veg Roll",
+      "category": "Rolls",
+      "price": 50,
+      "diet": "veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-egg-roll",
+      "name": "Egg Roll",
+      "category": "Rolls",
+      "price": 55,
+      "diet": "eggetarian",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-chicken-roll",
+      "name": "Chicken Roll",
+      "category": "Rolls",
+      "price": 70,
+      "diet": "non-veg",
+      "tags": [
+        "chai-snack",
+        "late-night"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-gulab-jamun",
+      "name": "Gulab Jamun",
+      "category": "Desserts",
+      "price": 30,
+      "diet": "veg",
+      "tags": [
+        "dessert"
+      ],
+      "available": true
+    },
+    {
+      "id": "mayuri-cafe-jalebi",
+      "name": "Jalebi",
+      "category": "Desserts",
+      "price": 25,
+      "diet": "veg",
+      "tags": [
+        "dessert"
+      ],
+      "available": false
+    }
+  ],
+  "combos": [
+    {
+      "id": "mayuri-cafe-combo-chai-samosa",
+      "name": "Chai + Samosa",
+      "itemIds": [
+        "mayuri-cafe-masala-chai",
+        "mayuri-cafe-samosa"
+      ],
+      "discount": 3
+    },
+    {
+      "id": "mayuri-cafe-combo-chai-bread-pakora",
+      "name": "Chai + Bread Pakora",
+      "itemIds": [
+        "mayuri-cafe-masala-chai",
+        "mayuri-cafe-bread-pakora"
+      ],
+      "discount": 3
+    },
+    {
+      "id": "mayuri-cafe-combo-poha-chai",
+      "name": "Poha + Chai",
+      "itemIds": [
+        "mayuri-cafe-poha",
+        "mayuri-cafe-masala-chai"
+      ],
+      "discount": 5
+    },
+    {
+      "id": "mayuri-cafe-combo-paratha-chai",
+      "name": "Paratha + Chai",
+      "itemIds": [
+        "mayuri-cafe-aloo-paratha",
+        "mayuri-cafe-masala-chai"
+      ],
+      "discount": 5
+    }
+  ]
+}
