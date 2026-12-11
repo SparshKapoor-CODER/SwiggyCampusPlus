@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phases A to E confirmed; Phase F slices 1 and 2 confirmed on the phone)
+# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phases A to E confirmed; Phase F slices 1 and 2, F2 and the menu and cart confirmed on the phone; slice 3 and the collected step written)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -24,10 +24,10 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 ### Milestone 5: Merchant dashboard (done 10 Dec, confirmed working by the owner)
 - New `server/src/merchant.js`: `GET /api/merchant/summary` and `POST /api/merchant/orders/:orderId/status`, registered from `index.js` with `registerMerchantRoutes(app)`.
 - Outlet scoping: a merchant only sees their own outlet (merchant-bistro sees Bistro only).
-- Today (IST) sales, order count, average bill, repeat-student count (count only, no identities). Live order list from today's KOTs with status buttons. Status can only move forward one step (new, preparing, ready), otherwise 409.
+- Today (IST) sales, order count, average bill, repeat-student count (count only, no identities). Live order list from today's KOTs with status buttons. Status can only move forward one step (new, preparing, ready; `collected` was added later the same week, see Phase F continued), otherwise 409.
 - Busiest-hours chart, top-items chart (recharts), Business impact panel (GMV, commission, variable cost, contribution, celebration calculator) driven by `config/economics.js`, captioned "Illustrative assumptions, not actual Swiggy rates". Page polls every 3 seconds.
 - `client/src/pages/Merchant.jsx` rewritten; `api.js` gained `merchantSummary` and `merchantSetStatus`.
-- Aggregation (`buildSummary`) was tested with made-up data; there is no automated test for the routes yet.
+- Aggregation (`buildSummary`) was tested with made-up data. `server/tests/merchant.test.js` (7 tests of the summary) was added 11 Dec; there are still no route tests for the merchant status route apart from the ones in `collected.test.js`.
 - Left out on purpose: booking requests (Accept/Decline) and celebrations-per-week chart, because bookings arrive with milestone 7.
 
 ### Phase A: Neon storage and fixes (done and confirmed on the owner's machine, 10 Dec)
@@ -101,12 +101,36 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
   - Order screen: refreshes every 3 seconds. "Show my counter code" shows the registration number, a 6-digit code and a QR, valid 2 minutes. It shows the cashier's changes and totals, then a UPI request with Pay and Decline (simulated), then the token number, kitchen status and bill number. Cancel order works until payment. If the student leaves the order screen, an "order waiting" card on the Order tab brings them back.
   - My data tab: the Data Centre, read-only for now.
 - Tested by the owner with the cashier screen at `http://localhost:5173/pos` (scan, edit, confirm, UPI request, pay). Owner reported on 11 Dec: all works fine, some changes wanted (list to follow). The decision point set for 15 Dec (login, order and counter QR on the phone) was therefore met on 11 Dec.
-- No server change in Phase F. The Flutter source files were not compiled in the assistant's sandbox; they were built and run on the owner's machine.
-- Requested 11 Dec (F2, not built yet): the student sees the current order status until the order is delivered, in student words: Pending, Preparing, Done (it's hot). Slice 2 already shows a kitchen status after payment on the order screen; F2 adds the three plain labels and a status card on the Order tab that stays while the order is open. Server statuses today are `new`, `preparing`, `ready` (merchant moves them forward one step). There is no state after `ready` yet, so "delivered" needs an owner decision (see Next.md section 5).
-- Not done in Phase F yet: Data Centre controls in the app (consent toggles, pause or delete history, edit diet and budget), "My orders" list, menu and cart (single items, not only combos), and the changes the owner has asked for.
+- No server change in slices 1 and 2 (the collected step later changed `tickets.js` and `merchant.js`). The Flutter source files were not compiled in the assistant's sandbox; they were built and run on the owner's machine.
+- Requested 11 Dec (F2): the student sees the current order status until the order is collected, in student words: Pending, Preparing, Done (it's hot). Built and confirmed the same day; see "Phase F continued" below. The step after `ready` was decided as `collected`.
+- Not done at the end of slices 1 and 2 (now built, see below): Data Centre controls, "My orders", menu and cart, F2 and the collected step.
+
+### Phase F continued (11 Dec): F2, slice 3, menu and cart, collected step
+- **F2 live order status (built; owner: "all is working" on the phone).** First check: no server change needed. The ticket's `orderStatus` is read live from the KOT and the merchant status route changes that same KOT; the student's ticket list is newest first and carries `orderStatus`, `token` and `createdAt`. Files: `common.dart` (new `OrderStatusCard`: the word, a 3-step bar and the token), `order_screen.dart`, `ticket_screen.dart`.
+  - Words: Pending (`new`), Preparing (`preparing`), "Done, it's hot" (`ready`, green, "Collect it from the counter"). The status always comes from the server; the app never advances it.
+  - Order tab: finds today's paid order that is still new, preparing or ready and shows the card at the top; tapping it opens the bill. Polls every 3 seconds only while an order is live or being prepared. It reads the ticket, not the orders list, so it also works without history consent. The ticket screen shows the same card in place of the old "Being prepared" line.
+- **Slice 3: Data Centre controls and "My orders" (written; in use on the phone, not individually confirmed).** Changed `api.dart`, `data_screen.dart`, `home_screen.dart`; new `orders_screen.dart`. No server change, no new dependency.
+  - My data: switches for personalised suggestions, birthday sharing and order history (history off = paused). Tap Diet, Budget band or Birthday to edit; birthday can be removed. "Not for me" rows: tap and pick an item to show it again. "Delete my order history" asks for confirmation, then the server detaches orders and closed tickets and keeps any open ticket. Every change reloads from the server, which validates it.
+  - My orders (third tab): tickets newest first with outlet, date, items, total, and token plus kitchen status for paid orders; tap opens the bill. Uses the existing tickets list, so the server cap of 20 applies. After "Delete my order history" closed orders disappear, matching the server.
+  - The Order tab stays alive so its polling keeps running; My orders and My data reload each time they are opened.
+  - Not done: favourites picker (needs menu item names; the menu route was not known then and is now `GET /api/menu/:outletId`).
+- **Browse full menu with cart (built; confirmed on the phone: "works perfectly now").** Owner request: show the full menu so a student can try something new. New `menu_screen.dart`; updated `order_screen.dart` and `api.dart`. Reached from the Order tab after choosing an outlet.
+  - Items grouped by category with a green, yellow or red dot for veg, eggetarian or non-veg. Out-of-stock items are greyed and show "Not available now". A diet filter switch (on by default) hides items that do not fit the declared diet; switching it off shows everything.
+  - Cart: Add, plus and minus, up to 10 of each. The bottom bar shows the item count and a rough total before tax; the final total is set at the counter. "Order at counter" creates the same kind of ticket as a combo, so counter code, UPI, token and status card all work as before. The server re-prices, re-checks diet and stock, and refuses if the student already has an open order.
+  - Bug found: the Menu screen showed an error because `api.dart` called a guessed path, `/api/outlets/<id>/menu`. `Select-String` on `index.js` showed the real route, `GET /api/menu/:outletId` (line 40, uses `menuResponse`, which includes out-of-stock marks). Fixed in `menu()` in `api.dart`; the response shape `{ data: { items } }` already matched.
+- **"Got it" came back after every restart.** The first fix stored dismissed order ids in the phone's secure storage (kept the last 30). The owner reported the same issue, and suggested a collected step on the merchant side. The collected-step version was meant to remove the phone-only storage, but the Dart files uploaded later (11 Dec) still contain it in `order_screen.dart`.
+- **Collected step (server and merchant page written and tested; the app side is not in the Dart files uploaded on 11 Dec).**
+  - `tickets.js`: new route `POST /api/student/tickets/:id/collected`. Works only for a paid ticket whose kitchen status is `ready`, otherwise 409 `not-ready` (preparing is not ready). Pressing it twice is harmless. Another student's ticket gives 404 `ticket-not-found`.
+  - `merchant.js`: `collected` is the last status after `ready`; the merchant moves one step at a time. First version removed collected orders from the live list; this was reversed once `Merchant.jsx` had been seen: collected orders stay in today's list. The summary gives `today.collected`, and the "open" count is only new and preparing.
+  - `client/src/pages/Merchant.jsx`: grey "collected" pill (row slightly faded), "Mark collected" button on a ready order (for a student who forgets), a Collected today stat box. `client/src/lib/api.js` needed no change because `merchantSetStatus` already sends any status.
+  - App (`api.dart`, `common.dart`, `order_screen.dart`, `ticket_screen.dart`), as intended: "Got it" on the green card calls the collected route; the ticket screen has "I have collected it" on a ready order and shows "Collected. Enjoy your meal!" afterwards; My orders shows "Collected". **Checked against the uploaded source: none of this is in those four files** (no collected call in `api.dart`, no `collected` word in `common.dart`, `order_screen.dart` still saves "Got it" in secure storage). Either the updated files were not copied into `mobile/lib`, or older copies were uploaded.
+  - Server files changed, so the server must be restarted.
+- **Tests added 11 Dec.** `server/tests/merchant.test.js`: 7 tests (status list order, collected stays in today's list, open count, collected count, yesterday not counted, no status counts as new, outlet scoping and no-outlet = all). `server/tests/collected.test.js`: 4 tests (refused without login, unpaid or not-ready; happy path with a double press; another student cannot collect; merchant one step at a time, cannot skip or go back, can mark collected). Target total 74 (63 + 7 + 4).
+  - First run: 74 tests, 71 passed, 3 failed, all in `collected.test.js`, all a 404 from the collected route (expected 401 for no login, a TypeError reading `error` of null, expected 200 for the student press after the merchant). The running server did not have the new route; `tickets.js` was supplied again. **Re-run (11 Dec): all tests pass (74 of 74).** That also confirms the collected route and the merchant step rules on the owner's machine.
+  - The test for another student's ticket accepts 403 or 404; the server returns 404, so it can be tightened.
 
 ## New ordering flow decided 10 Dec 2026
-Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C, the POS screen in Phase D and the student API in Phase E (all 11 Dec); the Flutter app (Phase F) has slices 1 and 2 (login, then the order flow) working on the phone as of 11 Dec.
+Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C, the POS screen in Phase D and the student API in Phase E (all 11 Dec); the Flutter app (Phase F) has slices 1 and 2 (login, then the order flow), the F2 status card and the full menu with cart working on the phone as of 11 Dec; the collected step passes its server tests (74 of 74) but is not yet tried by hand on the phone; slice 3 is written and in use.
 
 ## Direction change decided 10 Dec 2026
 - Students leave the website. The web app keeps only `/pos` (cashier) and `/merchant`.
@@ -126,7 +150,7 @@ Student orders in the app, shows a QR (or registration number plus counter code)
 Real issues found, in order of importance:
 1. **Seed order times are shifted.** FIXED and confirmed (Phase A).
 2. Two unmerged stub files are still in the repo: `client/src/merchant.routes.js` and `client/src/lib/api.merchant.additions.js`. They are not imported anywhere, but use different endpoint names and no outlet scoping. Delete them.
-3. No automated tests cover the merchant routes. Add `server/tests/merchant.test.js` as a separate file (the login rate-limit test in `auth.test.js` locks `merchant-bistro` for 60 seconds inside that process).
+3. Merchant tests: DONE 11 Dec. `server/tests/merchant.test.js` (7 tests of the summary) and `server/tests/collected.test.js` (4 tests including the merchant step rule) are separate files (the login rate-limit test in `auth.test.js` locks `merchant-bistro` for 60 seconds inside that process). `npm test` is 74 of 74 passing.
 4. `Pos.jsx` demo date used the UTC date. FIXED (IST). KOT numbering also fixed.
 5. (Still open after Phase D.) The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
 6. Server side FIXED in Phase E (consent, history delete, "Not for me", "Show cheaper"). The student screens for them are still to build in the Flutter app (Phase F).
@@ -138,8 +162,9 @@ Real issues found, in order of importance:
 12. Check `store.reset()` in your repo: the copy sent on 11 Dec had no `CAMPUS_NO_PERSIST` guard on the runtime-file delete, although Phase A was logged as fixed. The Phase C `store.js` has it.
 
 ## Not done yet
-- Phase F Flutter app, remaining: Data Centre controls (consent toggles, pause or delete history, edit diet and budget), "My orders", menu and cart (single items), F2 live order status for the student (Pending, Preparing, Done), and the owner's requested changes. Then polish and celebrations.
-- Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit; add `server/tests/merchant.test.js`.
+- Phase F Flutter app, remaining: the owner's other requested changes (list not yet received), the favourites picker, a phone test of slice 3 and the collected step, and fixes from testing. Then polish and celebrations.
+- Tests: `npm test` is 74 of 74 passing on the owner's machine (63 + 7 merchant + 4 collected).
+- Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit.
 - Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
 - Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).
 - Milestone 9: demo mode and polish, update README and CLAUDE.md.
