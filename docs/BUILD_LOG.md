@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phases A, B, C and D confirmed)
+# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phases A, B, C, D and E confirmed)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -76,8 +76,23 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 - Real ticket JSON (seen 11 Dec): `id, outletId, outletName, status, revision, items[{itemId,name,price,qty,amount}], pricing{subtotal,discount,appliedCombos,tax,taxLabel,total}, createdAt, expiresAt, confirmedAt, upi, token, orderStatus, bill, source`. Totals are under `pricing`. The first draft of Pos.jsx read them from the top level and was fixed after the owner pasted a real ticket.
 - Tested by hand with PowerShell acting as the student (demo login, `POST /api/student/tickets`) and the Bistro cashier at `/pos`. Owner reported the whole flow working. `npm test` is unaffected (server unchanged).
 
+### Phase E: student API (done and confirmed on the owner's machine, 11 Dec)
+- New `server/src/studentApi.js`, registered from `index.js` with `registerStudentApi(app)` (after `registerTicketRoutes`). No change to `store.js`, `tickets.js` or `combos.js`. No new dependency.
+- Routes (student token only; the token decides whose data, never a request parameter):
+  - `GET` / `PATCH /api/student/profile`: diet, budget {min,max}, birthday (YYYY-MM-DD or null), favourites (real item names, max 10), primaryOutlet. Validated whole, all or nothing. regNo, name, consent, dontShow and any other field are refused (400 `field-not-allowed`).
+  - `PATCH /api/student/consent`: personalisation, birthday, history (booleans only). A live ticket follows the new history choice.
+  - `POST /api/student/dont-show` and `/dont-show/remove`: "Not for me", matched by real item name (422 `item-unknown`), max 50.
+  - `POST /api/student/history/delete` with `{confirm:true}`: detaches the student's orders and closed tickets (regNo becomes null, same shape as a guest order). Live tickets stay.
+  - `GET /api/student/data-centre`: rows (value, why, control, consent switch) and the "No device profiling. Prices are the same for everyone." banner. Registration number masked.
+  - `POST /api/student/combos` `{outletId?, budget?, cheaper?}`: uses `menuFor`, so out-of-stock marks apply. Defaults to the primary outlet and the saved max budget. `cheaper:true` = 75% of the budget rounded down to Rs 5, minimum Rs 20 (409 `cannot-go-cheaper` at Rs 20 or less). No consent returns `{combos:[], noConsent:true}`.
+- `server/tests/studentApi.test.js`: 13 tests (login needed on every route, valid profile update, bad input refused with nothing changed, profile route cannot touch identity or consent, own record only, consent rules and live ticket follow, combos within budget and diet, no-consent gives no combos, cheaper budget, out-of-stock never offered, Not for me add and remove, history delete, Data Centre masking). `npm test` is 63 of 63 on the owner's machine (50 + 13). The 13 first passed against a stand-in project before the owner's run.
+- Checked by hand 11 Dec with PowerShell and the real emailed code: Data Centre returned; combos at Rs 100 gave a first combo of Rs 100 saving Rs 10; with `cheaper` the totals were Rs 70 (under the Rs 75 cap); Samosa added to and removed from Not for me. `adb devices` showed the phone and `adb reverse tcp:4000 tcp:4000` worked.
+- Not checked yet: opening `http://localhost:4000/api/health` in Chrome on the phone.
+- Heads up: history delete leaves the orders as guest orders so outlet sales stay correct; the merchant repeat-student count can drop after a delete. The merchant Reset button restores the seed orders.
+- Not done in Phase E: the student screens for all of this (Flutter, Phase F).
+
 ## New ordering flow decided 10 Dec 2026
-Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C and the POS screen in Phase D (both 11 Dec); the student API (Phase E) and the Flutter app (Phase F) are not built yet.
+Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C, the POS screen in Phase D and the student API in Phase E (all 11 Dec); the Flutter app (Phase F) is not built yet.
 
 ## Direction change decided 10 Dec 2026
 - Students leave the website. The web app keeps only `/pos` (cashier) and `/merchant`.
@@ -100,7 +115,7 @@ Real issues found, in order of importance:
 3. No automated tests cover the merchant routes. Add `server/tests/merchant.test.js` as a separate file (the login rate-limit test in `auth.test.js` locks `merchant-bistro` for 60 seconds inside that process).
 4. `Pos.jsx` demo date used the UTC date. FIXED (IST). KOT numbering also fixed.
 5. (Still open after Phase D.) The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
-6. Students currently have no way to change consent, pause or delete history, or mark "Not interested" / "Show cheaper" (CLAUDE.md sections 7.1 and 8.2). These are server and Flutter work in the next phase.
+6. Server side FIXED in Phase E (consent, history delete, "Not for me", "Show cheaper"). The student screens for them are still to build in the Flutter app (Phase F).
 7. Student login was a static simulated OTP (`123456`). Email OTP is done (Phase B). The old demo login stays until the 15 Dec check, then remove it.
 8. `combos.js`: combo ids are rank-based per request; favourites match by item name; combo hour uses server local time; `reasonsFor` has an unused parameter and combo objects carry an internal `now` field. Harmless, but note for cleanup.
 9. Only 3 staff accounts exist (2 cashiers, 1 merchant). Underbelly has a cashier but no merchant login.
@@ -109,8 +124,7 @@ Real issues found, in order of importance:
 12. Check `store.reset()` in your repo: the copy sent on 11 Dec had no `CAMPUS_NO_PERSIST` guard on the runtime-file delete, although Phase A was logged as fixed. The Phase C `store.js` has it.
 
 ## Not done yet
-- Phase E student API (next): see below. Needs `index.js` and `tickets.js` from the owner's repo to match route style.
-- Phase E scope: profile, consent, history pause/delete, "Not for me" / "Show cheaper", combos using `menuFor`, Data Centre. Then Phase F Flutter app.
+- Phase F Flutter app (next): create `mobile/` and add packages, then API client with secure token storage, email-code login, home with Data Centre data (15 Dec decision point), then combos, cart, counter QR, order status, UPI request, token and bill, orders, Data Centre screen.
 - Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit; add `server/tests/merchant.test.js`.
 - Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
 - Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).

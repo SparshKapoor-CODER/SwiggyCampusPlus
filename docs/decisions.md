@@ -51,3 +51,13 @@
 - The paid-ticket screen shows whatever the server returns (KOT, bill). A missing KOT is reported on screen rather than hidden.
 - KOT and bill slips show the token number when the order has one.
 - No new dependency in Phase D.
+- Phase E (11 Dec 2026): student profile, consent, Not for me, history delete, Data Centre and combos live in `server/src/studentApi.js`. Every route reads the student from the token.
+- Profile edits are validated as a whole (all or nothing). The profile route refuses regNo, name, consent, dontShow and any unknown field; consent changes only through the consent route (booleans only).
+- Favourites (max 10) and Not for me (max 50) accept only real menu item names, stored with the menu's spelling, matched by name across outlets. Birthday must be a real past date from 1980.
+- "Delete my history" detaches orders and closed tickets from the student (regNo set to null, the same shape as a guest order) instead of removing rows, so outlet sales stay correct. The merchant repeat-student count can drop. Live tickets are kept. It is a POST with `confirm: true`, not a DELETE, so every client can send the body.
+- Changing `consent.history` also updates `historyConsent` on the student's live tickets, so the end-of-day unlink follows the current choice.
+- "Show cheaper" is `cheaper: true` on the student combos route: 75% of the budget rounded down to Rs 5, minimum Rs 20. The budget is the student's own input; prices never depend on the student.
+- Student combos use `menuFor`, so outlet out-of-stock marks apply. With no personalisation consent the route returns no combos and uses no profile data.
+- Student write routes are limited to 30 per minute per student, combos to 30 per minute per student.
+- No new dependency in Phase E.
+- Phase F (planned, 11 Dec 2026, not yet added): Flutter project in `mobile/` (Android only). Packages: `http` (API calls), `flutter_secure_storage` (login token), `qr_flutter` (counter QR), `provider` (app state). Debug builds allow cleartext HTTP (`usesCleartextTraffic`) so the phone can reach the server through `adb reverse`; remove it before any build shared outside the team.
