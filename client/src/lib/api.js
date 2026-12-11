@@ -12,6 +12,9 @@ const FRIENDLY = {
   'item-unavailable': 'That item is not available right now.',
   'item-not-on-this-menu': 'That item is not on this outlet\'s menu.',
   'not-allowed': 'Your role cannot do that.',
+  'ticket-changed': 'Stock or price changed. Check the ticket and confirm again.',
+  'session-has-ticket': 'This student has an app ticket. Use the ticket, not a walk-in order.',
+  'stale-revision': 'The ticket changed on another screen. It has been reloaded.',
 };
 
 async function req(path, { method = 'GET', body } = {}) {
@@ -37,6 +40,15 @@ export const api = {
   posCombos: (b) => post('/api/pos/combos', b),
   posQuote: (b) => post('/api/pos/quote', b),
   posOrder: (b) => post('/api/pos/orders', b),
+  // Phase D: tickets. Body/response shapes are assumptions; see PHASE_D_NOTES.md
+  posTicket: (sessionId) => req(`/api/pos/ticket?sessionId=${encodeURIComponent(sessionId)}`),
+  posTicketItems: (b) => post('/api/pos/ticket/items', b),
+  posOutOfStock: (b) => post('/api/pos/ticket/out-of-stock', b),
+  posConfirm: (b) => post('/api/pos/ticket/confirm', b),
+  posPayment: (b) => post('/api/pos/ticket/payment', b),
+  posTicketCancel: (b) => post('/api/pos/ticket/cancel', b),
+  availability: () => req('/api/availability'),
+  setAvailability: (b) => post('/api/availability', b),
   merchantSummary: () => req('/api/merchant/summary'),
   merchantSetStatus: (orderId, status) => post(`/api/merchant/orders/${encodeURIComponent(orderId)}/status`, { status }),
   merchantReset: () => post('/api/merchant/reset'),

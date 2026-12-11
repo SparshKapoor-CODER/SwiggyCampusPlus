@@ -22,7 +22,7 @@ export function Kot({ kot }) {
     <Slip id="slip-kot" which="kot" title={`KOT ${kot.kotNo}`}>
       <div className="text-center">{kot.outletName}</div>
       <div className="my-2 border-t border-dashed border-muted pt-2">
-        <Row l="Type" r={kot.orderType} /><Row l="Time" r={when(kot.time)} /><Row l="Student" r={kot.student} />
+        {kot.token != null && <Row l="Token" r={`#${kot.token}`} bold />}<Row l="Type" r={kot.orderType} /><Row l="Time" r={when(kot.time)} /><Row l="Student" r={kot.student} />
       </div>
       <div className="border-t border-dashed border-muted pt-2">
         {kot.items.map((i) => <Row key={i.name} l={i.name} r={`x ${i.qty}`} bold />)}
@@ -36,7 +36,7 @@ export function Bill({ bill }) {
   return (
     <Slip id="slip-bill" which="bill" title={`BILL ${bill.billNo}`}>
       <div className="text-center">{bill.outletName}</div>
-      <div className="my-2 border-t border-dashed border-muted pt-2"><Row l="Time" r={when(bill.time)} /><Row l="Student" r={bill.student} /></div>
+      <div className="my-2 border-t border-dashed border-muted pt-2">{bill.token != null && <Row l="Token" r={`#${bill.token}`} bold />}<Row l="Time" r={when(bill.time)} /><Row l="Student" r={bill.student} /></div>
       <div className="border-t border-dashed border-muted pt-2">
         {bill.items.map((i) => <Row key={i.itemId} l={`${i.name} x ${i.qty}`} r={rupees(i.amount)} />)}
       </div>
