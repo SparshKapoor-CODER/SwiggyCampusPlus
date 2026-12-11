@@ -1,0 +1,104 @@
+// All server calls for the student app. The token goes in the Authorization header; the server decides whose data it is.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:http/http.dart' as http;
+
+class ApiException implements Exception {
+  ApiException(this.status, this.code);
+  final int status; // 0 means the server could not be reached
+  final String code;
+
+  static const _messages = {
+    'network': 'Cannot reach the server. Is it running, and did you run adb reverse tcp:4000 tcp:4000?',
+    'email-invalid': 'Enter a valid email address.',
+    'too-many-requests': 'Too many requests. Wait a minute and try again.',
+    'invalid-or-expired-code': 'That code is wrong or has expired.',
+    'too-many-attempts': 'Too many attempts. Wait a few minutes and try again.',
+    'not-signed-in': 'Please sign in again.',
+    'ticket-in-progress': 'You already have an order at the counter. Finish or cancel it first.',
+    'cannot-go-cheaper': 'This is already the lowest budget.',
+    'budget-invalid': 'Choose a budget between ₹20 and ₹300.',
+    'outlet-not-found': 'That outlet was not found.',
+    'item-unavailable': 'One of the items is not available right now.',
+    'ticket-closed': 'This order has ended.',
+    'already-paid': 'This order is already paid.',
+    'no-pending-request': 'There is no payment request right now.',
+    'ticket-changed': 'The order changed at the counter. Check it again.',
+    'wrong-state': 'That is not possible at this step.',
+    'ticket-not-found': 'Order not found.',
+  };
+  String get message => _messages[code] ?? 'Something went wrong ($code).';
+  @override
+  String toString() => message;
+}
+
+typedef Json = Map<String, dynamic>;
+
+class ApiClient {
+  ApiClient({this.onSignedOut});
+
+  // Debug builds reach the PC through: adb reverse tcp:4000 tcp:4000
+  static const base = 'http://localhost:4000';
+
+  String? token;
+  final void Function()? onSignedOut;
+
+  Future<Json> _send(String method, String path, [Json? body]) async {
+    final uri = Uri.parse('$base$path');
+    final headers = {'Content-Type': 'application/json', if (token != null) 'Authorization': 'Bearer $token'};
+    final http.Response r;
+    try {
+      final f = method == 'GET'
+          ? http.get(uri, headers: headers)
+          : http.post(uri, headers: headers, body: jsonEncode(body ?? {}));
+      r = await f.timeout(const Duration(seconds: 10));
+    } on TimeoutException {
+      throw ApiException(0, 'network');
+    } on SocketException {
+      throw ApiException(0, 'network');
+    } on http.ClientException {
+      throw ApiException(0, 'network');
+    }
+    Json data = {};
+    try {
+      if (r.body.isNotEmpty) data = jsonDecode(r.body) as Json;
+    } catch (_) {/* not JSON */}
+    if (r.statusCode >= 400) {
+      final code = (data['error'] as String?) ?? 'server-error';
+      // A signed-in request refused with 401: the device session ended (logout elsewhere, expired).
+      if (r.statusCode == 401 && token != null) onSignedOut?.call();
+      throw ApiException(r.statusCode, code);
+    }
+    return data;
+  }
+
+  List<Json> _list(dynamic v) => ((v as List?) ?? const []).cast<Json>();
+
+  // login
+  Future<void> requestCode(String email) => _send('POST', '/api/auth/student/request-code', {'email': email});
+  Future<Json> verifyCode(String email, String code) => _send('POST', '/api/auth/student/verify-code', {'email': email, 'code': code});
+  Future<void> logout() => _send('POST', '/api/auth/logout');
+
+  // student data
+  Future<Json> me() => _send('GET', '/api/student/me');
+  Future<Json> profile() => _send('GET', '/api/student/profile');
+  Future<Json> dataCentre() => _send('GET', '/api/student/data-centre');
+  Future<List<Json>> outlets() async => _list((await _send('GET', '/api/outlets'))['data']);
+
+  // combos
+  Future<Json> combos({required String outletId, required num budget, bool cheaper = false}) =>
+      _send('POST', '/api/student/combos', {'outletId': outletId, 'budget': budget, if (cheaper) 'cheaper': true});
+  Future<void> notForMe(String itemName) => _send('POST', '/api/student/dont-show', {'itemName': itemName});
+
+  // tickets
+  Future<Json> createTicket(String outletId, List<Json> items) async =>
+      (await _send('POST', '/api/student/tickets', {'outletId': outletId, 'items': items}))['ticket'] as Json;
+  Future<List<Json>> tickets() async => _list((await _send('GET', '/api/student/tickets'))['tickets']);
+  Future<Json> ticket(String id) async => (await _send('GET', '/api/student/tickets/$id'))['ticket'] as Json;
+  Future<Json> _ticketPost(String id, String action) async => (await _send('POST', '/api/student/tickets/$id/$action'))['ticket'] as Json;
+  Future<Json> cancelTicket(String id) => _ticketPost(id, 'cancel');
+  Future<Json> payTicket(String id) => _ticketPost(id, 'pay');
+  Future<Json> declineUpi(String id) => _ticketPost(id, 'decline-upi');
+  Future<Json> shareCode() => _send('POST', '/api/student/share-code');
+}
