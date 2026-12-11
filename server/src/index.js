@@ -10,11 +10,9 @@ import { priceCart } from './pos.js';
 import { searchRestaurants, getMenu } from './swiggyMcp.js';
 import { sign, requireAuth, pinMatches, makeLimiter } from './auth.js';
 import { maskRegNo } from './util.js';
-import { posConfig } from './config/pos.js';
 import { registerMerchantRoutes } from './merchant.js';
 import { registerStudentAuthRoutes, requireStudent } from './emailOtp.js';
-// Phase C: tickets, simulated UPI, and per-outlet out-of-stock marks.
-import { registerTicketRoutes, menuResponse, menuFor, attachTicket, issueOrder, sweep } from './tickets.js';
+import { registerTicketRoutes, menuFor, menuResponse, attachTicket, cashierView, issueOrder } from './tickets.js';
 
 const DEMO_MODE = process.env.DEMO_MODE !== 'false'; // simulated QR scan and demo logins; set DEMO_MODE=false to disable
 const DEMO_OTP = process.env.DEMO_OTP || '123456';   // simulated OTP, labelled Simulated in the UI
@@ -28,7 +26,7 @@ app.use((_req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); nex
 
 const ah = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const loginLimit = makeLimiter(5, 60_000);   // failed logins per IP+account per minute
-const useLimit = makeLimiter(60, 60_000);    // lookups/orders per staff member per minute
+const useLimit = makeLimiter(Number(process.env.USE_LIMIT) || 60, 60_000); // lookups/orders per staff member per minute (USE_LIMIT is raised only by tests)
 const limitUse = (req, res, next) => { const k = req.auth.sub; if (useLimit.blocked(k)) return res.status(429).json({ error: 'too-many-requests' }); useLimit.hit(k); next(); };
 
 const codes = new Map();    // one-time student share codes: code -> { regNo, exp }
@@ -38,10 +36,9 @@ const outletName = (id) => store.outlets.find((o) => o.id === id)?.name ?? id;
 // ---------- public ----------
 app.get('/api/health', (_req, res) => res.json({ ok: true, llm: process.env.LLM_PROVIDER || 'none', demoMode: DEMO_MODE }));
 app.get('/api/outlets', ah(async (_req, res) => res.json(await searchRestaurants(''))));
-// Menu goes through menuResponse so outlet out-of-stock marks are reflected on the student side too.
 app.get('/api/menu/:outletId', ah(async (req, res) => {
-  const r = await menuResponse(req.params.outletId);
-  r.data ? res.json(r) : res.status(404).json({ error: 'outlet-not-found' });
+  const r = await menuResponse(req.params.outletId); // includes outlet "out of stock" marks
+  r?.data ? res.json(r) : res.status(404).json({ error: 'outlet-not-found' });
 }));
 
 // ---------- auth (simulated) ----------
@@ -76,7 +73,7 @@ app.get('/api/student/orders', requireStudent, (req, res) => {
   const list = store.ordersOf(req.auth.sub).slice().reverse().map((o) => ({ id: o.id, ts: o.ts, outlet: outletName(o.outletId), items: o.items, total: o.total }));
   res.json({ orders: list, source: 'simulated' });
 });
-// The student shows this one-time code (the simulated QR) so a cashier can load their profile. 2 minutes, single use.
+// The student shows this one-time code (the simulated QR) so a cashier can load their profile and live ticket. 2 minutes, single use.
 app.post('/api/student/share-code', requireStudent, (req, res) => {
   for (const [c, v] of codes) if (v.regNo === req.auth.sub) codes.delete(c);
   const code = String(crypto.randomInt(100000, 1000000));
@@ -91,7 +88,6 @@ const getSession = (req, res) => {
   return s;
 };
 
-// Menu for the cashier also reflects outlet out-of-stock marks.
 app.get('/api/pos/menu', requireAuth('cashier'), ah(async (req, res) => res.json(await menuResponse(req.auth.outletId))));
 
 // Simulated QR scan for demo mode only: issues a code for the demo student, as if the student had shown their QR.
@@ -109,7 +105,7 @@ app.post('/api/pos/lookup', requireAuth('cashier'), limitUse, (req, res) => {
   if (!ok) { store.addAudit({ actor: req.auth.sub, action: 'lookup-failed' }); return res.status(403).json({ error: 'invalid-or-expired-code' }); }
   codes.delete(code);
   const s = store.getStudent(c.regNo);
-  // Phase C: if the student has a live app order at this outlet, load it into the POS session.
+  // If the student saved an order in the app for this outlet, it is loaded into this session (open -> at_counter).
   const ticket = attachTicket({ regNo: s.regNo, outletId: req.auth.outletId, staffId: req.auth.sub });
   const id = crypto.randomBytes(16).toString('hex');
   sessions.set(id, { regNo: s.regNo, outletId: req.auth.outletId, staffId: req.auth.sub, ticketId: ticket?.id ?? null, exp: Date.now() + 15 * 60_000 });
@@ -118,14 +114,15 @@ app.post('/api/pos/lookup', requireAuth('cashier'), limitUse, (req, res) => {
   const student = s.consent.personalisation
     ? { name: s.name, regNo: maskRegNo(s.regNo), diet: s.diet, budget: s.budget, favourites: s.favourites, birthday: s.consent.birthday ? s.birthday : null, consent: s.consent }
     : { name: s.name, regNo: maskRegNo(s.regNo), consent: s.consent, plain: true };
-  res.json({ sessionId: id, student, ticketId: ticket?.id ?? null, source: 'simulated' });
+  res.json({ sessionId: id, student, ticket: ticket ? cashierView(ticket) : null, source: 'simulated' });
 });
 
 app.post('/api/pos/combos', requireAuth('cashier'), limitUse, ah(async (req, res) => {
   const s = getSession(req, res); if (!s) return;
   const budget = Number(req.body?.budget);
   if (!(budget > 0 && budget <= 5000)) return res.status(400).json({ error: 'budget-invalid' });
-  const r = await getCombos({ regNo: s.regNo, outletId: s.outletId, budget });
+  const menu = await menuFor(s.outletId); // out-of-stock items never appear in combos
+  const r = await getCombos({ regNo: s.regNo, outletId: s.outletId, budget }, menu ? { menus: { [s.outletId]: menu } } : {});
   res.status(r.error ? 404 : 200).json(r);
 }));
 
@@ -136,22 +133,21 @@ app.post('/api/pos/quote', requireAuth('cashier'), limitUse, ah(async (req, res)
   p.error ? res.status(422).json(p) : res.json(p);
 }));
 
-// Walk-in POS order: delegate to issueOrder so the KOT, token and bill match ticket-paid orders exactly.
+// Walk-in order (no app ticket): priced, paid (simulated), KOT and bill created straight away.
+// A session that loaded an app ticket must use the ticket routes, so the same student cannot be charged twice.
 app.post('/api/pos/orders', requireAuth('cashier'), limitUse, ah(async (req, res) => {
   const s = getSession(req, res); if (!s) return;
+  if (s.ticketId) return res.status(409).json({ error: 'session-has-ticket' });
   const method = ['cash', 'upi'].includes(req.body?.payment) ? req.body.payment : null;
   if (!method) return res.status(400).json({ error: 'payment-invalid' });
   const student = store.getStudent(s.regNo);
   const menu = await menuFor(s.outletId);
   const p = priceCart({ menu, items: req.body?.items, student });
   if (p.error) return res.status(422).json(p);
-  const { order, kot, bill } = issueOrder({ student, outletId: s.outletId, pricing: p, method, actor: req.auth.sub, via: 'pos' });
+  const { order, kot, bill } = issueOrder({ student, outletId: s.outletId, pricing: p, method, actor: req.auth.sub });
   sessions.delete(String(req.body.sessionId));
-  res.status(201).json({ order: { id: order.id, total: order.total }, kot, bill });
+  res.status(201).json({ order: { id: order.id, total: p.total, token: order.token }, kot, bill });
 }));
-
-// ---------- Phase C: student tickets, simulated UPI, POS ticket flow, availability ----------
-registerTicketRoutes(app, { sessions, limitUse });
 
 // ---------- merchant ----------
 app.post('/api/merchant/reset', requireAuth('merchant'), (req, res) => {
@@ -161,11 +157,9 @@ app.post('/api/merchant/reset', requireAuth('merchant'), (req, res) => {
 
 registerMerchantRoutes(app);
 registerStudentAuthRoutes(app);
+registerTicketRoutes(app, { sessions, limitUse });
 
 app.use((err, _req, res, _next) => { console.error('server error:', err.message); res.status(500).json({ error: 'server-error' }); });
-
-// Expire stale tickets on boot (no timers; tickets.js sweeps on every ticket route).
-sweep();
 
 const port = process.env.PORT || 4000;
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) app.listen(port, () => console.log(`Campus+ server on :${port}`));
