@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phase B confirmed, Phase C confirmed)
+# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phases A, B, C and D confirmed)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -49,7 +49,7 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 - Old demo login (`123456`) still works while `DEMO_MODE` is on, until the 15 Dec check.
 - `server/tests/studentOtp.test.js`: 9 tests. Total target 32 (23 + 9).
 
-### Phase C: tickets and payment, server side (written 11 Dec; run only against stand-in files, tested `npm test` on the owner's machine)
+### Phase C: tickets and payment, server side (written and confirmed 11 Dec; `npm test` 50 of 50 on the owner's machine)
 - New `server/src/tickets.js`: ticket states `open -> at_counter -> awaiting_payment -> paid`, or `cancelled` / `expired`.
   - Student routes: `POST /api/student/tickets`, `GET /api/student/tickets` and `/:id`, `POST /:id/cancel`, `/pay` (simulated UPI), `/decline-upi`. A student sees only their own tickets (404 otherwise).
   - Cashier routes (work on the ticket loaded into the POS session): `GET /api/pos/ticket`, `POST /api/pos/ticket/items`, `/out-of-stock`, `/confirm`, `/payment` (cash or UPI request), `/cancel`.
@@ -65,8 +65,19 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 - Not done in Phase C: POS screen (Phase D), student combos route that uses `menuFor` (Phase E), merchant UI for switching items back on.
 
 
+### Phase D: POS screen for tickets (done and confirmed on the owner's machine, 11 Dec)
+- Changed files: `client/src/pages/Pos.jsx`, `client/src/lib/api.js`, `client/src/components/Slips.jsx`. No server change, no new dependency.
+- Scan loads the student's live ticket (from `POST /api/pos/lookup`). With no ticket the screen says "walk-in order" and the old cart flow works unchanged.
+- Ticket panel: items with +/- and an "Out of stock" button per item, totals from the server, status label. Every edit sends the full item list with the revision the cashier saw; the server re-prices.
+- Buttons by state: `at_counter` shows "Confirm with student"; `awaiting_payment` shows "Cash received" and "Send UPI request" plus a waiting note while the UPI request is open; "Cancel ticket" while live. Cancelled and expired tickets show a message.
+- The screen polls `GET /api/pos/ticket` every 3 seconds while the ticket is live, so a student paying, declining or cancelling on the phone shows up without a refresh.
+- After payment the KOT and bill show with the token number (`Slips.jsx` prints a Token row on both). If the server returned a paid ticket without a KOT the screen says so instead of hiding the bill.
+- Availability panel: "Show out-of-stock items" lists menu items with `available: false` and a "Switch back on" button.
+- Real ticket JSON (seen 11 Dec): `id, outletId, outletName, status, revision, items[{itemId,name,price,qty,amount}], pricing{subtotal,discount,appliedCombos,tax,taxLabel,total}, createdAt, expiresAt, confirmedAt, upi, token, orderStatus, bill, source`. Totals are under `pricing`. The first draft of Pos.jsx read them from the top level and was fixed after the owner pasted a real ticket.
+- Tested by hand with PowerShell acting as the student (demo login, `POST /api/student/tickets`) and the Bistro cashier at `/pos`. Owner reported the whole flow working. `npm test` is unaffected (server unchanged).
+
 ## New ordering flow decided 10 Dec 2026
-Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side written in Phase C (11 Dec); POS screen (Phase D) and the Flutter app (Phase F) not built yet.
+Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C and the POS screen in Phase D (both 11 Dec); the student API (Phase E) and the Flutter app (Phase F) are not built yet.
 
 ## Direction change decided 10 Dec 2026
 - Students leave the website. The web app keeps only `/pos` (cashier) and `/merchant`.
@@ -88,7 +99,7 @@ Real issues found, in order of importance:
 2. Two unmerged stub files are still in the repo: `client/src/merchant.routes.js` and `client/src/lib/api.merchant.additions.js`. They are not imported anywhere, but use different endpoint names and no outlet scoping. Delete them.
 3. No automated tests cover the merchant routes. Add `server/tests/merchant.test.js` as a separate file (the login rate-limit test in `auth.test.js` locks `merchant-bistro` for 60 seconds inside that process).
 4. `Pos.jsx` demo date used the UTC date. FIXED (IST). KOT numbering also fixed.
-5. The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
+5. (Still open after Phase D.) The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
 6. Students currently have no way to change consent, pause or delete history, or mark "Not interested" / "Show cheaper" (CLAUDE.md sections 7.1 and 8.2). These are server and Flutter work in the next phase.
 7. Student login was a static simulated OTP (`123456`). Email OTP is done (Phase B). The old demo login stays until the 15 Dec check, then remove it.
 8. `combos.js`: combo ids are rank-based per request; favourites match by item name; combo hour uses server local time; `reasonsFor` has an unused parameter and combo objects carry an internal `now` field. Harmless, but note for cleanup.
@@ -98,9 +109,8 @@ Real issues found, in order of importance:
 12. Check `store.reset()` in your repo: the copy sent on 11 Dec had no `CAMPUS_NO_PERSIST` guard on the runtime-file delete, although Phase A was logged as fixed. The Phase C `store.js` has it.
 
 ## Not done yet
-- Phase C: run `npm test` on the owner's machine (target 50 passing) and confirm      *Tested all 50 tests passed* .
-- Phase D POS screen (next): load ticket, edit, out of stock, confirm, cash or UPI, waiting state, KOT and bill after payment.
-- Phase E student API (profile, consent, history pause/delete, "Not for me", combos using `menuFor`, Data Centre) and Phase F Flutter app.
+- Phase E student API (next): see below. Needs `index.js` and `tickets.js` from the owner's repo to match route style.
+- Phase E scope: profile, consent, history pause/delete, "Not for me" / "Show cheaper", combos using `menuFor`, Data Centre. Then Phase F Flutter app.
 - Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit; add `server/tests/merchant.test.js`.
 - Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
 - Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).

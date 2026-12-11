@@ -1,4 +1,4 @@
-# File detail: Swiggy Campus+ (11 Dec 2026, after Phase C confirmed against many test cases; Phase B confirmed against many test cases)
+# File detail: Swiggy Campus+ (11 Dec 2026, after Phase D confirmed; Phases A, B and C confirmed)
 
 Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet. **Written** = file supplied/written but not yet confirmed on the owner's machine (Phase C: run only against stand-in files).
 Rule that applies everywhere: prices come only from menus and outlet combo discounts. Merchants and cashiers never see a student's food history.
@@ -59,12 +59,12 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | src/App.jsx | Routes: /login, /pos, /student, /merchant with role guards | Full |
 | src/main.jsx, index.css, index.html, vite/tailwind/postcss configs | Entry and build setup; Swiggy colour tokens in Tailwind | Tailwind config read, rest listed |
 | src/pages/Login.jsx | Staff and student tabs plus demo shortcuts. Student tab goes away with the Flutter move | Full |
-| src/pages/Pos.jsx | Cashier screen: lookup/scan, student card, budget chips, combos with "Why this?", menu, cart, KOT and bill. Demo date now IST. Birthday banner still has placeholder text | Full (fixed 10 Dec) |
+| src/pages/Pos.jsx | Cashier screen. Phase D (11 Dec): ticket mode after scan (edit items, per-item Out of stock, Confirm with student, Cash received, Send UPI request, waiting note, Cancel ticket, 3-second polling), out-of-stock list with Switch back on, KOT and bill with token after payment. Walk-in cart mode unchanged. Ticket JSON guesses live in `normTicket`, `money` (reads `pricing`) and `slipsOf` at the top. Birthday banner still has placeholder text | Full (Phase D replacement confirmed 11 Dec) |
 | src/pages/Merchant.jsx | REPLACED: live orders, status buttons, charts, impact panel, reset | Full (mine) |
 | src/pages/Student.jsx | Web student page (show code, profile, orders). Fallback only; to be removed later | Full |
 | src/components/Badge.jsx, TopBar.jsx, RequireRole.jsx | Source badge, top bar with logout, role guard | Full |
-| src/components/Slips.jsx | Thermal-style KOT and Bill slips with print CSS | Listed |
-| src/lib/api.js | `fetch` wrapper with token and friendly errors; `rupees()`; includes merchant calls | Full |
+| src/components/Slips.jsx | Thermal-style KOT and Bill slips with print CSS. Phase D: shows a Token row when `kot.token` or `bill.token` exists | Full (Phase D edit confirmed 11 Dec) |
+| src/lib/api.js | `fetch` wrapper with token and friendly errors; `rupees()`; merchant calls. Phase D adds `posTicket`, `posTicketItems`, `posOutOfStock`, `posConfirm`, `posPayment`, `posTicketCancel`, `availability`, `setAvailability` and friendly messages for `ticket-changed`, `session-has-ticket`, `stale-revision` | Full (Phase D edit confirmed 11 Dec) |
 | src/lib/auth.jsx | Session context (sessionStorage) | Full |
 | src/merchant.routes.js | **Unmerged stub, delete** | Full |
 | src/lib/api.merchant.additions.js | **Unmerged stub, delete** | Full |
@@ -73,8 +73,8 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | File | Purpose | Status |
 |---|---|---|
 | docs/BUILD_LOG.md | Build log. Phase A marked confirmed. Phase B line added: “Phase B: email OTP login, written 10 Dec, awaiting confirmation.” | Updated 10 Dec |
-| docs/file_detail.md, Next.md | This file and the plan. Phase D (POS screen) is next; send `Pos.jsx`, `api.js`, `Slips.jsx` | Updated 11 Dec |
-| docs/decisions.md | Decisions and new-dependency notes. `pg`, `nodemailer`, Neon storage and `env.js` recorded; Phase C decisions added 11 Dec (counter code reuse, ticket rules, out-of-stock marks, token numbers, history-consent unlink, `USE_LIMIT`). Phase B decisions added: student login by emailed 6-digit code (hashed, 10 min, single-use, 5 attempts), 90-day device session in Neon table `devices`, logout deletes session; owner’s email comes from `OWNER_EMAIL`, not committed files; email sent in background so timing does not reveal registered emails. Flutter packages still to add | Updated 10 Dec |
+| docs/file_detail.md, Next.md | This file and the plan. Phase D done; Phase E (student API) is next; send `server/src/index.js` and `server/src/tickets.js` | Updated 11 Dec |
+| docs/decisions.md | Decisions and new-dependency notes. Phase D decisions added 11 Dec (two-mode POS, polling, confirmations, out-of-stock list, no new dependency). `pg`, `nodemailer`, Neon storage and `env.js` recorded; Phase C decisions added 11 Dec (counter code reuse, ticket rules, out-of-stock marks, token numbers, history-consent unlink, `USE_LIMIT`). Phase B decisions added: student login by emailed 6-digit code (hashed, 10 min, single-use, 5 attempts), 90-day device session in Neon table `devices`, logout deletes session; owner’s email comes from `OWNER_EMAIL`, not committed files; email sent in background so timing does not reveal registered emails. Flutter packages still to add | Updated 10 Dec |
 | docs/swiggy-mcp-tools.md | Placeholder until MCP tools are known | Listed |
 | docs/research-results.md, survey.md, cafe-interview-guide.md | Research notes | Listed |
 | report/Swiggy_Campus_Plus.pptx | The 5-slide deck. Do not modify | Listed |
@@ -95,12 +95,18 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 - Check: `npm test` target is 50 passing (32 + 18). Then try the flow by hand: save a ticket as a student, scan at `/pos`, confirm and pay (needs the Phase D POS screen, or curl until then).
 - Open assumption: `getMenu()` in `swiggyMcp.js` returns `{ data, ... }` and no `data` for an unknown outlet.
 
+## Phase D operational notes
+- The POS needs no server restart; it is client code only. After copying the three files Vite reloads.
+- A ticket appears at the POS only after the student scan loads it (the share code is the counter code). Press "Change student" to leave a ticket and start another.
+- "Switch back on" only works for items a cashier or merchant marked out of stock; items the seed lists as unavailable stay off.
+- Test by hand: student side from PowerShell (login, `POST /api/student/tickets`, `/pay`, `/decline-upi`), cashier side at `/pos`. Run all PowerShell lines in one window so `$b` and `$h` stay set.
+
 ## Files still to be created
 - Housekeeping: delete `client/src/merchant.routes.js`, `client/src/lib/api.merchant.additions.js`, `*.bak`, `temp_share/`, `context.txt` when done
 - `server/src/studentApi.js` (profile, consent, history, "Not for me", combos using `menuFor`)
 - `server/tests/studentApi.test.js`, `merchant.test.js`
-- Phase C files now written, awaiting confirmation: `server/src/tickets.js`, `server/src/store.js` and `server/src/index.js` replacements, `server/tests/tickets.test.js`
-- Phase D: `Pos.jsx` and `api.js` changes (ticket panel, out-of-stock, confirm, cash/UPI, waiting state, KOT and bill after payment)
+- Phase C files (`tickets.js`, `store.js`, `index.js` replacements, `tickets.test.js`) are done and confirmed (50 tests passing)
+- Phase D files (`Pos.jsx`, `api.js`, `Slips.jsx`) are done and confirmed
 - `mobile/` Flutter project
 - Phase B files (`emailOtp.js`, `studentOtp.test.js`, `setup.js` update) are done and confirmed
 - No longer needed: `db.js`, `store.pg.js`, `store.memory.js`, `schema.sql`, `seedDb.mjs`

@@ -43,3 +43,11 @@
 - `reset()` also clears tickets and out-of-stock marks (seed data), and still keeps device sessions.
 - `USE_LIMIT` env var raises the per-staff rate limit (default 60 per minute); only the ticket tests set it.
 - No new dependency in Phase C.
+- Phase D POS (11 Dec 2026): one screen, two modes. If the scan returns a live ticket the right panel is the ticket; otherwise it is the old walk-in cart. A session that loaded a ticket never uses the walk-in cart (matches the server 409 `session-has-ticket`).
+- Ticket edits from the POS send the whole item list plus the revision the cashier saw; the server prices it. The client never computes totals for a ticket and reads them from `pricing`.
+- The POS polls the ticket every 3 seconds only while it is `at_counter` or `awaiting_payment`; no sockets, no push.
+- Cashier "Out of stock" and "Cancel ticket" ask for a browser confirmation first, because both affect the student's order or the whole outlet.
+- The out-of-stock list on the POS is built from menu items with `available: false`. It cannot tell a cashier mark from a menu item that is unavailable in the seed, so "Switch back on" on a seed-unavailable item does nothing (the server only switches off overrides).
+- The paid-ticket screen shows whatever the server returns (KOT, bill). A missing KOT is reported on screen rather than hidden.
+- KOT and bill slips show the token number when the order has one.
+- No new dependency in Phase D.
