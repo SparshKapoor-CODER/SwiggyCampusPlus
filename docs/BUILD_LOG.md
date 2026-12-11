@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phases A, B, C, D and E confirmed)
+# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phases A to E confirmed; Phase F slices 1 and 2 confirmed on the phone)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -91,8 +91,22 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 - Heads up: history delete leaves the orders as guest orders so outlet sales stay correct; the merchant repeat-student count can drop after a delete. The merchant Reset button restores the seed orders.
 - Not done in Phase E: the student screens for all of this (Flutter, Phase F).
 
+### Phase F: Flutter student app (slices 1 and 2 done and working on the owner's phone, 11 Dec)
+- Project created in `mobile/` with `flutter create --org com.campusplus --project-name campus_plus --platforms android mobile` (Android only). Packages added: `http` 1.7.0, `flutter_secure_storage` 11.2.0, `qr_flutter` 4.1.0, `provider` 6.1.6. Test phone: moto g34 5G (`ZA222K75YD`) over USB. First debug build took about 5 minutes; later builds are faster.
+- Android setup: `android:usesCleartextTraffic="true"` on `<application>` (debug only, remove before any build shared outside the team) and the `INTERNET` permission in `AndroidManifest.xml`. The starter `test/widget_test.dart` was deleted. If Gradle complains about minSdk, set `minSdk = 23` in `android/app/build.gradle.kts`.
+- **Slice 1 (login and home), working:** `main.dart`, `api.dart`, `session.dart`, `login_screen.dart`, `home_screen.dart`. Email plus emailed 6-digit code (the field accepts exactly 6 digits), token kept in secure storage, stays signed in after the app is closed, sign-out calls logout (the server revokes the device session), a 401 from the server clears the token and returns to login, and an unreachable server shows "Cannot reach the server" instead of crashing. Home showed "Hi Sparsh", the "No device profiling" banner and the Data Centre rows marked Simulated. The owner got the code email and reached the home screen on the phone.
+- Slice 1 problem found and fixed: the phone first showed the starter counter app because the old starter `main.dart` (4,927 bytes) was still in `lib/`. It was replaced with the 946-byte Campus+ `main.dart`, then hot restart (capital R) showed the login screen.
+- **Slice 2 (order flow), working:** four new files (`common.dart`, `data_screen.dart`, `order_screen.dart`, `ticket_screen.dart`) and two replaced (`api.dart`, `home_screen.dart`). Two bottom tabs, Order and My data.
+  - Order tab: outlet picker (defaults to the primary outlet), budget slider Rs 20 to Rs 300, "Suggest combos for me". Each combo shows items, prices, a "Saves Rs X" chip and a "Why this?" expander. "Not for me" asks which item to hide and re-runs the suggestions. "Show cheaper" re-runs at 75% of the budget and moves the slider. "Order at counter" saves the ticket and opens the order screen.
+  - Order screen: refreshes every 3 seconds. "Show my counter code" shows the registration number, a 6-digit code and a QR, valid 2 minutes. It shows the cashier's changes and totals, then a UPI request with Pay and Decline (simulated), then the token number, kitchen status and bill number. Cancel order works until payment. If the student leaves the order screen, an "order waiting" card on the Order tab brings them back.
+  - My data tab: the Data Centre, read-only for now.
+- Tested by the owner with the cashier screen at `http://localhost:5173/pos` (scan, edit, confirm, UPI request, pay). Owner reported on 11 Dec: all works fine, some changes wanted (list to follow). The decision point set for 15 Dec (login, order and counter QR on the phone) was therefore met on 11 Dec.
+- No server change in Phase F. The Flutter source files were not compiled in the assistant's sandbox; they were built and run on the owner's machine.
+- Requested 11 Dec (F2, not built yet): the student sees the current order status until the order is delivered, in student words: Pending, Preparing, Done (it's hot). Slice 2 already shows a kitchen status after payment on the order screen; F2 adds the three plain labels and a status card on the Order tab that stays while the order is open. Server statuses today are `new`, `preparing`, `ready` (merchant moves them forward one step). There is no state after `ready` yet, so "delivered" needs an owner decision (see Next.md section 5).
+- Not done in Phase F yet: Data Centre controls in the app (consent toggles, pause or delete history, edit diet and budget), "My orders" list, menu and cart (single items, not only combos), and the changes the owner has asked for.
+
 ## New ordering flow decided 10 Dec 2026
-Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C, the POS screen in Phase D and the student API in Phase E (all 11 Dec); the Flutter app (Phase F) is not built yet.
+Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C, the POS screen in Phase D and the student API in Phase E (all 11 Dec); the Flutter app (Phase F) has slices 1 and 2 (login, then the order flow) working on the phone as of 11 Dec.
 
 ## Direction change decided 10 Dec 2026
 - Students leave the website. The web app keeps only `/pos` (cashier) and `/merchant`.
@@ -104,9 +118,9 @@ Student orders in the app, shows a QR (or registration number plus counter code)
 
 ## Environment check (owner's machine, 10 Dec)
 - Node v24, Java 17 (Temurin) on PATH, adb 1.0.41, Dart 3.12.2, Flutter 3.44.4 (do not run `flutter upgrade` mid-project).
-- Android SDK at E:\Android\Sdk (platform 36.1). Android licences NOT accepted yet: run `flutter doctor --android-licenses`.
+- Android SDK at E:\Android\Sdk (platform 36.1). Android licences accepted (see Next.md).
 - Visual Studio warning is only for Windows desktop apps; ignore it.
-- No local Postgres or Docker needed: the database is Neon online. No Android device connected yet.
+- No local Postgres or Docker needed: the database is Neon online. Phone (moto g34 5G) now connected over USB with `adb reverse tcp:4000 tcp:4000`.
 
 ## Review findings (full file review, 10 Dec)
 Real issues found, in order of importance:
@@ -116,7 +130,7 @@ Real issues found, in order of importance:
 4. `Pos.jsx` demo date used the UTC date. FIXED (IST). KOT numbering also fixed.
 5. (Still open after Phase D.) The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
 6. Server side FIXED in Phase E (consent, history delete, "Not for me", "Show cheaper"). The student screens for them are still to build in the Flutter app (Phase F).
-7. Student login was a static simulated OTP (`123456`). Email OTP is done (Phase B). The old demo login stays until the 15 Dec check, then remove it.
+7. Student login was a static simulated OTP (`123456`). Email OTP is done (Phase B). The old demo login stays for now; the 15 Dec check was met early on 11 Dec, so it can be removed (set `DEMO_MODE=false` or delete the route) when the owner decides.
 8. `combos.js`: combo ids are rank-based per request; favourites match by item name; combo hour uses server local time; `reasonsFor` has an unused parameter and combo objects carry an internal `now` field. Harmless, but note for cleanup.
 9. Only 3 staff accounts exist (2 cashiers, 1 merchant). Underbelly has a cashier but no merchant login.
 10. `.gitignore` and `.env`: confirm with `git check-ignore .env data/runtime` that both are ignored before committing.
@@ -124,7 +138,7 @@ Real issues found, in order of importance:
 12. Check `store.reset()` in your repo: the copy sent on 11 Dec had no `CAMPUS_NO_PERSIST` guard on the runtime-file delete, although Phase A was logged as fixed. The Phase C `store.js` has it.
 
 ## Not done yet
-- Phase F Flutter app (next): create `mobile/` and add packages, then API client with secure token storage, email-code login, home with Data Centre data (15 Dec decision point), then combos, cart, counter QR, order status, UPI request, token and bill, orders, Data Centre screen.
+- Phase F Flutter app, remaining: Data Centre controls (consent toggles, pause or delete history, edit diet and budget), "My orders", menu and cart (single items), F2 live order status for the student (Pending, Preparing, Done), and the owner's requested changes. Then polish and celebrations.
 - Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit; add `server/tests/merchant.test.js`.
 - Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
 - Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).

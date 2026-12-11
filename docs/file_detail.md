@@ -1,4 +1,4 @@
-# File detail: Swiggy Campus+ (11 Dec 2026, after Phase E confirmed; Phases A, B, C and D confirmed)
+# File detail: Swiggy Campus+ (11 Dec 2026, Phases A to E confirmed; Phase F slices 1 and 2 working on the phone)
 
 Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet. **Written** = file supplied/written but not yet confirmed on the owner's machine (Phase C: run only against stand-in files).
 Rule that applies everywhere: prices come only from menus and outlet combo discounts. Merchants and cashiers never see a student's food history.
@@ -71,12 +71,31 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | src/merchant.routes.js | **Unmerged stub, delete** | Full |
 | src/lib/api.merchant.additions.js | **Unmerged stub, delete** | Full |
 
+## mobile (Flutter app, Phase F, Android only)
+The Dart files below were written in chat and built on the owner's machine, not compiled in my sandbox. They were not re-read for this update, so the purpose column for slice 2 follows the owner's test description.
+| File | Purpose | Status |
+|---|---|---|
+| mobile/pubspec.yaml | Created by `flutter create` (project `campus_plus`, org `com.campusplus`). Packages added: `http`, `flutter_secure_storage`, `qr_flutter`, `provider` | Listed (not re-read) |
+| mobile/android/app/src/main/AndroidManifest.xml | Patched: `android:usesCleartextTraffic="true"` on `<application>` (debug only, remove before sharing a build) and the `INTERNET` permission | Confirmed 11 Dec |
+| mobile/android/app/build.gradle.kts | Set `minSdk = 23` only if Gradle complains | Listed |
+| mobile/lib/main.dart | Entry: `Provider` with `Session()..restore()`, orange Swiggy-style theme, shows a spinner, then `HomeScreen` or `LoginScreen` | Written, confirmed 11 Dec (946 bytes; the 4,927-byte starter must not remain) |
+| mobile/lib/api.dart | API client. Server address `localhost:4000` (works only through `adb reverse`). Friendly errors, "Cannot reach the server" message. Replaced in slice 2 with the ticket, combos and data calls | Written, confirmed 11 Dec |
+| mobile/lib/session.dart | Login state: token in secure storage, restore on start, sign-out (calls logout), clears token on a 401 | Written, confirmed 11 Dec |
+| mobile/lib/login_screen.dart | Email box, Send code, 6-digit code field | Written, confirmed 11 Dec |
+| mobile/lib/home_screen.dart | Slice 2: two bottom tabs (Order, My data), sign-out icon, "order waiting" card | Written, confirmed 11 Dec |
+| mobile/lib/common.dart | New in slice 2: shared helpers for the screens | Written, confirmed 11 Dec |
+| mobile/lib/order_screen.dart | New in slice 2: Order tab side (outlet, budget slider, combos, Why this?, Not for me, Show cheaper, Order at counter). Which of the new files holds which screen is to be confirmed from source | Written, confirmed 11 Dec |
+| mobile/lib/ticket_screen.dart | New in slice 2: order screen side (3-second refresh, counter code and QR, cashier changes, UPI Pay and Decline, token and bill, Cancel order) | Written, confirmed 11 Dec |
+| mobile/lib/data_screen.dart | New in slice 2: My data tab (Data Centre, read-only) | Written, confirmed 11 Dec |
+| mobile/test/widget_test.dart | Starter test, deleted on purpose (it refers to the counter app) | Deleted |
+Still to add in the app: Data Centre controls, "My orders", menu and cart, and F2 (live order status card: Pending, Preparing, Done). F2 will most likely touch `home_screen.dart` (status card on the Order tab), `ticket_screen.dart` (labels) and `api.dart` (if a new call is needed); no server file change is expected (`merchant.js` sets the status, `tickets.js` returns `orderStatus` on the ticket; to verify they stay in step).
+
 ## docs, report, public
 | File | Purpose | Status |
 |---|---|---|
-| docs/BUILD_LOG.md | Build log. Phases A to E logged and confirmed. Phase F (Flutter) listed as next | Updated 11 Dec |
-| docs/file_detail.md, Next.md | This file and the plan. Phase E done; Phase F (Flutter app) is next; send `mobile/pubspec.yaml` after `flutter create` | Updated 11 Dec |
-| docs/decisions.md | Decisions and new-dependency notes. Phase D decisions added 11 Dec (two-mode POS, polling, confirmations, out-of-stock list, no new dependency). `pg`, `nodemailer`, Neon storage and `env.js` recorded; Phase C decisions added 11 Dec (counter code reuse, ticket rules, out-of-stock marks, token numbers, history-consent unlink, `USE_LIMIT`). Phase B decisions added: student login by emailed 6-digit code (hashed, 10 min, single-use, 5 attempts), 90-day device session in Neon table `devices`, logout deletes session; owner’s email comes from `OWNER_EMAIL`, not committed files; email sent in background so timing does not reveal registered emails. Phase E decisions added 11 Dec (student routes in `studentApi.js`, validation rules, history delete detaches, cheaper = 75%, limits, no new dependency). Flutter packages still to add (planned: `http`, `flutter_secure_storage`, `qr_flutter`, `provider`) | Updated 11 Dec |
+| docs/BUILD_LOG.md | Build log. Phases A to E logged and confirmed. Phase F slices 1 and 2 (Flutter login, home, order flow) logged as working on the phone | Updated 11 Dec |
+| docs/file_detail.md, Next.md | This file and the plan. Phase F slices 1 and 2 done; next are the owner's requested changes, Data Centre controls and "My orders" | Updated 11 Dec |
+| docs/decisions.md | Decisions and new-dependency notes. Phase D decisions added 11 Dec (two-mode POS, polling, confirmations, out-of-stock list, no new dependency). `pg`, `nodemailer`, Neon storage and `env.js` recorded; Phase C decisions added 11 Dec (counter code reuse, ticket rules, out-of-stock marks, token numbers, history-consent unlink, `USE_LIMIT`). Phase B decisions added: student login by emailed 6-digit code (hashed, 10 min, single-use, 5 attempts), 90-day device session in Neon table `devices`, logout deletes session; owner’s email comes from `OWNER_EMAIL`, not committed files; email sent in background so timing does not reveal registered emails. Phase E decisions added 11 Dec (student routes in `studentApi.js`, validation rules, history delete detaches, cheaper = 75%, limits, no new dependency). Phase F decisions added 11 Dec (Flutter packages `http`, `flutter_secure_storage`, `qr_flutter`, `provider` added; debug-only cleartext HTTP; server address through `adb reverse`; app behaviour rules) | Updated 11 Dec |
 | docs/swiggy-mcp-tools.md | Placeholder until MCP tools are known | Listed |
 | docs/research-results.md, survey.md, cafe-interview-guide.md | Research notes | Listed |
 | report/Swiggy_Campus_Plus.pptx | The 5-slide deck. Do not modify | Listed |
@@ -111,12 +130,21 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 - Test by hand from PowerShell: email login (`request-code`, `verify-code`), then `GET /api/student/data-centre`, `POST /api/student/combos` (with and without `cheaper`), `POST /api/student/dont-show` and `/remove`. Run all lines in one window so `$b` and `$h` stay set.
 - `npm test` is 63 passing (50 + 13).
 
+## Phase F operational notes
+- Run the server first (`npm run dev` from the project root), then from `D:\SwiggyCampusPlus\mobile`: `adb reverse tcp:4000 tcp:4000` and `flutter run -d ZA222K75YD`. Run `flutter run` from `mobile/`, not the project root (the root gives "No pubspec.yaml file found").
+- After a Dart edit press `r` (hot reload) or `R` (capital, hot restart) in the `flutter run` window. If a new file or package was added, stop with `q` and run again.
+- `adb reverse` is cleared when the phone is unplugged; run it again. "Cannot reach the server" on Send code usually means that.
+- If the phone shows the counter demo app, the old starter `main.dart` is still in `mobile/lib/`.
+- Do not run `flutter upgrade` mid-project (Flutter 3.44.4, Dart 3.12.2).
+- Cashier side of the test: `/pos` at `http://localhost:5173/pos`, Bistro cashier, registration number plus the 6-digit counter code from the phone.
+- The app needs no server change; the server is unchanged since Phase E (`npm test` 63 passing).
+
 ## Files still to be created
 - Housekeeping: delete `client/src/merchant.routes.js`, `client/src/lib/api.merchant.additions.js`, `*.bak`, `temp_share/`, `context.txt` when done
 - `server/tests/merchant.test.js`
 - Phase C files (`tickets.js`, `store.js`, `index.js` replacements, `tickets.test.js`) are done and confirmed (50 tests passing)
 - Phase D files (`Pos.jsx`, `api.js`, `Slips.jsx`) are done and confirmed
 - Phase E files (`studentApi.js`, `studentApi.test.js`, two-line `index.js` edit) are done and confirmed (63 tests passing)
-- `mobile/` Flutter project
+- `mobile/` Flutter project: created, slices 1 and 2 done and working on the phone (11 Dec). Still to write: Data Centre controls, "My orders", menu and cart, and the owner's requested changes
 - Phase B files (`emailOtp.js`, `studentOtp.test.js`, `setup.js` update) are done and confirmed
 - No longer needed: `db.js`, `store.pg.js`, `store.memory.js`, `schema.sql`, `seedDb.mjs`
