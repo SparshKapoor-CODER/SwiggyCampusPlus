@@ -116,7 +116,6 @@ class _TicketScreenState extends State<TicketScreen> {
     'cancelled': 'This order was cancelled.',
     'expired': 'This order expired. Orders not paid within 30 minutes are closed.',
   };
-  static const _kitchen = {'new': 'Order received', 'preparing': 'Being prepared', 'ready': 'Ready for pickup'};
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +148,8 @@ class _TicketScreenState extends State<TicketScreen> {
       if (status == 'paid') ...[
         const SizedBox(height: 16),
         Center(child: Text('Token ${t['token']}', style: tt.displaySmall?.copyWith(fontWeight: FontWeight.w800, color: kOrange))),
-        Center(child: Text(_kitchen[t['orderStatus']] ?? 'Order received', style: tt.titleMedium)),
+        const SizedBox(height: 8),
+        OrderStatusCard(ticket: t),
       ],
       if (status == 'awaiting_payment' && upi != null && upi['status'] == 'pending') ...[
         const SizedBox(height: 16),

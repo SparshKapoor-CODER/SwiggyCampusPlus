@@ -1,9 +1,12 @@
 // Order tab: pick outlet and budget, get combos with reasons, "Not for me", "Show cheaper", "Order at counter".
 // Prices are never computed here: they come from the server for every student alike.
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 import 'api.dart';
 import 'common.dart';
+import 'menu_screen.dart';
 import 'session.dart';
 import 'ticket_screen.dart';
 
@@ -23,6 +26,10 @@ class _OrderScreenState extends State<OrderScreen> {
   bool _busy = false;
   String? _error;
   Json? _active; // an unfinished ticket, if there is one
+  Json? _paid; // today's paid order that is still being prepared (or ready), for the status card
+  final Set<String> _dismissed = {}; // "Got it" on a ready order, saved on the phone so it stays hidden after a restart
+  static const _store = FlutterSecureStorage();
+  Timer? _timer;
 
   ApiClient get _api => context.read<Session>().api;
 
@@ -30,10 +37,29 @@ class _OrderScreenState extends State<OrderScreen> {
   void initState() {
     super.initState();
     _init();
+    // Same 3-second polling as the ticket screen; only while something is live or being prepared.
+    _timer = Timer.periodic(const Duration(seconds: 3), (_) {
+      final waiting = _active != null || (_paid != null && _paid!['orderStatus'] != 'ready');
+      if (waiting && !_busy) _loadActive();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  static bool _today(dynamic iso) {
+    final d = DateTime.tryParse('${iso ?? ''}')?.toLocal();
+    final n = DateTime.now();
+    return d != null && d.year == n.year && d.month == n.month && d.day == n.day;
   }
 
   Future<void> _init() async {
     try {
+      final saved = await _store.read(key: 'dismissed_orders');
+      if (saved != null && saved.isNotEmpty) _dismissed.addAll(saved.split(','));
       final outlets = await _api.outlets();
       final p = await _api.profile();
       if (!mounted) return;
@@ -54,7 +80,14 @@ class _OrderScreenState extends State<OrderScreen> {
     try {
       final list = await _api.tickets();
       final live = list.where((t) => const ['open', 'at_counter', 'awaiting_payment'].contains(t['status'])).toList();
-      if (mounted) setState(() => _active = live.isEmpty ? null : live.first);
+      // The list is newest first. The status comes from the ticket's orderStatus, set by the server.
+      final paid = list.where((t) => t['status'] == 'paid' && const ['new', 'preparing', 'ready'].contains(t['orderStatus']) && _today(t['createdAt']) && !_dismissed.contains(t['id'])).toList();
+      if (mounted) {
+        setState(() {
+          _active = live.isEmpty ? null : live.first;
+          _paid = paid.isEmpty ? null : paid.first;
+        });
+      }
     } on ApiException catch (_) {/* the banner is optional */}
   }
 
@@ -117,6 +150,22 @@ class _OrderScreenState extends State<OrderScreen> {
     }
   }
 
+  Future<void> _dismiss(String id) async {
+    setState(() { _dismissed.add(id); _paid = null; });
+    final keep = _dismissed.toList();
+    await _store.write(key: 'dismissed_orders', value: keep.sublist(keep.length > 30 ? keep.length - 30 : 0).join(','));
+  }
+
+  Future<void> _openPaid() async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => TicketScreen(ticketId: _paid!['id'] as String)));
+    if (mounted) await _loadActive();
+  }
+
+  Future<void> _openMenu() async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => MenuScreen(outletId: _outletId!, outletName: _outletName(_outletId))));
+    if (mounted) await _loadActive();
+  }
+
   Future<void> _openActive() async {
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => TicketScreen(ticketId: _active!['id'] as String)));
     if (mounted) await _loadActive();
@@ -128,6 +177,14 @@ class _OrderScreenState extends State<OrderScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        if (_paid != null)
+          OrderStatusCard(
+            ticket: _paid!,
+            onOpen: _openPaid,
+            onDismiss: _paid!['orderStatus'] == 'ready'
+                ? () => _dismiss(_paid!['id'] as String)
+                : null,
+          ),
         if (_active != null)
           Card(
             color: kTint,
@@ -151,6 +208,7 @@ class _OrderScreenState extends State<OrderScreen> {
         Text('Budget: ${rs(_budget)}', style: t.titleMedium),
         Slider(value: _budget, min: 20, max: 300, divisions: 28, label: rs(_budget), onChanged: _busy ? null : (v) => setState(() => _budget = v)),
         FilledButton(onPressed: _busy || _outletId == null ? null : () => _suggest(), child: const Text('Suggest combos for me')),
+        OutlinedButton.icon(onPressed: _busy || _outletId == null ? null : _openMenu, icon: const Icon(Icons.menu_book_outlined), label: const Text('Browse full menu')),
         if (_busy) const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()),
         if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
         const SizedBox(height: 12),

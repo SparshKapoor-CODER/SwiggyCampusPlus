@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'data_screen.dart';
 import 'order_screen.dart';
+import 'orders_screen.dart';
 import 'session.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -22,12 +23,18 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text('Hi ${s.name ?? 'there'}'),
         actions: [IconButton(tooltip: 'Sign out', icon: const Icon(Icons.logout), onPressed: () => context.read<Session>().signOut())],
       ),
-      body: IndexedStack(index: _tab, children: const [OrderScreen(), DataScreen()]),
+      // The Order tab stays alive (it polls the order status); the other two reload each time they are opened.
+      body: IndexedStack(index: _tab, children: [
+        const OrderScreen(),
+        _tab == 1 ? const OrdersScreen() : const SizedBox.shrink(),
+        _tab == 2 ? const DataScreen() : const SizedBox.shrink(),
+      ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.restaurant_menu), label: 'Order'),
+          NavigationDestination(icon: Icon(Icons.receipt_long), label: 'My orders'),
           NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'My data'),
         ],
       ),

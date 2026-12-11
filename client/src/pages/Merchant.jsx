@@ -3,8 +3,8 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 import Badge from '../components/Badge.jsx';
 import { api, rupees } from '../lib/api.js';
 
-const NEXT = { new: ['preparing', 'Start preparing'], preparing: ['ready', 'Mark ready'] };
-const PILL = { new: 'bg-tint text-swiggy', preparing: 'bg-yellow-100 text-yellow-800', ready: 'bg-green-100 text-green-800' };
+const NEXT = { new: ['preparing', 'Start preparing'], preparing: ['ready', 'Mark ready'], ready: ['collected', 'Mark collected'] };
+const PILL = { new: 'bg-tint text-swiggy', preparing: 'bg-yellow-100 text-yellow-800', ready: 'bg-green-100 text-green-800', collected: 'bg-gray-100 text-gray-600' };
 const time = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
 
 const Stat = ({ title, value }) => (
@@ -30,11 +30,12 @@ export default function Merchant() {
       </div>
       {msg && <p className="text-sm text-muted">{msg}</p>}
 
-      <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 md:grid-cols-5">
         <Stat title="Today's sales" value={rupees(today.sales)} />
         <Stat title="Orders today" value={today.orders} />
         <Stat title="Average bill" value={rupees(today.avgBill)} />
         <Stat title="Repeat students today" value={today.repeatStudents} />
+        <Stat title="Collected today" value={today.collected ?? 0} />
       </section>
 
       <section className="rounded-2xl border border-black/10 p-4">
@@ -42,7 +43,7 @@ export default function Merchant() {
         {live.length === 0 && <p className="mt-3 text-sm text-muted">No orders yet today. Confirm one from the cashier POS and it appears here.</p>}
         <ul className="mt-3 divide-y divide-black/5">
           {live.map((o) => (
-            <li key={o.orderId} className="flex flex-wrap items-center gap-3 py-3">
+            <li key={o.orderId} className={`flex flex-wrap items-center gap-3 py-3 ${o.status === 'collected' ? 'opacity-60' : ''}`}>
               <span className="font-mono font-semibold">{o.kotNo}</span>
               <span className="text-sm text-muted">{time(o.time)} · {o.student}</span>
               <span className="flex-1 text-sm">{o.items.map((i) => `${i.qty} x ${i.name}`).join(', ')}</span>

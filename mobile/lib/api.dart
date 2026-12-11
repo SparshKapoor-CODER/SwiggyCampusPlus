@@ -27,6 +27,13 @@ class ApiException implements Exception {
     'ticket-changed': 'The order changed at the counter. Check it again.',
     'wrong-state': 'That is not possible at this step.',
     'ticket-not-found': 'Order not found.',
+    'diet-invalid': 'Choose veg, eggetarian or non-veg.',
+    'birthday-invalid': 'That birthday is not valid.',
+    'consent-invalid': 'That setting could not be changed.',
+    'item-unknown': 'That item is not on any menu.',
+    'list-full': 'That list is full.',
+    'confirm-required': 'Please confirm first.',
+    'nothing-to-update': 'Nothing to change.',
   };
   String get message => _messages[code] ?? 'Something went wrong ($code).';
   @override
@@ -49,9 +56,11 @@ class ApiClient {
     final headers = {'Content-Type': 'application/json', if (token != null) 'Authorization': 'Bearer $token'};
     final http.Response r;
     try {
-      final f = method == 'GET'
-          ? http.get(uri, headers: headers)
-          : http.post(uri, headers: headers, body: jsonEncode(body ?? {}));
+      final f = switch (method) {
+        'GET' => http.get(uri, headers: headers),
+        'PATCH' => http.patch(uri, headers: headers, body: jsonEncode(body ?? {})),
+        _ => http.post(uri, headers: headers, body: jsonEncode(body ?? {})),
+      };
       r = await f.timeout(const Duration(seconds: 10));
     } on TimeoutException {
       throw ApiException(0, 'network');
@@ -84,6 +93,16 @@ class ApiClient {
   Future<Json> me() => _send('GET', '/api/student/me');
   Future<Json> profile() => _send('GET', '/api/student/profile');
   Future<Json> dataCentre() => _send('GET', '/api/student/data-centre');
+  Future<Json> updateProfile(Json fields) => _send('PATCH', '/api/student/profile', fields);
+  Future<Json> updateConsent(Json fields) => _send('PATCH', '/api/student/consent', fields);
+  Future<void> removeNotForMe(String itemName) => _send('POST', '/api/student/dont-show/remove', {'itemName': itemName});
+  Future<Json> deleteHistory() => _send('POST', '/api/student/history/delete', {'confirm': true});
+  // Public outlet menu (items with id, name, category, price, diet, available). The server marks out-of-stock items.
+  Future<List<Json>> menu(String outletId) async {
+    final r = await _send('GET', '/api/menu/$outletId');
+    final d = r['data'];
+    return _list(d is Map ? d['items'] : (d is List ? d : r['items']));
+  }
   Future<List<Json>> outlets() async => _list((await _send('GET', '/api/outlets'))['data']);
 
   // combos
