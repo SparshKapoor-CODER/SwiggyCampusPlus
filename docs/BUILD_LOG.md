@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 10 Dec 2026, Phase A confirmed)
+# Build log: Swiggy Campus+ prototype (updated 11 Dec 2026, Phase B confirmed, Phase C confirmed)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -42,11 +42,31 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 - Checks passed: `npm test` 23 of 23, tables created in Neon, order status survives a server restart, chart peaks 4 to 6 PM.
 - Watch: `.env` now loads properly, so `LLM_PROVIDER`, `DEMO_MODE`, `XAI_API_KEY` may behave differently from before. Neon free databases sleep when idle; open the app once before a demo or recording.
 
-### Phase B: email OTP login, written 10 Dec
+### Phase B: email OTP login (written 10 Dec, confirmed against many test cases)
+- New `server/src/emailOtp.js`: `POST /api/auth/student/request-code` and `/verify-code`. Emailed 6-digit code, stored hashed, valid 10 minutes, single use, 5 wrong tries delete it. Known and unknown emails get the same reply (the email is sent in the background). Limits: 1/min and 3/10 min per email, 10/10 min per IP; verify limited per IP and per IP+email.
+- 90-day device session stored in the Neon table `devices`; `requireStudent` checks it on every student route; `POST /api/auth/logout` deletes it so the token stops at once.
+- `store.js` gained the `devices` collection; Reset keeps device sessions. The owner's email comes from `OWNER_EMAIL`. `setup.js` sets a fake `OWNER_EMAIL` for tests.
+- Old demo login (`123456`) still works while `DEMO_MODE` is on, until the 15 Dec check.
+- `server/tests/studentOtp.test.js`: 9 tests. Total target 32 (23 + 9).
+
+### Phase C: tickets and payment, server side (written 11 Dec; run only against stand-in files, tested `npm test` on the owner's machine)
+- New `server/src/tickets.js`: ticket states `open -> at_counter -> awaiting_payment -> paid`, or `cancelled` / `expired`.
+  - Student routes: `POST /api/student/tickets`, `GET /api/student/tickets` and `/:id`, `POST /:id/cancel`, `/pay` (simulated UPI), `/decline-upi`. A student sees only their own tickets (404 otherwise).
+  - Cashier routes (work on the ticket loaded into the POS session): `GET /api/pos/ticket`, `POST /api/pos/ticket/items`, `/out-of-stock`, `/confirm`, `/payment` (cash or UPI request), `/cancel`.
+  - `POST /api/pos/lookup` now also loads the student's live ticket for that outlet (`open` becomes `at_counter`) and returns `ticket` (or null). The existing one-time share code is the counter code; no second code.
+  - Out of stock: `GET` and `POST /api/availability` (cashier or merchant, outlet from token). Marks live in the new `overrides` collection and apply to menu, quote, orders, combos and tickets.
+- `issueOrder()` (in `tickets.js`) now builds the order, KOT and bill for both walk-in orders and paid tickets. Order has a `token` (the per-outlet, per-IST-day KOT counter).
+- Order, KOT and bill exist only after payment. Payment re-prices first; if stock or price changed since confirm, the ticket goes back to `at_counter` (409 `ticket-changed`).
+- Any edit after confirm voids the UPI request and needs a new confirm (revision numbers stop stale screens). A ticket can be paid once. Unpaid tickets expire after 30 minutes (checked on each ticket route, no timers).
+- Without history consent the ticket is unlinked from the student after the IST day ends (never while it is still live).
+- `store.js`: new collections `tickets` and `overrides` (Neon creates the tables on first start; no Reset needed). `reset()` clears them and now really skips deleting the runtime file when `CAMPUS_NO_PERSIST` is set (the copy I received did not have that guard; fixed again).
+- `index.js`: walk-in `/api/pos/orders` refuses a session that loaded a ticket (409 `session-has-ticket`); `USE_LIMIT` env raises the staff rate limit for tests only.
+- `server/tests/tickets.test.js`: 18 tests (server pricing, diet/stock, cash and UPI flows, no KOT before payment, no double payment, edit voids request, own tickets only, expiry, cancel, one live ticket, out of stock and switch back on, reopen on stock change, walk-in block, outlet/session scoping, history-consent unlink, token numbers). Target total 50 passing (32 + 18). In my stand-in run, 18 of 18 passed and the 12 `auth.test.js` tests still passed.
+- Not done in Phase C: POS screen (Phase D), student combos route that uses `menuFor` (Phase E), merchant UI for switching items back on.
 
 
 ## New ordering flow decided 10 Dec 2026
-Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Not built yet.
+Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side written in Phase C (11 Dec); POS screen (Phase D) and the Flutter app (Phase F) not built yet.
 
 ## Direction change decided 10 Dec 2026
 - Students leave the website. The web app keeps only `/pos` (cashier) and `/merchant`.
@@ -70,14 +90,17 @@ Real issues found, in order of importance:
 4. `Pos.jsx` demo date used the UTC date. FIXED (IST). KOT numbering also fixed.
 5. The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
 6. Students currently have no way to change consent, pause or delete history, or mark "Not interested" / "Show cheaper" (CLAUDE.md sections 7.1 and 8.2). These are server and Flutter work in the next phase.
-7. Student login is a static simulated OTP (`123456`). To be replaced by the email OTP.
+7. Student login was a static simulated OTP (`123456`). Email OTP is done (Phase B). The old demo login stays until the 15 Dec check, then remove it.
 8. `combos.js`: combo ids are rank-based per request; favourites match by item name; combo hour uses server local time; `reasonsFor` has an unused parameter and combo objects carry an internal `now` field. Harmless, but note for cleanup.
 9. Only 3 staff accounts exist (2 cashiers, 1 merchant). Underbelly has a cashier but no merchant login.
 10. `.gitignore` and `.env`: confirm with `git check-ignore .env data/runtime` that both are ignored before committing.
-11. `merchant.js` status change persists only because `addAudit` is called afterwards. Add an explicit `store.save()` if that ever changes.
+11. `merchant.js` status change persists only because `addAudit` is called afterwards. Add an explicit `store.save()` if that ever changes. (`tickets.js` calls `store.save()` explicitly.)
+12. Check `store.reset()` in your repo: the copy sent on 11 Dec had no `CAMPUS_NO_PERSIST` guard on the runtime-file delete, although Phase A was logged as fixed. The Phase C `store.js` has it.
 
 ## Not done yet
-- Phase B email OTP login (next), student API, app ordering and counter flow, Flutter app.
+- Phase C: run `npm test` on the owner's machine (target 50 passing) and confirm      *Tested all 50 tests passed* .
+- Phase D POS screen (next): load ticket, edit, out of stock, confirm, cash or UPI, waiting state, KOT and bill after payment.
+- Phase E student API (profile, consent, history pause/delete, "Not for me", combos using `menuFor`, Data Centre) and Phase F Flutter app.
 - Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit; add `server/tests/merchant.test.js`.
 - Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
 - Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).

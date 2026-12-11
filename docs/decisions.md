@@ -30,3 +30,16 @@
 - Student login: emailed 6-digit code (hashed, 10 min, single use, 5 attempts), 90-day device session stored in Neon table devices; logout deletes the session.
 - Owner's email comes from OWNER_EMAIL, not from committed files.
 - The email is sent in the background so timing does not reveal registered emails.
+- Phase C counter code (11 Dec 2026): no separate ticket code. The existing 2-minute single-use share code does both jobs; `/api/pos/lookup` also loads the student's live ticket for that outlet (`open` -> `at_counter`) and stores its id in the POS session.
+- A POS session that loaded a ticket cannot place a walk-in order (409 `session-has-ticket`), so one student cannot be charged twice. Walk-in orders without a ticket work as before.
+- Tickets: 30 minutes from creation, then `expired` (checked lazily on every ticket route, no timers). One live ticket per student: an unused `open` one is replaced by a new one, one at the counter or awaiting payment blocks a new one (409).
+- Order, KOT, bill and token are created only in `settle()` at payment time, after re-pricing. If stock or price changed since confirm, the ticket returns to `at_counter` (409 `ticket-changed`) and nothing is sold.
+- Every change to a ticket bumps its `revision` and voids any UPI request. Confirm and payment must send the revision the cashier saw, so a stale screen cannot confirm or charge.
+- Token number = per-outlet, per-IST-day KOT counter, stored on the order and the ticket. The KOT itself is unchanged (items only, masked ID).
+- Out of stock = rows in the `overrides` collection (`outletId:itemId`). They only switch an item off; items the menu lists as unavailable stay unavailable. Applied to the public menu, POS menu, quote, orders, combos and tickets. Cashier or merchant can switch back on; outlet comes from the token.
+- Without history consent, a ticket keeps the student link for the rest of the IST day, then `sweep()` sets `regNo` to null (only once the ticket is no longer live). The order itself was already a guest order.
+- UPI is simulated: the student's Pay button (`/pay`) completes it. No real money moves. Labels stay `Simulated`.
+- Ticket changes call `store.save()` explicitly (plus an audit entry) and do not rely on `addAudit` to persist.
+- `reset()` also clears tickets and out-of-stock marks (seed data), and still keeps device sessions.
+- `USE_LIMIT` env var raises the per-staff rate limit (default 60 per minute); only the ticket tests set it.
+- No new dependency in Phase C.

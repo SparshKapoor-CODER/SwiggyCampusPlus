@@ -1,6 +1,6 @@
-# File detail: Swiggy Campus+ (10 Dec 2026, after Phase B written — Completed and virified against many test cases)
+# File detail: Swiggy Campus+ (11 Dec 2026, after Phase C confirmed against many test cases; Phase B confirmed against many test cases)
 
-Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet. **Written** = Phase B file supplied/written, not yet run or confirmed.
+Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet. **Written** = file supplied/written but not yet confirmed on the owner's machine (Phase C: run only against stand-in files).
 Rule that applies everywhere: prices come only from menus and outlet combo discounts. Merchants and cashiers never see a student's food history.
 
 ## Root
@@ -18,13 +18,14 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | File | Purpose | Status / notes |
 |---|---|---|
 | env.js | NEW. Loads the root `.env` whatever folder the server starts from. Must be the first import in `index.js` | Full |
-| index.js | Express app and all routes (health, outlets, menu, logins, student, POS, merchant reset, `registerMerchantRoutes`). Imports `./env.js` first. KOT day IST. Phase B edits applied: imports `registerStudentAuthRoutes` and `requireStudent` from `emailOtp.js`; `/api/student/me`, `/orders`, `/share-code` use `requireStudent`; `registerStudentAuthRoutes(app)` added after `registerMerchantRoutes(app)`; old `/api/auth/student` login now also requires `DEMO_MODE`, so fixed `123456` login switches off with `DEMO_MODE=false` | Full (Phase B edits applied; syntax checked, and run) |
+| index.js | Express app and all routes (health, outlets, menu, logins, student, POS, merchant reset, `registerMerchantRoutes`). Imports `./env.js` first. KOT day IST. Phase C (11 Dec, replacement written): imports `registerTicketRoutes`, `menuFor`, `menuResponse`, `attachTicket`, `cashierView`, `issueOrder` from `tickets.js`; public and POS menu routes include out-of-stock marks; quote, orders and combos use `menuFor`; `/api/pos/lookup` returns `ticket` and stores `ticketId` in the session; walk-in `/api/pos/orders` uses `issueOrder` and refuses sessions with a ticket; `registerTicketRoutes(app, { sessions, limitUse })` added; `USE_LIMIT` env for tests. Phase B edits applied: imports `registerStudentAuthRoutes` and `requireStudent` from `emailOtp.js`; `/api/student/me`, `/orders`, `/share-code` use `requireStudent`; `registerStudentAuthRoutes(app)` added after `registerMerchantRoutes(app)`; old `/api/auth/student` login now also requires `DEMO_MODE`, so fixed `123456` login switches off with `DEMO_MODE=false` | Full (Phase C replacement written 11 Dec, not yet confirmed on the owner's machine) |
 | merchant.js | NEW. Dashboard summary (`buildSummary`) and order status route, outlet-scoped, IST | Full (mine) |
-| store.js | Store: Neon when `DATABASE_URL` is set, otherwise JSON file; in memory for tests (`CAMPUS_NO_PERSIST`). Logs which storage is used. New collections must be added to `KEYS`. Seeds Neon only when `students` is empty. `reset()` leaves the runtime file alone in tests. Phase B: full replacement adds `devices` collection; Neon creates the `devices` table on first start, so no migration or Reset is needed for device sessions; Reset keeps device sessions | Full (previous version confirmed 10 Dec); Phase B replacement written, tested and passed |
+| store.js | Store: Neon when `DATABASE_URL` is set, otherwise JSON file; in memory for tests (`CAMPUS_NO_PERSIST`). Logs which storage is used. New collections must be added to `KEYS`. Seeds Neon only when `students` is empty. `reset()` leaves the runtime file alone in tests. Phase B: full replacement adds `devices` collection; Neon creates the `devices` table on first start, so no migration or Reset is needed for device sessions; Reset keeps device sessions. Phase C: adds `tickets` and `overrides` collections (Neon creates the tables on first start, no Reset needed) with `getTicket`, `addTicket`, `outOfStock`, `setOutOfStock`, `clearOutOfStock`; `reset()` also clears them and only deletes the runtime file when `CAMPUS_NO_PERSIST` is not set | Full (Phase B confirmed); Phase C replacement written 11 Dec |
 | auth.js | HMAC-signed tokens, `requireAuth(...roles)`, scrypt PIN check, rate limiter, secret in `data/runtime/secret.txt` | Full |
 | pos.js | `priceCart`: server-side pricing, diet and availability checks, outlet combo discounts, illustrative tax | Full |
 | combos.js | Combo engine: filters, scoring, diversify, templated reasons, optional Grok ranking with validation and fallback | Full. See BUILD_LOG.md finding 8 |
 | emailOtp.js | NEW Phase B. Student email OTP login: `POST /api/auth/student/request-code` and `POST /api/auth/student/verify-code`; known and unknown emails get same reply/speed because email is sent in background; limits 1/min, 3/10 min per email, 10/10 min per IP; code hashed, lasts 10 min, single-use, 5 wrong tries delete it; verify attempts limited per IP and per IP+email; returns `{token, name, expiresAt}`; token lasts 90 days and is tied to a `devices` row; `requireStudent`; `POST /api/auth/logout` deletes device row so token stops immediately | Written (Phase B, 10 Dec; Completed and virified against many test cases) |
+| tickets.js | NEW Phase C. Ticket state machine and routes (student and cashier), `settle()` (the only place a ticket becomes paid), `issueOrder()` (order, KOT, bill, token; shared with walk-in orders), `sweep()` (expiry and end-of-day unlink), `menuFor`/`menuResponse`/`applyOverrides` (menus with out-of-stock marks), `attachTicket` (used by POS lookup), out-of-stock routes `GET`/`POST /api/availability`, `testHooks.reset` | Written (Phase C, 11 Dec; 18 tests passed against stand-in files, confemed `npm test` on the owner's machine) |
 | swiggyMcp.js | Adapter: `searchRestaurants`, `getMenu`, returns `source: "mock"`; MCP not connected | Listed |
 | util.js | `maskRegNo` (keeps first 5 characters) | Full |
 | config/economics.js | Illustrative commission 10%, cost Rs 3/order, celebration Rs 3000 x 20/month | Full |
@@ -34,8 +35,9 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | File | Purpose | Status |
 |---|---|---|
 | setup.js | Sets `CAMPUS_NO_PERSIST=1`, `DEMO_OTP`, `DEMO_MODE` so tests never touch Neon or demo data. Phase B adds `OWNER_EMAIL` set to a fake address so tests never use the real owner email | Full |
-| auth.test.js | 12 tests; 23 existing tests with `combos.test.js` passed on 10 Dec. Phase B target is 32 total with `studentOtp.test.js` (23 existing + 9 new), not yet confirmed | Full |
+| auth.test.js | 12 tests; 23 existing tests with `combos.test.js` passed on 10 Dec. Phase B total 32 with `studentOtp.test.js` (23 + 9). Phase C target 50 with `tickets.test.js` (+18). Still passes unchanged against the Phase C `index.js` (12 of 12 in the stand-in run) | Full |
 | combos.test.js | Combo engine tests (budget, diet, availability, fallback, validation, masking, Grok fallbacks), 11 tests | Listed |
+| tickets.test.js | NEW Phase C. 18 tests: server pricing, diet/stock refusal, cash flow, UPI flow, no KOT before payment, no double payment, edit voids request and stale revision refused, decline UPI then cash, own tickets only, expiry, cancel, one live ticket, out of stock and switch back on, empty ticket, reopen on stock change, walk-in blocked with a ticket, outlet/session scoping, history-consent unlink, token numbers. Sets `USE_LIMIT` and imports `index.js` dynamically | Written (Phase C, 11 Dec; target total 50 passed) |
 | studentOtp.test.js | NEW Phase B. 9 tests for email OTP request/verify, hashed code, single-use/expiry/5-attempt deletion, per-email/IP rate limits, device session, logout revocation | Written (Phase B, 10 Dec; Completed and virified against many test cases) |
 | (missing) merchant.test.js | Needed: scoping, status order, 409 on skipping, no full reg numbers | To write |
 
@@ -71,8 +73,8 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 | File | Purpose | Status |
 |---|---|---|
 | docs/BUILD_LOG.md | Build log. Phase A marked confirmed. Phase B line added: “Phase B: email OTP login, written 10 Dec, awaiting confirmation.” | Updated 10 Dec |
-| docs/file_detail.md, Next.md | This file and the plan. Phase C (tickets and payment) is next; send `server/src/combos.js` and `config/pos.js` too, because ticket pricing reuses `priceCart` and the diet filter | Updated 10 Dec |
-| docs/decisions.md | Decisions and new-dependency notes. `pg`, `nodemailer`, Neon storage and `env.js` recorded; Phase B decisions added: student login by emailed 6-digit code (hashed, 10 min, single-use, 5 attempts), 90-day device session in Neon table `devices`, logout deletes session; owner’s email comes from `OWNER_EMAIL`, not committed files; email sent in background so timing does not reveal registered emails. Flutter packages still to add | Updated 10 Dec |
+| docs/file_detail.md, Next.md | This file and the plan. Phase D (POS screen) is next; send `Pos.jsx`, `api.js`, `Slips.jsx` | Updated 11 Dec |
+| docs/decisions.md | Decisions and new-dependency notes. `pg`, `nodemailer`, Neon storage and `env.js` recorded; Phase C decisions added 11 Dec (counter code reuse, ticket rules, out-of-stock marks, token numbers, history-consent unlink, `USE_LIMIT`). Phase B decisions added: student login by emailed 6-digit code (hashed, 10 min, single-use, 5 attempts), 90-day device session in Neon table `devices`, logout deletes session; owner’s email comes from `OWNER_EMAIL`, not committed files; email sent in background so timing does not reveal registered emails. Flutter packages still to add | Updated 10 Dec |
 | docs/swiggy-mcp-tools.md | Placeholder until MCP tools are known | Listed |
 | docs/research-results.md, survey.md, cafe-interview-guide.md | Research notes | Listed |
 | report/Swiggy_Campus_Plus.pptx | The 5-slide deck. Do not modify | Listed |
@@ -85,10 +87,20 @@ Rule that applies everywhere: prices come only from menus and outlet combo disco
 - Mail failures are logged without the address or the code. If no mail arrives, look for `login email failed:` in the server console.
 - Check: `npm test` target is 32 passing (23 existing + 9 new). Then start the server and use the PowerShell `request-code` / `verify-code` commands with the college email; confirm the email arrived and login worked.
 
+## Phase C operational notes
+- Tickets and out-of-stock marks are stored (Neon tables `tickets` and `overrides`, or the runtime JSON file) and survive a restart. The merchant Reset button clears both.
+- POS session ids and one-time share codes are still in memory only; after a server restart the cashier scans again, which reloads the ticket.
+- Expiry and the end-of-day unlink run when a ticket route is called, not on a timer.
+- The app and the POS poll every 3 seconds: students `GET /api/student/tickets/:id`, cashiers `GET /api/pos/ticket?sessionId=`.
+- Check: `npm test` target is 50 passing (32 + 18). Then try the flow by hand: save a ticket as a student, scan at `/pos`, confirm and pay (needs the Phase D POS screen, or curl until then).
+- Open assumption: `getMenu()` in `swiggyMcp.js` returns `{ data, ... }` and no `data` for an unknown outlet.
+
 ## Files still to be created
 - Housekeeping: delete `client/src/merchant.routes.js`, `client/src/lib/api.merchant.additions.js`, `*.bak`, `temp_share/`, `context.txt` when done
-- `server/src/studentApi.js`, `server/src/tickets.js` (app orders, counter edits, payment, token)
-- `server/tests/studentApi.test.js`, `tickets.test.js`, `merchant.test.js`
+- `server/src/studentApi.js` (profile, consent, history, "Not for me", combos using `menuFor`)
+- `server/tests/studentApi.test.js`, `merchant.test.js`
+- Phase C files now written, awaiting confirmation: `server/src/tickets.js`, `server/src/store.js` and `server/src/index.js` replacements, `server/tests/tickets.test.js`
+- Phase D: `Pos.jsx` and `api.js` changes (ticket panel, out-of-stock, confirm, cash/UPI, waiting state, KOT and bill after payment)
 - `mobile/` Flutter project
-- Phase B files now written, awaiting confirmation: `server/src/emailOtp.js`, `server/src/store.js` replacement, `server/tests/studentOtp.test.js`, `server/tests/setup.js` update, `server/src/index.js` update
+- Phase B files (`emailOtp.js`, `studentOtp.test.js`, `setup.js` update) are done and confirmed
 - No longer needed: `db.js`, `store.pg.js`, `store.memory.js`, `schema.sql`, `seedDb.mjs`

@@ -1,8 +1,9 @@
-# Next steps and plan (updated 10 Dec 2026, deadline 22 Dec 2026)
+# Next steps and plan (updated 11 Dec 2026, deadline 22 Dec 2026)
 
 ## 0. Owner answers and open checks
 - Database: Neon. Device: real phone over USB (`adb reverse tcp:4000 tcp:4000`). OTP: real emails through Gmail. Android licences accepted.
-- To do: run `npm run seed`, `npm test`, `node scripts/checkSetup.mjs`; check the test email in the college inbox; restart test (see BUILD_LOG.md).
+- Done: `npm run seed`, `node scripts/checkSetup.mjs`, college inbox check, Phase A and B confirmed.
+- To do now: copy the Phase C files (`tickets.js`, `store.js`, `index.js`, `tickets.test.js`), run `npm test` (target 50 passing), then start the server once so Neon creates the `tickets` and `overrides` tables.
 - Housekeeping: delete the two stub files, `*.bak`, `temp_share/`; check `.gitignore`; commit.
 
 ## 1. Core flow: order in app, finish at counter
@@ -30,8 +31,8 @@ Rules:
 ## 2. Build phases
 - **A. Neon storage:** written, Completed.
 - **B. Email OTP login:** 6-digit code, hashed, 10 minutes, single use, 5 attempts, rate limits, same reply for unknown emails, 90-day device session, logout. Add student `email` (owner's from `OWNER_EMAIL`, not in committed files). Keep the old demo login until the app passes the 15 Dec check     (*completed and vified against many cases*).
-- **C. Tickets and payment (server):** `tickets.js`, outlet availability overrides, tests (no double payment, no KOT before payment, edit voids request, student sees only own ticket, expiry).
-- **D. POS screen:** load ticket, edit, out of stock, confirm, cash or UPI, waiting state.
+- **C. Tickets and payment (server):** written 11 Dec, awaiting `npm test` on the owner's machine. `tickets.js`, out-of-stock marks, 18 tests (no double payment, no KOT before payment, edit voids request, student sees only own ticket, expiry). The share code doubles as the counter code; POS lookup loads the ticket. API list is in `PHASE_C_NOTES.md`.
+- **D. POS screen (next):** show the loaded ticket after scan, edit items, "Out of stock" button, confirm, cash or UPI request, waiting state (poll `GET /api/pos/ticket`), then KOT and bill from the paid ticket. Also an availability list so staff can switch items back on.
 - **E. Student API:** profile, consent, history pause/delete, "Not for me", combos, Data Centre.
 - **F. Flutter app:** login, home and combos, menu and cart, counter QR, order status and UPI request, token and bill, orders, Data Centre. Packages: `http`, `flutter_secure_storage`, `qr_flutter`, `provider`. Debug build needs cleartext HTTP allowed for localhost.
 - **G. Celebrations and Party Planner:** package from real menu, booking, merchant Accept/Decline.
@@ -41,9 +42,9 @@ Rules:
 ## 3. Schedule (tight)
 | Date | Work |
 |---|---|
-| 11 Dec | Confirm A, build B |
-| 12 Dec | C |
-| 13 Dec | D, and E for what the app needs first |
+| 11 Dec | A and B confirmed; C written (ahead of plan) |
+| 12 Dec | Confirmed C (`npm test`), start D |
+| 13 Dec | Finish D, and E for what the app needs first |
 | 14-16 Dec | F |
 | 15 Dec evening | **Decision point:** login, order and counter QR must work on the phone. If not, add cart, payment and token to the web Student page instead |
 | 17 Dec | Rest of E, Data Centre |
@@ -62,4 +63,4 @@ If time runs short, cut in this order: H, Food Rescue, celebration extras (decor
 - No secrets in code or logs. Every new dependency gets a line in `docs/decisions.md`.
 
 ## 5. Files to send next
-`server/src/auth.js`, `merchant.js`, `pos.js`, `util.js`, `client/src/pages/Pos.jsx`, `client/src/lib/api.js`, `server/tests/setup.js`, `data/students.json`.
+For Phase D: `client/src/pages/Pos.jsx`, `client/src/lib/api.js`, `client/src/components/Slips.jsx`. Also `server/src/swiggyMcp.js` so I can check what `getMenu()` returns for an unknown outlet.
