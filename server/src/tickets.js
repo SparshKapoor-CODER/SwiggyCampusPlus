@@ -224,6 +224,22 @@ export function registerTicketRoutes(app, { sessions, limitUse }) {
     res.json({ ticket: studentView(t) });
   });
 
+  // The student confirms they have the food. Only after the kitchen marked it ready; the merchant dashboard then shows it as collected.
+  app.post('/api/student/tickets/:id/collected', requireStudent, (req, res) => {
+    const t = mine(req, res); if (!t) return;
+    if (t.status !== 'paid') return res.status(409).json(wrongState(t));
+    const st = store.getState();
+    const kot = st.kots.find((k) => k.orderId === t.orderId);
+    if (!kot) return res.status(409).json({ error: 'wrong-state' });
+    if (kot.status !== 'collected') {
+      if (kot.status !== 'ready') return res.status(409).json({ error: 'not-ready' });
+      kot.status = 'collected';
+      const order = st.orders.find((o) => o.id === t.orderId); if (order) order.status = 'collected';
+      commit(t, studentActor(req), 'order-collected');
+    }
+    res.json({ ticket: studentView(t) });
+  });
+
   // Simulated UPI: the student taps Pay on the request the cashier sent. No real money moves.
   app.post('/api/student/tickets/:id/pay', requireStudent, ah(async (req, res) => {
     const first = mine(req, res); if (!first) return;

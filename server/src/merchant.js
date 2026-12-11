@@ -5,7 +5,7 @@ import { requireAuth } from './auth.js';
 import { economics } from './config/economics.js';
 
 const TZ = 'Asia/Kolkata';
-export const STATUSES = ['new', 'preparing', 'ready'];
+export const STATUSES = ['new', 'preparing', 'ready', 'collected'];
 const dayKey = (iso) => new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ });
 const hourOf = (iso) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(new Date(iso)));
 const label = (h) => `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`;
@@ -23,7 +23,9 @@ export function buildSummary(state, outletId, now = new Date(), eco = economics)
   const repeatStudents = new Set(todays.filter((o) => o.regNo && before.has(o.regNo)).map((o) => o.regNo)).size;
 
   const orderById = new Map(state.orders.map((o) => [o.id, o]));
-  const live = state.kots.filter((k) => mine(k) && dayKey(k.time) === today)
+  const todaysKots = state.kots.filter((k) => mine(k) && dayKey(k.time) === today);
+  const collected = todaysKots.filter((k) => k.status === 'collected').length;
+  const live = todaysKots
     .sort((a, b) => b.time.localeCompare(a.time))
     .map((k) => ({ orderId: k.orderId, kotNo: k.kotNo, time: k.time, student: k.student, items: k.items, status: k.status || 'new', total: orderById.get(k.orderId)?.total ?? 0 }));
 
@@ -43,7 +45,7 @@ export function buildSummary(state, outletId, now = new Date(), eco = economics)
   const variableCost = orders.length * eco.variableCostPerOrder;
   const monthly = Math.round(eco.avgCelebrationBooking * eco.celebrationBookingsPerMonth * eco.commissionRate);
   return {
-    today: { orders: todays.length, sales, avgBill: todays.length ? Math.round(sales / todays.length) : 0, repeatStudents, preparing: live.filter((l) => l.status !== 'ready').length },
+    today: { orders: todays.length, sales, avgBill: todays.length ? Math.round(sales / todays.length) : 0, repeatStudents, preparing: live.filter((l) => (l.status || 'new') === 'new' || l.status === 'preparing').length, collected },
     live, hours, topItems,
     impact: { orders: orders.length, gmv, commission, variableCost, contribution: commission - variableCost, commissionRate: eco.commissionRate, variableCostPerOrder: eco.variableCostPerOrder,
       celebration: { bookingsPerMonth: eco.celebrationBookingsPerMonth, avgBooking: eco.avgCelebrationBooking, monthlyCommission: monthly } },
@@ -64,7 +66,7 @@ export function registerMerchantRoutes(app) {
     const kot = st.kots.find((k) => k.orderId === req.params.orderId);
     // Outlet scoping: a merchant can only touch their own outlet's orders.
     if (!kot || (scope(req) && kot.outletId !== scope(req))) return res.status(404).json({ error: 'order-not-found' });
-    // Only move forward one step (new -> preparing -> ready); re-sending the same status is harmless.
+    // Only move forward one step (new -> preparing -> ready -> collected); re-sending the same status is harmless.
     const cur = kot.status || 'new';
     if (status !== cur && STATUSES.indexOf(status) !== STATUSES.indexOf(cur) + 1) return res.status(409).json({ error: 'status-transition-invalid' });
     kot.status = status;
