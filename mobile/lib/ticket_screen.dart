@@ -26,11 +26,13 @@ class _TicketScreenState extends State<TicketScreen> {
 
   ApiClient get _api => context.read<Session>().api;
 
+  // Keep polling while the ticket is live, or paid and not yet collected (a ready order can still be marked
+  // collected by the merchant). Polling stops once the order is collected, cancelled or expired.
   bool get _keepPolling {
     final t = _t;
     if (t == null) return true;
     final s = t['status'];
-    return _live.contains(s) || (s == 'paid' && t['orderStatus'] != 'ready');
+    return _live.contains(s) || (s == 'paid' && const ['new', 'preparing', 'ready'].contains(t['orderStatus']));
   }
 
   @override
@@ -108,6 +110,22 @@ class _TicketScreenState extends State<TicketScreen> {
     if (yes == true && mounted) await _act(() => _api.cancelTicket(widget.ticketId));
   }
 
+  // "I have collected it": the server stores the last status, so the card stays gone after a restart.
+  Future<void> _collected() async {
+    setState(() { _busy = true; _error = null; });
+    try {
+      await _api.markCollected(widget.ticketId);
+      await _refresh();
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() => _error = e.message);
+        await _refresh();
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   static const _statusText = {
     'open': 'Saved. Go to the counter and show your code.',
     'at_counter': 'The cashier has your order. Wait for them to confirm it.',
@@ -150,6 +168,11 @@ class _TicketScreenState extends State<TicketScreen> {
         Center(child: Text('Token ${t['token']}', style: tt.displaySmall?.copyWith(fontWeight: FontWeight.w800, color: kOrange))),
         const SizedBox(height: 8),
         OrderStatusCard(ticket: t),
+        if (t['orderStatus'] == 'ready')
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: FilledButton(onPressed: _busy ? null : _collected, child: const Text('I have collected it')),
+          ),
       ],
       if (status == 'awaiting_payment' && upi != null && upi['status'] == 'pending') ...[
         const SizedBox(height: 16),

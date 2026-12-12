@@ -27,6 +27,7 @@ class ApiException implements Exception {
     'ticket-changed': 'The order changed at the counter. Check it again.',
     'wrong-state': 'That is not possible at this step.',
     'ticket-not-found': 'Order not found.',
+    'not-ready': 'This order is not ready to collect yet.',
     'diet-invalid': 'Choose veg, eggetarian or non-veg.',
     'birthday-invalid': 'That birthday is not valid.',
     'consent-invalid': 'That setting could not be changed.',
@@ -120,4 +121,7 @@ class ApiClient {
   Future<Json> payTicket(String id) => _ticketPost(id, 'pay');
   Future<Json> declineUpi(String id) => _ticketPost(id, 'decline-upi');
   Future<Json> shareCode() => _send('POST', '/api/student/share-code');
+  // Last step of an order: the student has picked it up. Stored on the server, so the card stays gone after a restart.
+  // The reply is not used; the callers reload the ticket list or ticket afterwards.
+  Future<void> markCollected(String id) => _send('POST', '/api/student/tickets/$id/collected');
 }

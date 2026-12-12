@@ -1,4 +1,4 @@
-// Signed-in shell: two tabs. "Order" is the combo and counter flow, "My data" is the Data Centre.
+// Signed-in shell: three tabs. "Order" is the combo and counter flow, "My orders" is the order history, "My data" is the Data Centre.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'data_screen.dart';

@@ -23,9 +23,9 @@ class SimBadge extends StatelessWidget {
 }
 
 // Words the student sees for the kitchen status. The server decides the status; the app never advances it.
-const kStatusWords = {'new': 'Pending', 'preparing': 'Preparing', 'ready': "Done, it's hot"};
+const kStatusWords = {'new': 'Pending', 'preparing': 'Preparing', 'ready': "Done, it's hot", 'collected': 'Collected'};
 
-// Live order status for a paid ticket: Pending -> Preparing -> Done, it's hot.
+// Live order status for a paid ticket: Pending -> Preparing -> Done, it's hot -> Collected.
 class OrderStatusCard extends StatelessWidget {
   const OrderStatusCard({super.key, required this.ticket, this.onOpen, this.onDismiss});
   final Map<String, dynamic> ticket;
@@ -36,9 +36,9 @@ class OrderStatusCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = (ticket['orderStatus'] as String?) ?? 'new';
-    final step = _steps.indexOf(s).clamp(0, 2);
+    final step = s == 'collected' ? 2 : _steps.indexOf(s).clamp(0, 2);
     final ready = s == 'ready';
-    final color = ready ? const Color(0xFF2E7D32) : kOrange;
+    final color = s == 'collected' ? kGrey : (ready ? const Color(0xFF2E7D32) : kOrange);
     return Card(
       elevation: 0,
       color: ready ? const Color(0xFFE8F5E9) : kTint,

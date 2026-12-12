@@ -2,7 +2,6 @@
 // Prices are never computed here: they come from the server for every student alike.
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 import 'api.dart';
 import 'common.dart';
@@ -27,8 +26,6 @@ class _OrderScreenState extends State<OrderScreen> {
   String? _error;
   Json? _active; // an unfinished ticket, if there is one
   Json? _paid; // today's paid order that is still being prepared (or ready), for the status card
-  final Set<String> _dismissed = {}; // "Got it" on a ready order, saved on the phone so it stays hidden after a restart
-  static const _store = FlutterSecureStorage();
   Timer? _timer;
 
   ApiClient get _api => context.read<Session>().api;
@@ -37,9 +34,10 @@ class _OrderScreenState extends State<OrderScreen> {
   void initState() {
     super.initState();
     _init();
-    // Same 3-second polling as the ticket screen; only while something is live or being prepared.
+    // Same 3-second polling as the ticket screen; only while something is live or a paid order is still on the card
+    // (including "ready", so the card goes away when the merchant marks the order collected).
     _timer = Timer.periodic(const Duration(seconds: 3), (_) {
-      final waiting = _active != null || (_paid != null && _paid!['orderStatus'] != 'ready');
+      final waiting = _active != null || _paid != null;
       if (waiting && !_busy) _loadActive();
     });
   }
@@ -58,8 +56,6 @@ class _OrderScreenState extends State<OrderScreen> {
 
   Future<void> _init() async {
     try {
-      final saved = await _store.read(key: 'dismissed_orders');
-      if (saved != null && saved.isNotEmpty) _dismissed.addAll(saved.split(','));
       final outlets = await _api.outlets();
       final p = await _api.profile();
       if (!mounted) return;
@@ -81,7 +77,8 @@ class _OrderScreenState extends State<OrderScreen> {
       final list = await _api.tickets();
       final live = list.where((t) => const ['open', 'at_counter', 'awaiting_payment'].contains(t['status'])).toList();
       // The list is newest first. The status comes from the ticket's orderStatus, set by the server.
-      final paid = list.where((t) => t['status'] == 'paid' && const ['new', 'preparing', 'ready'].contains(t['orderStatus']) && _today(t['createdAt']) && !_dismissed.contains(t['id'])).toList();
+      // A collected order is no longer new, preparing or ready, so it drops out of this list by itself.
+      final paid = list.where((t) => t['status'] == 'paid' && const ['new', 'preparing', 'ready'].contains(t['orderStatus']) && _today(t['createdAt'])).toList();
       if (mounted) {
         setState(() {
           _active = live.isEmpty ? null : live.first;
@@ -150,10 +147,16 @@ class _OrderScreenState extends State<OrderScreen> {
     }
   }
 
-  Future<void> _dismiss(String id) async {
-    setState(() { _dismissed.add(id); _paid = null; });
-    final keep = _dismissed.toList();
-    await _store.write(key: 'dismissed_orders', value: keep.sublist(keep.length > 30 ? keep.length - 30 : 0).join(','));
+  // "Got it" on the green Done card: the server stores that the order was collected, so the card stays gone after a restart.
+  Future<void> _gotIt(String id) async {
+    try {
+      await _api.markCollected(id);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+      return;
+    }
+    if (mounted) setState(() => _paid = null);
+    await _loadActive();
   }
 
   Future<void> _openPaid() async {
@@ -181,9 +184,7 @@ class _OrderScreenState extends State<OrderScreen> {
           OrderStatusCard(
             ticket: _paid!,
             onOpen: _openPaid,
-            onDismiss: _paid!['orderStatus'] == 'ready'
-                ? () => _dismiss(_paid!['id'] as String)
-                : null,
+            onDismiss: _paid!['orderStatus'] == 'ready' ? () => _gotIt(_paid!['id'] as String) : null,
           ),
         if (_active != null)
           Card(
