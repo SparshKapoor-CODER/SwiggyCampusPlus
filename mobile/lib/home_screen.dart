@@ -1,6 +1,7 @@
-// Signed-in shell: three tabs. "Order" is the combo and counter flow, "My orders" is the order history, "My data" is the Data Centre.
+// Signed-in shell: four tabs. "Order" is the combo and counter flow, "My orders" is the order history, "My data" is the Data Centre, "Celebrate" is the Party Planner.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'celebrations_screen.dart';
 import 'data_screen.dart';
 import 'order_screen.dart';
 import 'orders_screen.dart';
@@ -23,11 +24,12 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text('Hi ${s.name ?? 'there'}'),
         actions: [IconButton(tooltip: 'Sign out', icon: const Icon(Icons.logout), onPressed: () => context.read<Session>().signOut())],
       ),
-      // The Order tab stays alive (it polls the order status); the other two reload each time they are opened.
+      // The Order tab stays alive (it polls the order status); the others reload each time they are opened.
       body: IndexedStack(index: _tab, children: [
         const OrderScreen(),
         _tab == 1 ? const OrdersScreen() : const SizedBox.shrink(),
         _tab == 2 ? const DataScreen() : const SizedBox.shrink(),
+        _tab == 3 ? const CelebrationsScreen() : const SizedBox.shrink(),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
@@ -36,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(icon: Icon(Icons.restaurant_menu), label: 'Order'),
           NavigationDestination(icon: Icon(Icons.receipt_long), label: 'My orders'),
           NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'My data'),
+          NavigationDestination(icon: Icon(Icons.celebration_outlined), label: 'Celebrate'),
         ],
       ),
     );

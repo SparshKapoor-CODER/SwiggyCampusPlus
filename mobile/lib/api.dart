@@ -35,6 +35,22 @@ class ApiException implements Exception {
     'list-full': 'That list is full.',
     'confirm-required': 'Please confirm first.',
     'nothing-to-update': 'Nothing to change.',
+    'guests-required': 'Say how many guests are coming.',
+    'guests-invalid': 'Choose between 4 and 15 guests.',
+    'occasion-invalid': 'Choose one of the occasions.',
+    'party-budget-invalid': 'Enter a budget between ₹1 and ₹50,000.',
+    'outlet-no-celebrations': 'That outlet does not take celebrations.',
+    'time-invalid': 'That date and time is not valid.',
+    'time-required': 'Pick a date and time first.',
+    'too-soon': 'Book at least 6 hours ahead.',
+    'too-far': 'Book at most 30 days ahead.',
+    'menu-too-small': 'This menu has too few items for a party package.',
+    'over-budget': 'The package is over your budget. Raise the budget or change the plan.',
+    'package-changed': 'The package changed. Plan it again to see the new total.',
+    'too-many-bookings': 'You already have 3 open celebration requests.',
+    'duplicate-booking': 'You already requested this outlet at that time.',
+    'booking-not-found': 'Booking not found.',
+    'booking-closed': 'Only a request that is still waiting can be cancelled here.',
   };
   String get message => _messages[code] ?? 'Something went wrong ($code).';
   @override
@@ -110,6 +126,13 @@ class ApiClient {
   Future<Json> combos({required String outletId, required num budget, bool cheaper = false}) =>
       _send('POST', '/api/student/combos', {'outletId': outletId, 'budget': budget, if (cheaper) 'cheaper': true});
   Future<void> notForMe(String itemName) => _send('POST', '/api/student/dont-show', {'itemName': itemName});
+
+  // celebrations (Party Planner). The server prices every package from the outlet menu; the app only shows it.
+  Future<Json> celebrationOptions() => _send('GET', '/api/student/celebrations/options');
+  Future<Json> planParty(Json body) => _send('POST', '/api/student/celebrations/plan', body);
+  Future<Json> requestBooking(Json body) async => (await _send('POST', '/api/student/celebrations/bookings', body))['booking'] as Json;
+  Future<List<Json>> bookings() async => _list((await _send('GET', '/api/student/celebrations/bookings'))['bookings']);
+  Future<Json> cancelBooking(String id) async => (await _send('POST', '/api/student/celebrations/bookings/$id/cancel'))['booking'] as Json;
 
   // tickets
   Future<Json> createTicket(String outletId, List<Json> items) async =>
