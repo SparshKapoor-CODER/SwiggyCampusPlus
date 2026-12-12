@@ -15,6 +15,10 @@ const FRIENDLY = {
   'ticket-changed': 'Stock or price changed. Check the ticket and confirm again.',
   'session-has-ticket': 'This student has an app ticket. Use the ticket, not a walk-in order.',
   'stale-revision': 'The ticket changed on another screen. It has been reloaded.',
+  'booking-not-found': 'That booking was not found for this outlet.',
+  'booking-not-pending': 'That request was already decided or cancelled.',
+  'booking-expired': 'The start time has passed, so it cannot be accepted. You can still decline it.',
+  'decision-invalid': 'Choose accept or decline.',
 };
 
 async function req(path, { method = 'GET', body } = {}) {
@@ -51,6 +55,7 @@ export const api = {
   setAvailability: (b) => post('/api/availability', b),
   merchantSummary: () => req('/api/merchant/summary'),
   merchantSetStatus: (orderId, status) => post(`/api/merchant/orders/${encodeURIComponent(orderId)}/status`, { status }),
+  merchantDecideBooking: (id, decision) => post(`/api/merchant/bookings/${encodeURIComponent(id)}/decision`, { decision }),
   merchantReset: () => post('/api/merchant/reset'),
 };
 export const rupees = (n) => '\u20B9' + new Intl.NumberFormat('en-IN').format(n);

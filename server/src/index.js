@@ -14,6 +14,7 @@ import { registerMerchantRoutes } from './merchant.js';
 import { registerStudentAuthRoutes, requireStudent } from './emailOtp.js';
 import { registerTicketRoutes, menuFor, menuResponse, attachTicket, cashierView, issueOrder } from './tickets.js';
 import { registerStudentApi } from './studentApi.js';
+import { registerCelebrationRoutes } from './celebrations.js';
 
 const DEMO_MODE = process.env.DEMO_MODE !== 'false'; // simulated QR scan and demo logins; set DEMO_MODE=false to disable
 const DEMO_OTP = process.env.DEMO_OTP || '123456';   // simulated OTP, labelled Simulated in the UI
@@ -160,6 +161,7 @@ registerMerchantRoutes(app);
 registerStudentAuthRoutes(app);
 registerTicketRoutes(app, { sessions, limitUse });
 registerStudentApi(app);
+registerCelebrationRoutes(app);
 
 app.use((err, _req, res, _next) => { console.error('server error:', err.message); res.status(500).json({ error: 'server-error' }); });
 
