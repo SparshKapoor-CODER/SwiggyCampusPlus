@@ -6,7 +6,8 @@ import express from 'express';
 import cors from 'cors';
 import * as store from './store.js';
 import { getCombos } from './combos.js';
-import { priceCart } from './pos.js';
+import { priceCart, birthdayNear } from './pos.js';
+import { adjustments } from './config/adjustments.js';
 import { searchRestaurants, getMenu } from './swiggyMcp.js';
 import { sign, requireAuth, pinMatches, makeLimiter } from './auth.js';
 import { maskRegNo } from './util.js';
@@ -114,9 +115,9 @@ app.post('/api/pos/lookup', requireAuth('cashier'), limitUse, (req, res) => {
   store.addAudit({ actor: req.auth.sub, action: 'lookup', student: maskRegNo(s.regNo) });
   // The cashier sees declared preferences only, and only with consent. Never order history, never dontShow.
   const student = s.consent.personalisation
-    ? { name: s.name, regNo: maskRegNo(s.regNo), diet: s.diet, budget: s.budget, favourites: s.favourites, birthday: s.consent.birthday ? s.birthday : null, consent: s.consent }
+    ? { name: s.name, regNo: maskRegNo(s.regNo), diet: s.diet, budget: s.budget, favourites: s.favourites, birthday: s.consent.birthday ? s.birthday : null, birthdayEligible: birthdayNear(s), consent: s.consent }
     : { name: s.name, regNo: maskRegNo(s.regNo), consent: s.consent, plain: true };
-  res.json({ sessionId: id, student, ticket: ticket ? cashierView(ticket) : null, source: 'simulated' });
+  res.json({ sessionId: id, student, ticket: ticket ? cashierView(ticket) : null, adjustOptions: { maxPercent: adjustments.maxPercent, reasons: adjustments.reasons, maxComplimentaryValue: adjustments.maxComplimentaryValue }, source: 'simulated' });
 });
 
 app.post('/api/pos/combos', requireAuth('cashier'), limitUse, ah(async (req, res) => {
@@ -131,7 +132,7 @@ app.post('/api/pos/combos', requireAuth('cashier'), limitUse, ah(async (req, res
 app.post('/api/pos/quote', requireAuth('cashier'), limitUse, ah(async (req, res) => {
   const s = getSession(req, res); if (!s) return;
   const menu = await menuFor(s.outletId);
-  const p = priceCart({ menu, items: req.body?.items, student: store.getStudent(s.regNo) });
+  const p = priceCart({ menu, items: req.body?.items, student: store.getStudent(s.regNo), adjust: req.body?.adjust, strictAdjust: true });
   p.error ? res.status(422).json(p) : res.json(p);
 }));
 
@@ -144,7 +145,7 @@ app.post('/api/pos/orders', requireAuth('cashier'), limitUse, ah(async (req, res
   if (!method) return res.status(400).json({ error: 'payment-invalid' });
   const student = store.getStudent(s.regNo);
   const menu = await menuFor(s.outletId);
-  const p = priceCart({ menu, items: req.body?.items, student });
+  const p = priceCart({ menu, items: req.body?.items, student, adjust: req.body?.adjust, strictAdjust: true });
   if (p.error) return res.status(422).json(p);
   const { order, kot, bill } = issueOrder({ student, outletId: s.outletId, pricing: p, method, actor: req.auth.sub });
   sessions.delete(String(req.body.sessionId));

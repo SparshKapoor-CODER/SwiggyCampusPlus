@@ -71,6 +71,7 @@ export function buildSummary(state, outletId, now = new Date(), eco = economics)
   const monthly = Math.round(eco.avgCelebrationBooking * eco.celebrationBookingsPerMonth * eco.commissionRate);
   return {
     today: { orders: todays.length, sales, avgBill: todays.length ? Math.round(sales / todays.length) : 0, repeatStudents, preparing: live.filter((l) => (l.status || 'new') === 'new' || l.status === 'preparing').length, collected },
+    adjustments: { orders: orders.filter((o) => o.adjust).length, value: orders.reduce((n, o) => n + (o.compValue || 0) + (o.cashierDiscount || 0), 0) },
     live, hours, topItems, celebrations: celebrationsSummary(state, outletId, today, eco),
     impact: { orders: orders.length, gmv, commission, variableCost, contribution: commission - variableCost, commissionRate: eco.commissionRate, variableCostPerOrder: eco.variableCostPerOrder,
       celebration: { bookingsPerMonth: eco.celebrationBookingsPerMonth, avgBooking: eco.avgCelebrationBooking, monthlyCommission: monthly } },

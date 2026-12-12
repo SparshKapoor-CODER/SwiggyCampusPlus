@@ -62,12 +62,12 @@ export function issueOrder({ student, outletId, pricing: p, method, actor, via =
   const masked = maskRegNo(student.regNo);
   const payment = { method, status: 'paid (simulated)' };
   // History is stored against the student only if they consented to history; otherwise the order is a guest order.
-  const order = { id: orderId, regNo: student.consent.history ? student.regNo : null, outletId, ts: now.toISOString(), items: p.lines.map(({ itemId, name, price, qty }) => ({ itemId, name, price, qty })), subtotal: p.subtotal, discount: p.discount, tax: p.tax, total: p.total, payment, status: 'new', kotNo, billNo, token };
+  const order = { id: orderId, regNo: student.consent.history ? student.regNo : null, outletId, ts: now.toISOString(), items: p.lines.map(({ itemId, name, price, qty }) => ({ itemId, name, price, qty })), subtotal: p.subtotal, discount: p.discount, tax: p.tax, total: p.total, ...(p.adjust ? { compValue: p.compValue ?? 0, cashierDiscount: p.cashierDiscount ?? 0, adjust: p.adjust } : {}), payment, status: 'new', kotNo, billNo, token };
   const kot = { kotNo, outletId, outletName: outletName(outletId), orderType: posConfig.orderType, time: order.ts, student: masked, items: p.lines.map((l) => ({ name: l.name, qty: l.qty })), note: 'PLEASE PREPARE ORDER' };
-  const bill = { billNo, outletName: outletName(outletId), time: order.ts, student: masked, items: p.lines, subtotal: p.subtotal, discount: p.discount, appliedCombos: p.appliedCombos, taxLabel: p.taxLabel, tax: p.tax, total: p.total, payment };
+  const bill = { billNo, outletName: outletName(outletId), time: order.ts, student: masked, items: p.lines, subtotal: p.subtotal, discount: p.discount, appliedCombos: p.appliedCombos, ...(p.adjust ? { comp: p.comp ?? null, compValue: p.compValue ?? 0, cashierDiscount: p.cashierDiscount ?? 0, cashierPercent: p.adjust.percent ?? 0, cashierReason: p.adjust.reason ?? null } : {}), taxLabel: p.taxLabel, tax: p.tax, total: p.total, payment };
   store.addOrder({ ...order, orderId });
   store.addKot({ ...kot, orderId, status: 'new' });
-  store.addAudit({ actor, action: 'order', student: masked, orderId, via });
+  store.addAudit({ actor, action: 'order', student: masked, orderId, via, ...(p.adjust ? { adjust: p.adjust } : {}) });
   return { order, kot, bill };
 }
 
@@ -95,12 +95,17 @@ function reopen(t) {
 function applyEdit(t, pricing, actor, action) {
   t.items = pricing ? pricing.lines.map(({ itemId, qty }) => ({ itemId, qty })) : [];
   t.pricing = pricing;
+  t.adjust = pricing?.adjust ?? null; // cashier adjustments follow the ticket; an edit that removes the free item drops it
   reopen(t);
   commit(t, actor, action);
 }
 
 // ---------- views ----------
-const pricingView = (p) => p && { subtotal: p.subtotal, discount: p.discount, appliedCombos: p.appliedCombos, tax: p.tax, taxLabel: p.taxLabel, total: p.total };
+const pricingView = (p) => p && {
+  subtotal: p.subtotal, discount: p.discount, appliedCombos: p.appliedCombos, tax: p.tax, taxLabel: p.taxLabel, total: p.total,
+  // Cashier adjustments (staff decisions): a complimentary item and a capped percentage discount, with the reason.
+  comp: p.comp ?? null, compValue: p.compValue ?? 0, cashierDiscount: p.cashierDiscount ?? 0, cashierPercent: p.adjust?.percent ?? 0, cashierReason: p.adjust?.reason ?? null, notes: p.notes ?? [],
+};
 function baseView(t) {
   const kot = t.orderId ? store.getState().kots.find((k) => k.orderId === t.orderId) : null;
   return {
@@ -128,9 +133,9 @@ function settle(t, menu, method, actor) {
   if (t.status !== 'awaiting_payment') return wrongState(t);
   const student = store.getStudent(t.regNo);
   if (!student) return { error: 'student-not-found' };
-  const p = priceCart({ menu, items: t.items, student });
+  const p = priceCart({ menu, items: t.items, student, adjust: t.adjust });
   if (p.error || p.total !== t.pricing.total) {
-    if (!p.error) t.pricing = p;
+    if (!p.error) { t.pricing = p; t.adjust = p.adjust ?? null; }
     reopen(t);
     commit(t, actor, 'ticket-reopened');
     return { error: 'ticket-changed', detail: p.error ?? 'price-changed' };
@@ -285,7 +290,7 @@ export function registerTicketRoutes(app, { sessions, limitUse }) {
     const menu = await menuFor(s.outletId);
     const t = ticketOf(s, res); if (!t) return;
     if (!EDITABLE.includes(t.status)) return res.status(409).json(wrongState(t));
-    const p = priceCart({ menu, items: req.body?.items, student: store.getStudent(t.regNo) });
+    const p = priceCart({ menu, items: req.body?.items, student: store.getStudent(t.regNo), adjust: t.adjust });
     if (p.error) return res.status(422).json(p);
     applyEdit(t, p, req.auth.sub, 'ticket-edited');
     res.json({ ticket: cashierView(t) });
@@ -305,11 +310,36 @@ export function registerTicketRoutes(app, { sessions, limitUse }) {
     if (remaining.length === t.items.length) return res.json({ ticket: cashierView(t), removed: false });
     let p = null;
     if (remaining.length) {
-      p = priceCart({ menu: applyOverrides(s.outletId, base), items: remaining, student: store.getStudent(t.regNo) });
+      p = priceCart({ menu: applyOverrides(s.outletId, base), items: remaining, student: store.getStudent(t.regNo), adjust: t.adjust });
       if (p.error) return res.status(422).json({ ...p, outOfStockSet: true });
     }
     applyEdit(t, p, req.auth.sub, 'ticket-out-of-stock'); // p is null when nothing is left; the cashier adds items or cancels
     res.json({ ticket: cashierView(t), removed: true });
+  }));
+
+  // Cashier adjustments on the loaded ticket: one complimentary item (birthday only) and/or a capped percentage discount with a reason.
+  // Body: { sessionId, comp?: itemId | null, percent?: whole number | null, reason?: id }. A field left out keeps its current value; null or 0 removes it.
+  // Like any edit, this voids a UPI request and needs a new confirm.
+  app.post('/api/pos/ticket/adjust', cashier, limitUse, ah(async (req, res) => {
+    const s = session(req, res); if (!s) return;
+    const b = req.body || {};
+    if ((b.comp != null && typeof b.comp !== 'string') || (b.percent != null && typeof b.percent !== 'number') || (b.reason != null && typeof b.reason !== 'string')) return res.status(400).json({ error: 'adjust-invalid' });
+    const menu = await menuFor(s.outletId);
+    const t = ticketOf(s, res); if (!t) return;
+    if (!EDITABLE.includes(t.status)) return res.status(409).json(wrongState(t));
+    if (!t.items.length) return res.status(409).json({ error: 'ticket-empty' });
+    const cur = t.adjust || {};
+    const next = {
+      comp: 'comp' in b ? b.comp || null : cur.comp ?? null,
+      percent: 'percent' in b ? b.percent || null : cur.percent ?? null,
+      reason: 'reason' in b ? b.reason : cur.reason,
+    };
+    if (!next.percent) next.reason = undefined;
+    const p = priceCart({ menu, items: t.items, student: store.getStudent(t.regNo), adjust: next, strictAdjust: true });
+    if (p.error) return res.status(422).json(p);
+    store.addAudit({ actor: req.auth.sub, action: 'ticket-adjust', ticket: t.id, adjust: p.adjust ?? null });
+    applyEdit(t, p, req.auth.sub, 'ticket-adjusted');
+    res.json({ ticket: cashierView(t) });
   }));
 
   app.post('/api/pos/ticket/confirm', cashier, limitUse, ah(async (req, res) => {
@@ -319,7 +349,7 @@ export function registerTicketRoutes(app, { sessions, limitUse }) {
     if (t.status !== 'at_counter') return res.status(409).json(wrongState(t));
     if (!t.items.length) return res.status(409).json({ error: 'ticket-empty' });
     if (Number(req.body?.revision) !== t.revision) return res.status(409).json({ error: 'revision-changed', ticket: cashierView(t) });
-    const p = priceCart({ menu, items: t.items, student: store.getStudent(t.regNo) });
+    const p = priceCart({ menu, items: t.items, student: store.getStudent(t.regNo), adjust: t.adjust });
     if (p.error) return res.status(422).json(p);
     if (p.total !== t.pricing.total) { applyEdit(t, p, req.auth.sub, 'ticket-repriced'); return res.status(409).json({ error: 'price-changed', ticket: cashierView(t) }); }
     t.status = 'awaiting_payment';
