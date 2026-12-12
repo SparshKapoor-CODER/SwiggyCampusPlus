@@ -218,7 +218,7 @@ class _OrderScreenState extends State<OrderScreen> {
         for (final c in _combos)
           _ComboCard(combo: c, busy: _busy, onOrder: () => _order(c), onNotForMe: () => _notForMe(c)),
         if (_combos.isNotEmpty) OutlinedButton(onPressed: _busy ? null : () => _suggest(cheaper: true), child: const Text('Show cheaper')),
-        if (_combos.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Same item, same price for every student.', style: t.bodySmall?.copyWith(color: kGrey))),
+        if (_combos.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Menu prices are the same for every student. Cafe staff may add a discount or a free birthday item.', style: t.bodySmall?.copyWith(color: kGrey))),
       ],
     );
   }

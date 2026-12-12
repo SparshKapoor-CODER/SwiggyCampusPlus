@@ -207,6 +207,10 @@ class _TicketScreenState extends State<TicketScreen> {
         const Divider(),
         _line('Subtotal', rs(p['subtotal'] as num)),
         if (((p['discount'] as num?) ?? 0) > 0) _line('Combo discount', '-${rs(p['discount'] as num)}'),
+        // Set by cafe staff at the counter: a free birthday item and/or a capped percentage discount.
+        if (p['comp'] != null) _line('Complimentary: ${(p['comp'] as Map)['name']}', '-${rs(p['compValue'] as num)}'),
+        if (((p['cashierDiscount'] as num?) ?? 0) > 0) _line('Cafe discount ${p['cashierPercent']}%', '-${rs(p['cashierDiscount'] as num)}'),
+        for (final n in ((p['notes'] as List?) ?? const []).cast<String>()) Padding(padding: const EdgeInsets.only(top: 2), child: Text(n, style: tt.bodySmall?.copyWith(color: kGrey))),
         _line('${p['taxLabel'] ?? 'Tax'}', rs(p['tax'] as num)),
         _line('Total', rs(p['total'] as num), bold: true),
       ],

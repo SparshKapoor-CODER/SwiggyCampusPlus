@@ -116,7 +116,7 @@ class _MenuScreenState extends State<MenuScreen> {
             for (final i in e.value) _tile(i),
           ],
           const SizedBox(height: 8),
-          Text('Same item, same price for every student. The final total is set at the counter.', style: tt.bodySmall?.copyWith(color: kGrey)),
+          Text('Menu prices are the same for every student. Cafe staff may add a discount or a free birthday item. The final total is set at the counter.', style: tt.bodySmall?.copyWith(color: kGrey)),
           const SizedBox(height: 80),
         ],
       ),
