@@ -109,6 +109,7 @@ export default function Merchant() {
         </div>
         <p className="mt-4 text-sm text-white/80">Celebrations: {impact.celebration.bookingsPerMonth} bookings per month x {rupees(impact.celebration.avgBooking)} x {impact.commissionRate * 100}% commission = <b className="text-swiggy">{rupees(impact.celebration.monthlyCommission)}</b> per month.</p>
         <p className="mt-2 text-sm text-white/80">Accepted bookings so far: {cel.accepted.count} worth {rupees(cel.accepted.value)}, commission at the same rate <b className="text-swiggy">{rupees(cel.accepted.commission)}</b>.</p>
+        {d.adjustments && d.adjustments.orders > 0 && <p className="mt-2 text-sm text-white/80">Cashier adjustments (free birthday items and discounts): {d.adjustments.orders} orders, {rupees(d.adjustments.value)} given in total.</p>}
         <p className="mt-2 text-xs text-white/60">Illustrative assumptions, not actual Swiggy rates. Based on {impact.orders} stored demo orders. Merchants see masked IDs and totals, never a student's food history.</p>
       </section>
     </main>

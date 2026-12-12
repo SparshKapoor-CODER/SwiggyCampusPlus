@@ -43,6 +43,8 @@ export function Bill({ bill }) {
       <div className="mt-2 border-t border-dashed border-muted pt-2">
         <Row l="Subtotal" r={rupees(bill.subtotal)} />
         {bill.discount > 0 && <Row l="Combo discount" r={`- ${rupees(bill.discount)}`} />}
+        {bill.comp && <Row l={`Complimentary: ${bill.comp.name}`} r={`- ${rupees(bill.compValue)}`} />}
+        {bill.cashierDiscount > 0 && <Row l={`Cashier discount ${bill.cashierPercent}%`} r={`- ${rupees(bill.cashierDiscount)}`} />}
         <Row l={bill.taxLabel} r={rupees(bill.tax)} />
         <Row l="TOTAL" r={rupees(bill.total)} bold />
       </div>

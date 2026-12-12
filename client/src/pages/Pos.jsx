@@ -5,7 +5,6 @@ import { Kot, Bill } from '../components/Slips.jsx';
 
 const CHIPS = [50, 100, 150];
 const RANK = { veg: 0, eggetarian: 1, 'non-veg': 2 };
-const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 const card = 'rounded-2xl bg-tint p-4';
 const btn = 'rounded-full bg-swiggy px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
 const input = 'rounded-xl border border-gray-300 px-3 py-2 focus:outline-none focus:border-swiggy';
@@ -19,6 +18,54 @@ const normTicket = (r) => {
 };
 const money = (t) => t.pricing ?? t.quote ?? t;
 const slipsOf = (t) => ({ kot: t.kot ?? t.order?.kot ?? null, bill: t.bill ?? t.order?.bill ?? null });
+const NO_ADJ = { comp: null, percent: null, reason: null };
+const adjOf = (a) => (a.comp || a.percent ? { comp: a.comp || null, percent: a.percent || null, reason: a.percent ? a.reason : undefined } : undefined);
+
+// Cashier adjustments (staff decisions, capped, with a reason): one free birthday item and a percentage discount.
+function AdjustBox({ opts, eligible, items, adj, onChange }) {
+  const [pct, setPct] = useState(adj.percent || '');
+  const [reason, setReason] = useState(adj.reason || 'small-order');
+  useEffect(() => { setPct(adj.percent || ''); if (adj.reason) setReason(adj.reason); }, [adj.percent, adj.reason]);
+  if (!opts) return null;
+  const free = eligible ? items.filter((i) => i.price <= opts.maxComplimentaryValue) : [];
+  const n = Number(pct);
+  const valid = Number.isInteger(n) && n >= 1 && n <= opts.maxPercent;
+  return (
+    <div className="mt-3 space-y-2 border-t border-white pt-3 text-sm">
+      <div className="font-medium">Cashier adjustments</div>
+      {eligible ? (
+        <label className="flex flex-wrap items-center gap-2">Free birthday item
+          <select className="rounded-lg border border-gray-300 px-2 py-1" value={adj.comp || ''} onChange={(e) => onChange({ ...adj, comp: e.target.value || null })}>
+            <option value="">None</option>
+            {free.map((i) => <option key={i.itemId} value={i.itemId}>{i.name} ({rupees(i.price)})</option>)}
+          </select>
+        </label>
+      ) : <p className="text-xs text-muted">Free birthday item: only when the student shares their birthday and it is within 3 days.</p>}
+      <div className="flex flex-wrap items-center gap-2">
+        <span>Discount</span>
+        <input className="w-16 rounded-lg border border-gray-300 px-2 py-1" type="number" min="1" max={opts.maxPercent} value={pct} onChange={(e) => setPct(e.target.value)} />%
+        <select className="rounded-lg border border-gray-300 px-2 py-1" value={reason} onChange={(e) => setReason(e.target.value)}>
+          {opts.reasons.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+        </select>
+        <button className="rounded-full bg-white px-3 py-1 disabled:opacity-40" disabled={!valid} onClick={() => onChange({ ...adj, percent: n, reason })}>Apply</button>
+        {adj.percent ? <button className="text-xs text-red-700 underline" onClick={() => { setPct(''); onChange({ ...adj, percent: null, reason: null }); }}>Remove</button> : null}
+      </div>
+      <p className="text-xs text-muted">Up to {opts.maxPercent}%. The reason is recorded and the discount shows on the student's bill.</p>
+    </div>
+  );
+}
+function AdjLines({ q, opts }) {
+  const pct = q.cashierPercent ?? q.adjust?.percent ?? 0;
+  const why = opts?.reasons.find((r) => r.id === (q.cashierReason ?? q.adjust?.reason))?.label;
+  return (
+    <>
+      {q.comp && <div className="flex justify-between text-green-700"><span>Complimentary: {q.comp.name}</span><span>- {rupees(q.compValue)}</span></div>}
+      {q.cashierDiscount > 0 && <div className="flex justify-between text-green-700"><span>Cashier discount {pct}%{why ? ` (${why})` : ''}</span><span>- {rupees(q.cashierDiscount)}</span></div>}
+      {(q.notes || []).map((n) => <p key={n} className="text-xs text-red-700">{n}</p>)}
+    </>
+  );
+}
+
 const STATUS_TEXT = { open: 'Open', at_counter: 'At counter', awaiting_payment: 'Confirmed, awaiting payment', paid: 'Paid', cancelled: 'Cancelled', expired: 'Expired' };
 
 export default function Pos() {
@@ -34,7 +81,7 @@ export default function Pos() {
   const [payment, setPayment] = useState('upi');
   const [done, setDone] = useState(null);
   const [err, setErr] = useState('');
-  const [demoDate, setDemoDate] = useState(today());
+  const [adj, setAdj] = useState(NO_ADJ);     // walk-in cashier adjustments (a ticket keeps its own on the server)
   const [ticket, setTicket] = useState(null); // Phase D: live app ticket loaded at the counter
   const [stock, setStock] = useState(false);  // availability panel open
 
@@ -51,10 +98,11 @@ export default function Pos() {
   useEffect(() => {
     if (!sess || Object.keys(cart).length === 0) { setQuote(null); return; }
     let live = true;
-    api.posQuote({ sessionId: sess.sessionId, items: Object.entries(cart).map(([itemId, qty]) => ({ itemId, qty })) })
+    api.posQuote({ sessionId: sess.sessionId, items: Object.entries(cart).map(([itemId, qty]) => ({ itemId, qty })), adjust: adjOf(adj) })
       .then((q) => live && setQuote(q)).catch((e) => live && setErr(e.message));
     return () => { live = false; };
-  }, [cart, sess]);
+  }, [cart, sess, adj]);
+  useEffect(() => { if (adj.comp && !cart[adj.comp]) setAdj((a) => ({ ...a, comp: null })); }, [cart]);
 
   // Poll the ticket while it is live (student may pay, decline or cancel on the phone).
   useEffect(() => {
@@ -66,13 +114,13 @@ export default function Pos() {
   }, [sess, ticket?.id, ticket?.status]);
 
   const safe = (p) => { setErr(''); return p.catch((e) => setErr(e.message)); };
-  const startSession = (r) => { setSess(r); setTicket(normTicket(r.ticket)); setCart({}); setCombos(null); setDone(null); if (r.student.budget) setBudget(r.student.budget.min); loadMenu(); };
+  const startSession = (r) => { setSess(r); setTicket(normTicket(r.ticket)); setCart({}); setAdj(NO_ADJ); setCombos(null); setDone(null); if (r.student.budget) setBudget(r.student.budget.min); loadMenu(); };
   const verify = (reg = regNo, c = code) => safe(api.posLookup({ regNo: reg, code: c }).then(startSession));
   const scan = () => safe(api.demoScan().then((r) => { setRegNo(r.regNo); setCode(r.code); return api.posLookup({ regNo: r.regNo, code: r.code }).then(startSession); }));
   const suggest = (b = budget) => safe(api.posCombos({ sessionId: sess.sessionId, budget: b }).then((r) => { setCombos(r.combos); setOpen(null); }));
   const setQty = (id, d) => setCart((c) => { const n = (c[id] || 0) + d; const next = { ...c }; if (n <= 0) delete next[id]; else next[id] = Math.min(n, 20); return next; });
   const addCombo = (c) => setCart((cur) => { const next = { ...cur }; c.items.forEach((i) => { next[i.itemId] = Math.min((next[i.itemId] || 0) + 1, 20); }); return next; });
-  const confirm = () => safe(api.posOrder({ sessionId: sess.sessionId, items: Object.entries(cart).map(([itemId, qty]) => ({ itemId, qty })), payment }).then((r) => { setDone(r); setCart({}); setQuote(null); }));
+  const confirm = () => safe(api.posOrder({ sessionId: sess.sessionId, items: Object.entries(cart).map(([itemId, qty]) => ({ itemId, qty })), payment, adjust: adjOf(adj) }).then((r) => { setDone(r); setCart({}); setAdj(NO_ADJ); setQuote(null); }));
   const take = (p) => safe(p.then((r) => { const t = normTicket(r); if (t) setTicket(t); }));
   const tBase = () => ({ sessionId: sess.sessionId, revision: ticket.revision });
   const tItems = (list) => take(api.posTicketItems({ ...tBase(), items: list.map(({ itemId, qty }) => ({ itemId, qty })) }));
@@ -92,13 +140,13 @@ export default function Pos() {
   const tPay = (method) => take(api.posPayment({ ...tBase(), method }));
   const tCancel = () => { if (window.confirm('Cancel this ticket?')) take(api.posTicketCancel({ sessionId: sess.sessionId })); };
   const switchOn = (itemId) => safe(api.setAvailability({ itemId, outOfStock: false }).then(loadMenu));
-  const reset = () => { setTicket(null); setStock(false); setSess(null); setDone(null); setCart({}); setCombos(null); setRegNo(''); setCode(''); setErr(''); };
+  const reset = () => { setTicket(null); setStock(false); setSess(null); setDone(null); setCart({}); setAdj(NO_ADJ); setCombos(null); setRegNo(''); setCode(''); setErr(''); };
   const paid = ticket?.status === 'paid' ? slipsOf(ticket) : null;
   const finished = done || (paid && (paid.kot || paid.bill) ? paid : null);
   const ended = ticket && ['cancelled', 'expired'].includes(ticket.status);
   const editable = ticket && LIVE.includes(ticket.status);
   const pick = (id) => (editable ? tQty(id, 1) : !ticket ? setQty(id, 1) : null);
-  const isBirthday = student?.birthday && student.birthday.slice(5) === demoDate.slice(5);
+  const isBirthday = !!student?.birthdayEligible; // decided by the server: birthday shared and within 3 days
 
   return (
     <main className="mx-auto max-w-5xl p-6">
@@ -139,10 +187,7 @@ export default function Pos() {
                   <div><span className="text-muted">Favourites: </span>{student.favourites.join(', ') || 'none'}</div>
                 </div>
               ) : <p className="mt-2 text-sm text-muted">No profile data is shown or used for this student.</p>}
-              {personalised && student.birthday && (
-                <div className="mt-3 flex items-center gap-2 text-xs text-muted">Demo date <input type="date" className="rounded border px-1" value={demoDate} onChange={(e) => setDemoDate(e.target.value)} /></div>
-              )}
-              {isBirthday && <div className="mt-2 rounded-xl bg-white p-3 text-sm">Birthday today. Offer a complimentary dessert with this order. (Celebrations booking comes next.)</div>}
+              {isBirthday && <div className="mt-2 rounded-xl bg-white p-3 text-sm">Birthday time. You can make one item complimentary below (up to ₹{sess.adjustOptions?.maxComplimentaryValue ?? 200}). Students can also plan a celebration from the app's Celebrate tab.</div>}
             </section>
           )}
 
@@ -231,9 +276,19 @@ export default function Pos() {
                   <div className="mt-3 space-y-1 border-t border-white pt-3 text-sm">
                     <div className="flex justify-between"><span>Subtotal</span><span>{rupees(q.subtotal)}</span></div>
                     {q.discount > 0 && <div className="flex justify-between text-green-700"><span>Combo discount</span><span>- {rupees(q.discount)}</span></div>}
+                    <AdjLines q={q} opts={sess.adjustOptions} />
                     <div className="flex justify-between"><span>{q.taxLabel || 'Tax'}</span><span>{rupees(q.tax)}</span></div>
                     <div className="flex justify-between text-base font-semibold"><span>Total</span><span>{rupees(q.total)}</span></div>
                   </div>); })()}
+                {editable && ticket.items.length > 0 && (
+                  <AdjustBox
+                    opts={sess.adjustOptions}
+                    eligible={!!student?.birthdayEligible}
+                    items={ticket.items}
+                    adj={{ comp: ticket.pricing?.comp?.itemId ?? null, percent: ticket.pricing?.cashierPercent || null, reason: ticket.pricing?.cashierReason ?? null }}
+                    onChange={(a) => take(api.posAdjust({ sessionId: sess.sessionId, comp: a.comp, percent: a.percent, reason: a.reason }))}
+                  />
+                )}
                 {ticket.status === 'at_counter' && (
                   <>
                     <button className={btn + ' mt-4 w-full'} disabled={ticket.items.length === 0} onClick={tConfirm}>Confirm with student</button>
@@ -273,10 +328,20 @@ export default function Pos() {
                   <div className="mt-3 space-y-1 border-t border-white pt-3 text-sm">
                     <div className="flex justify-between"><span>Subtotal</span><span>{rupees(quote.subtotal)}</span></div>
                     {quote.discount > 0 && <div className="flex justify-between text-green-700"><span>Combo discount</span><span>- {rupees(quote.discount)}</span></div>}
+                    <AdjLines q={quote} opts={sess.adjustOptions} />
                     <div className="flex justify-between"><span>{quote.taxLabel}</span><span>{rupees(quote.tax)}</span></div>
                     <div className="flex justify-between text-base font-semibold"><span>Total</span><span>{rupees(quote.total)}</span></div>
-                    <p className="text-xs text-muted">Same price for every student.</p>
+                    <p className="text-xs text-muted">Menu prices are the same for every student.</p>
                   </div>
+                )}
+                {Object.keys(cart).length > 0 && (
+                  <AdjustBox
+                    opts={sess.adjustOptions}
+                    eligible={!!student?.birthdayEligible}
+                    items={Object.keys(cart).map((id) => ({ itemId: id, name: byId.get(id)?.name, price: byId.get(id)?.price })).filter((i) => i.name)}
+                    adj={adj}
+                    onChange={setAdj}
+                  />
                 )}
                 <div className="mt-3 flex items-center gap-2 text-sm">
                   {['cash', 'upi'].map((m) => <button key={m} onClick={() => setPayment(m)} className={`rounded-full px-3 py-1 ${payment === m ? 'bg-swiggy text-white' : 'bg-white'}`}>{m.toUpperCase()}</button>)}
