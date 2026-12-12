@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 12 Dec 2026, Phases A to E confirmed; Phase F slices 1 and 2, F2, the menu and cart and the collected step confirmed on the phone; slice 3 written and in use)
+# Build log: Swiggy Campus+ prototype (updated 12 Dec 2026, Phases A to G confirmed; Phase F working on the phone; cashier adjustments done; `npm test` 97 of 97; UI polish planned)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -28,7 +28,7 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
 - Busiest-hours chart, top-items chart (recharts), Business impact panel (GMV, commission, variable cost, contribution, celebration calculator) driven by `config/economics.js`, captioned "Illustrative assumptions, not actual Swiggy rates". Page polls every 3 seconds.
 - `client/src/pages/Merchant.jsx` rewritten; `api.js` gained `merchantSummary` and `merchantSetStatus`.
 - Aggregation (`buildSummary`) was tested with made-up data. `server/tests/merchant.test.js` (7 tests of the summary) was added 11 Dec; there are still no route tests for the merchant status route apart from the ones in `collected.test.js`.
-- Left out on purpose: booking requests (Accept/Decline) and celebrations-per-week chart, because bookings arrive with milestone 7.
+- Left out on purpose at the time: booking requests (Accept/Decline) and celebrations-per-week chart. Both were added in Phase G (12 Dec).
 
 ### Phase A: Neon storage and fixes (done and confirmed on the owner's machine, 10 Dec)
 - `store.js`: with `DATABASE_URL` set, data lives in Neon (one table per collection: students, orders, kots, bookings, audit; one JSON row per record). Reads stay in memory; saves write only changed rows. First start seeds the tables. Same functions as before, so no async rewrite. Logs `Storage: Neon database` at start.
@@ -136,6 +136,25 @@ Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new pl
   - First run: 74 tests, 71 passed, 3 failed, all in `collected.test.js`, all a 404 from the collected route (expected 401 for no login, a TypeError reading `error` of null, expected 200 for the student press after the merchant). The running server did not have the new route; `tickets.js` was supplied again. **Re-run (11 Dec): all tests pass (74 of 74).** That also confirms the collected route and the merchant step rules on the owner's machine.
   - The test for another student's ticket accepts 403 or 404; the server returns 404, so it can be tightened.
 
+### Phase G: celebrations and Party Planner (done and confirmed on web and phone, 12 Dec)
+- New server files: `server/src/planner.js` (parse and package, pure), `bookings.js` (booking rules, pure), `celebrations.js` (routes), `config/celebrations.js` (every number). `index.js` registers `registerCelebrationRoutes(app)`. No new dependency; the `bookings` collection already existed in `store.js` (Neon creates nothing new).
+- Student routes (token decides whose): `GET /api/student/celebrations/options`, `POST /plan` (free text and/or fields, returns the resolved request, the package with its maths, and what was assumed), `POST /bookings` (structured fields, `confirm: true`, `expectedTotal`), `GET /bookings`, `POST /bookings/:id/cancel`. Merchant route: `POST /api/merchant/bookings/:id/decision`.
+- Planner: rule-based parse always works; optional Grok parse fills gaps only (typed text only is sent). The package comes from the outlet's real menu, four courses with quantities per guest, richest option that fits the budget, or the closest option labelled as over budget. Proposed offers capped at 10%, free birthday dessert, free decoration at Rs 3000 of food, add-ons decoration Rs 500 and cake Rs 600. Deposit 20% rounded up to Rs 10 (simulated).
+- Booking: 4 to 15 guests, 6 hours to 30 days ahead, at most 3 open requests; the server rebuilds and re-checks the total (409 `package-changed`, `over-budget`); merchant accepts or declines pending requests; a decline or a student cancel refunds the deposit (simulated).
+- Merchant page (`Merchant.jsx`, `merchant.js`): celebration requests with Accept and Decline, celebrations per week (by event date), accepted bookings counted in the Business impact panel. Masked ID only.
+- App: new fourth tab Celebrate (`celebrations_screen.dart`): free text plus optional fields, "Plan it", package card with "Show the maths" and the proposed offers, "Request booking" with a deposit dialog, and a list of requests with status (Waiting for the cafe, Accepted, Declined, Cancelled) refreshed every 3 seconds while one is pending. `api.dart` and `home_screen.dart` updated.
+- Tests: `server/tests/celebrations.test.js`, 15 tests (parser, package diet and prices and maths, budget fitting, determinism, offers and caps, decoration and cake, request validation, booking lifecycle). They first passed in a stand-in run.
+- Bug found and fixed: the merchant Accept and Decline buttons did nothing because the web `api.js` had no `merchantDecideBooking`; the click threw an error with no message on the page. Added the method and readable messages for the booking errors.
+- Open: "Delete my history" does not detach bookings; the outlet flag for celebrations is a guess (`acceptsCelebrations` or `celebrations`, default yes).
+
+### Cashier adjustments (done and confirmed on web and phone, 12 Dec; owner request)
+- Request: on a birthday the cashier can make an item complimentary, and can give a percentage discount when the order is small.
+- Server: `pos.js` rewritten (`priceCart` takes an optional `adjust`, new `birthdayNear()`), new `config/adjustments.js` (max 20%, four reasons, 3-day birthday window, free item up to Rs 200), `tickets.js` (adjustments stored on the ticket, reused on every re-price, new `POST /api/pos/ticket/adjust`, order and bill carry the adjustment, audit entry), `index.js` (lookup returns `birthdayEligible` and the limits; walk-in quote and order accept `adjust`), `merchant.js` (adjustments count and value).
+- Web: `Pos.jsx` has a Cashier adjustments box on both a loaded ticket and a walk-in cart (free-item dropdown, percent, reason, Apply, Remove) and shows the new lines in the totals; the browser-side "Demo date" was removed because the server decides eligibility. `Slips.jsx` prints "Complimentary" and "Cashier discount" on the bill. `Merchant.jsx` shows how many orders had adjustments and their value. `api.js` gained `posAdjust` and messages.
+- App: `ticket_screen.dart` shows "Complimentary" and "Cafe discount" lines and server notes; `order_screen.dart` and `menu_screen.dart` fairness wording changed to "Menu prices are the same for every student. Cafe staff may add a discount or a free birthday item."
+- Tests: `server/tests/adjustments.test.js`, 8 tests (birthday window and consents, free item maths and refusals, percent maths and caps, both together, never below zero). First run on the owner's machine: 12 failures because `pos.js` (and the new `config/adjustments.js`) had not been copied; the old `priceCart` ignored `adjust` and `index.js` imported `birthdayNear` from it. After copying both files `npm test` was **97 of 97** (74 + 15 + 8).
+- Confirmed by the owner on web and phone: "works completely fine".
+
 ## New ordering flow decided 10 Dec 2026
 Student orders in the app, shows a QR (or registration number plus counter code) at the counter, the cashier can change the order, confirms it, takes cash or sends a UPI request to the app, and the student receives a token and bill. Details in `Next.md`. Server side done in Phase C, the POS screen in Phase D and the student API in Phase E (all 11 Dec); the Flutter app (Phase F) has slices 1 and 2 (login, then the order flow), the F2 status card and the full menu with cart working on the phone as of 11 Dec; the collected step works end to end (server tests 74 of 74, and the app side confirmed on the phone on 12 Dec); slice 3 is written and in use.
 
@@ -159,7 +178,7 @@ Real issues found, in order of importance:
 2. Two unmerged stub files are still in the repo: `client/src/merchant.routes.js` and `client/src/lib/api.merchant.additions.js`. They are not imported anywhere, but use different endpoint names and no outlet scoping. Delete them.
 3. Merchant tests: DONE 11 Dec. `server/tests/merchant.test.js` (7 tests of the summary) and `server/tests/collected.test.js` (4 tests including the merchant step rule) are separate files (the login rate-limit test in `auth.test.js` locks `merchant-bistro` for 60 seconds inside that process). `npm test` is 74 of 74 passing.
 4. `Pos.jsx` demo date used the UTC date. FIXED (IST). KOT numbering also fixed.
-5. (Still open after Phase D.) The POS birthday banner contains placeholder text ("Celebrations booking comes next") and lacks the "Plan a celebration" shortcut from the spec. Fix during polish.
+5. FIXED 12 Dec. The POS birthday banner no longer has placeholder text; it follows the server's `birthdayEligible`, offers the free item and points to the app's Celebrate tab.
 6. Server side FIXED in Phase E (consent, history delete, "Not for me", "Show cheaper"). The student screens for them are still to build in the Flutter app (Phase F).
 7. Student login was a static simulated OTP (`123456`). Email OTP is done (Phase B). The old demo login stays for now; the 15 Dec check was met early on 11 Dec, so it can be removed (set `DEMO_MODE=false` or delete the route) when the owner decides.
 8. `combos.js`: combo ids are rank-based per request; favourites match by item name; combo hour uses server local time; `reasonsFor` has an unused parameter and combo objects carry an internal `now` field. Harmless, but note for cleanup.
@@ -169,11 +188,12 @@ Real issues found, in order of importance:
 12. Check `store.reset()` in your repo: the copy sent on 11 Dec had no `CAMPUS_NO_PERSIST` guard on the runtime-file delete, although Phase A was logged as fixed. The Phase C `store.js` has it.
 
 ## Not done yet
-- Phase F Flutter app, remaining: the owner's other requested changes (list not yet received), the favourites picker, a phone test of slice 3, and fixes from testing. Then polish and celebrations.
-- Tests: `npm test` is 74 of 74 passing on the owner's machine (63 + 7 merchant + 4 collected).
-- Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit.
-- Milestone 7: celebrations and AI Party Planner (`planner.js` not started), merchant booking Accept/Decline.
-- Milestone 8: real Swiggy MCP wiring (needs the competition docs or credentials).
-- Milestone 9: demo mode and polish, update README and CLAUDE.md.
+- Phase F Flutter app, remaining: the owner's other requested changes (list not yet received), the favourites picker and a phone test of slice 3.
+- Phase U, UI polish with unslop (decided 12 Dec, not started): the screens look AI-generated. Plan, direction draft and first audit guess are in `Next.md` section 2b; the real Swiggy logo `public/assets/swiggy-1.svg` is kept. Needs the SVG file and screenshots first.
+- Tests: `npm test` is 97 of 97 passing on the owner's machine (74 + 15 celebrations + 8 adjustments).
+- Housekeeping still open: delete the two stub files (finding 2), `*.bak`, `temp_share/`; commit. Small: "Delete my history" does not detach celebration bookings yet.
+- Milestone 7 (celebrations, Party Planner, Accept/Decline): done in Phase G, 12 Dec.
+- Milestone 8 (real Swiggy MCP wiring): dropped 12 Dec; the owner has no access. Everything stays `Simulated`.
+- Milestone 9: demo mode and polish, update README (credit unslop) and CLAUDE.md (sections 3, 6, 8.2, 13, Phase G, cashier adjustments).
 - P2 Food Rescue: not started (optional).
 - Update the deck in `report/` only if the owner wants it to mention the app (deck is the source of truth; do not modify without asking).
