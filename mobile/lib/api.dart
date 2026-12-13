@@ -12,6 +12,9 @@ class ApiException implements Exception {
   static const _messages = {
     'network': 'Cannot reach the server. Is it running, and did you run adb reverse tcp:4000 tcp:4000?',
     'email-invalid': 'Enter a valid email address.',
+    'email-domain': 'Use your college email ending in @vitbhopal.ac.in.',
+    'email-not-college': 'That does not look like a student email. It should look like name.24bai10017@vitbhopal.ac.in.',
+    'name-invalid': 'Enter your name using letters only (2 to 60 characters).',
     'too-many-requests': 'Too many requests. Wait a minute and try again.',
     'invalid-or-expired-code': 'That code is wrong or has expired.',
     'too-many-attempts': 'Too many attempts. Wait a few minutes and try again.',
@@ -103,6 +106,9 @@ class ApiClient {
 
   // login
   Future<void> requestCode(String email) => _send('POST', '/api/auth/student/request-code', {'email': email});
+  // Create account: sends the same kind of code. The account is made when verifyCode succeeds.
+  Future<void> requestSignupCode({required String name, required String email, required String diet, required bool personalised}) =>
+      _send('POST', '/api/auth/student/signup/request-code', {'name': name, 'email': email, 'diet': diet, 'personalised': personalised});
   Future<Json> verifyCode(String email, String code) => _send('POST', '/api/auth/student/verify-code', {'email': email, 'code': code});
   Future<void> logout() => _send('POST', '/api/auth/logout');
 
