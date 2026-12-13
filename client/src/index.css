@@ -1,7 +1,33 @@
+/* Self-hosted fonts (OFL): the demo must work offline, so nothing loads from a CDN. */
+@font-face { font-family: 'Figtree'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/Figtree-400.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/Figtree-500.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/JetBrainsMono-500.woff2') format('woff2'); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply bg-white text-charcoal antialiased; }
+
+@layer base {
+  body { @apply bg-page font-sans text-charcoal antialiased; }
+  h1 { @apply text-[28px] font-medium leading-tight tracking-tight; }
+  h2 { @apply text-base font-medium; }
+  :focus-visible { outline: 2px solid theme('colors.charcoal'); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+}
+
+@layer components {
+  /* One button shape. Orange fill is for the single main action on a screen; everything else is secondary. */
+  .btn { @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-control px-4 text-sm font-medium transition-[background-color,transform] duration-150 ease-ui active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply bg-swiggy text-charcoal hover:bg-swiggy-dark; }
+  .btn-secondary { @apply border border-charcoal/20 bg-white text-charcoal hover:bg-raised; }
+  .field { @apply h-9 rounded-control border border-charcoal/20 bg-white px-3 text-sm text-charcoal placeholder:text-muted focus:border-charcoal; }
+  .card { @apply rounded-card border border-line bg-white; }
+  .num { @apply tabular-nums; } /* money and counts: figures of equal width */
+  .label { @apply text-[13px] text-muted; }
+  /* The quiet "Simulated" label (CLAUDE.md section 4). */
+  .tag { @apply inline-flex items-center rounded-[6px] border border-line px-1.5 py-0.5 font-mono text-xs text-muted; }
+}
 
 @media print {
   .no-print { display: none !important; }
