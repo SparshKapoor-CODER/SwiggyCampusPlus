@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api, rupees } from '../lib/api.js';
 import Badge from '../components/Badge.jsx';
+import { Status } from '../components/ui.jsx';
 import { Kot, Bill } from '../components/Slips.jsx';
 
 const CHIPS = [50, 100, 150];
 const RANK = { veg: 0, eggetarian: 1, 'non-veg': 2 };
-const card = 'rounded-2xl bg-tint p-4';
-const btn = 'rounded-full bg-swiggy px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
-const input = 'rounded-xl border border-gray-300 px-3 py-2 focus:outline-none focus:border-swiggy';
+const card = 'card p-4';
+const btn = 'btn btn-primary';   // the one main action of the moment
+const btn2 = 'btn btn-secondary'; // everything else
+const chip = (on) => `h-8 rounded-control px-3 text-sm transition-colors duration-150 ease-ui ${on ? 'bg-charcoal text-white' : 'border border-charcoal/20 bg-white hover:bg-raised'}`;
+const input = 'field';
 
 // Phase D: every guess about the ticket JSON lives in normTicket/slipsOf. Fix here if tickets.js differs.
 const LIVE = ['at_counter', 'awaiting_payment'];
@@ -31,11 +34,11 @@ function AdjustBox({ opts, eligible, items, adj, onChange }) {
   const n = Number(pct);
   const valid = Number.isInteger(n) && n >= 1 && n <= opts.maxPercent;
   return (
-    <div className="mt-3 space-y-2 border-t border-white pt-3 text-sm">
+    <div className="mt-3 space-y-2 border-t border-line pt-3 text-sm">
       <div className="font-medium">Cashier adjustments</div>
       {eligible ? (
         <label className="flex flex-wrap items-center gap-2">Free birthday item
-          <select className="rounded-lg border border-gray-300 px-2 py-1" value={adj.comp || ''} onChange={(e) => onChange({ ...adj, comp: e.target.value || null })}>
+          <select className="field h-8 px-2" value={adj.comp || ''} onChange={(e) => onChange({ ...adj, comp: e.target.value || null })}>
             <option value="">None</option>
             {free.map((i) => <option key={i.itemId} value={i.itemId}>{i.name} ({rupees(i.price)})</option>)}
           </select>
@@ -43,12 +46,12 @@ function AdjustBox({ opts, eligible, items, adj, onChange }) {
       ) : <p className="text-xs text-muted">Free birthday item: only when the student shares their birthday and it is within 3 days.</p>}
       <div className="flex flex-wrap items-center gap-2">
         <span>Discount</span>
-        <input className="w-16 rounded-lg border border-gray-300 px-2 py-1" type="number" min="1" max={opts.maxPercent} value={pct} onChange={(e) => setPct(e.target.value)} />%
-        <select className="rounded-lg border border-gray-300 px-2 py-1" value={reason} onChange={(e) => setReason(e.target.value)}>
+        <input className="field h-8 w-16 px-2" type="number" min="1" max={opts.maxPercent} value={pct} onChange={(e) => setPct(e.target.value)} />%
+        <select className="field h-8 px-2" value={reason} onChange={(e) => setReason(e.target.value)}>
           {opts.reasons.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
         </select>
-        <button className="rounded-full bg-white px-3 py-1 disabled:opacity-40" disabled={!valid} onClick={() => onChange({ ...adj, percent: n, reason })}>Apply</button>
-        {adj.percent ? <button className="text-xs text-red-700 underline" onClick={() => { setPct(''); onChange({ ...adj, percent: null, reason: null }); }}>Remove</button> : null}
+        <button className="btn btn-secondary h-8 px-3" disabled={!valid} onClick={() => onChange({ ...adj, percent: n, reason })}>Apply</button>
+        {adj.percent ? <button className="text-xs text-bad underline" onClick={() => { setPct(''); onChange({ ...adj, percent: null, reason: null }); }}>Remove</button> : null}
       </div>
       <p className="text-xs text-muted">Up to {opts.maxPercent}%. The reason is recorded and the discount shows on the student's bill.</p>
     </div>
@@ -59,9 +62,9 @@ function AdjLines({ q, opts }) {
   const why = opts?.reasons.find((r) => r.id === (q.cashierReason ?? q.adjust?.reason))?.label;
   return (
     <>
-      {q.comp && <div className="flex justify-between text-green-700"><span>Complimentary: {q.comp.name}</span><span>- {rupees(q.compValue)}</span></div>}
-      {q.cashierDiscount > 0 && <div className="flex justify-between text-green-700"><span>Cashier discount {pct}%{why ? ` (${why})` : ''}</span><span>- {rupees(q.cashierDiscount)}</span></div>}
-      {(q.notes || []).map((n) => <p key={n} className="text-xs text-red-700">{n}</p>)}
+      {q.comp && <div className="flex justify-between text-ok"><span>Complimentary: {q.comp.name}</span><span>- {rupees(q.compValue)}</span></div>}
+      {q.cashierDiscount > 0 && <div className="flex justify-between text-ok"><span>Cashier discount {pct}%{why ? ` (${why})` : ''}</span><span>- {rupees(q.cashierDiscount)}</span></div>}
+      {(q.notes || []).map((n) => <p key={n} className="text-xs text-bad">{n}</p>)}
     </>
   );
 }
@@ -149,14 +152,14 @@ export default function Pos() {
   const isBirthday = !!student?.birthdayEligible; // decided by the server: birthday shared and within 3 days
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <div className="no-print flex items-center gap-3"><h1 className="text-2xl font-semibold">Cashier POS</h1><Badge source={menu?.source} /></div>
-      {err && <p className="no-print mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
+    <main className="mx-auto max-w-[1280px] px-6 py-8">
+      <div className="no-print flex items-center gap-3"><h1>Cashier POS</h1><Badge source={menu?.source} /></div>
+      {err && <p className="no-print mt-3 rounded-control bg-bad/5 p-3 text-sm text-bad">{err}</p>}
 
       {finished ? (
         <section className="mt-6">
           <div className="no-print mb-4 flex items-center gap-3"><h2 className="text-lg font-medium">{ticket ? 'Paid. Send to kitchen' : 'Order confirmed'}</h2><Badge /><button className={btn + ' ml-auto'} onClick={reset}>New order</button></div>
-          <div className="flex flex-wrap gap-8">{finished.kot ? <Kot kot={finished.kot} /> : <p className="text-sm text-red-700">The server did not return the KOT for this paid ticket.</p>}{finished.bill && <Bill bill={finished.bill} />}</div>
+          <div className="flex flex-wrap gap-8">{finished.kot ? <Kot kot={finished.kot} /> : <p className="text-sm text-bad">The server did not return the KOT for this paid ticket.</p>}{finished.bill && <Bill bill={finished.bill} />}</div>
           <p className="no-print mt-4 text-xs text-muted">The KOT goes to the kitchen with items only. The bill is a separate document. Both show a masked student ID. Payment is simulated.{ticket && ' The student sees the token and bill in the app.'}</p>
         </section>
       ) : (
@@ -169,16 +172,16 @@ export default function Pos() {
                 <input className={input} placeholder="Registration number" value={regNo} onChange={(e) => setRegNo(e.target.value)} />
                 <input className={input + ' w-36'} placeholder="6-digit code" inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} />
                 <button className={btn} disabled={!regNo || !code} onClick={() => verify()}>Verify</button>
-                <button className="rounded-full border border-swiggy px-4 py-2 text-sm text-swiggy hover:bg-white" onClick={scan}>Scan QR (simulated)</button>
+                <button className={btn2} onClick={scan}>Scan QR (simulated)</button>
               </div>
             </section>
           ) : (
             <section className={`${card} mt-6`}>
               <div className="flex flex-wrap items-center gap-3">
                 <div className="text-lg font-medium">{student.name}</div><span className="text-sm text-muted">{student.regNo}</span>
-                <span className={`rounded-full px-2 py-0.5 text-xs ${personalised ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-charcoal'}`}>{personalised ? 'Consent: personalisation on' : 'No consent: plain menu'}</span>
+                <Status s={personalised ? 'accepted' : 'declined'} label={personalised ? 'Consent: personalisation on' : 'No consent: plain menu'} />
                 <Badge />
-                <button className="ml-auto text-sm text-muted underline" onClick={reset}>Change student</button>
+                <button className="ml-auto text-sm text-muted underline underline-offset-4 hover:text-charcoal" onClick={reset}>Change student</button>
               </div>
               {personalised ? (
                 <div className="mt-2 grid gap-x-8 text-sm sm:grid-cols-3">
@@ -187,12 +190,12 @@ export default function Pos() {
                   <div><span className="text-muted">Favourites: </span>{student.favourites.join(', ') || 'none'}</div>
                 </div>
               ) : <p className="mt-2 text-sm text-muted">No profile data is shown or used for this student.</p>}
-              {isBirthday && <div className="mt-2 rounded-xl bg-white p-3 text-sm">Birthday time. You can make one item complimentary below (up to ₹{sess.adjustOptions?.maxComplimentaryValue ?? 200}). Students can also plan a celebration from the app's Celebrate tab.</div>}
+              {isBirthday && <div className="mt-2 rounded-control bg-raised p-3 text-sm">Birthday time. You can make one item complimentary below (up to ₹{sess.adjustOptions?.maxComplimentaryValue ?? 200}). Students can also plan a celebration from the app's Celebrate tab.</div>}
             </section>
           )}
 
           {sess && !ticket && <p className="mt-3 text-sm text-muted">No app ticket for this student at this outlet. This is a walk-in order.</p>}
-          {ended && <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">Ticket {STATUS_TEXT[ticket.status].toLowerCase()}. Press "Change student" to start again.</p>}
+          {ended && <p className="mt-3 rounded-control bg-bad/5 p-3 text-sm text-bad">Ticket {STATUS_TEXT[ticket.status].toLowerCase()}. Press "Change student" to start again.</p>}
 
           {sess && (
             <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
@@ -200,23 +203,23 @@ export default function Pos() {
                 <section>
                   <h2 className="font-medium">Combos within budget</h2>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    {CHIPS.map((c) => <button key={c} onClick={() => setBudget(c)} className={`rounded-full px-4 py-1.5 text-sm ${budget === c ? 'bg-swiggy text-white' : 'bg-tint'}`}>{rupees(c)}</button>)}
+                    {CHIPS.map((c) => <button key={c} onClick={() => setBudget(c)} className={chip(budget === c)}>{rupees(c)}</button>)}
                     <input className={input + ' w-28'} type="number" min="10" value={budget} onChange={(e) => setBudget(Number(e.target.value))} />
-                    <button className={btn} disabled={!personalised || !(budget > 0)} onClick={() => suggest()}>Suggest combos</button>
+                    <button className={btn2} disabled={!personalised || !(budget > 0)} onClick={() => suggest()}>Suggest combos</button>
                   </div>
                   {!personalised && <p className="mt-2 text-sm text-muted">Combos need the student's consent. Add items from the menu instead.</p>}
                   {combos && combos.length === 0 && <p className="mt-3 text-sm text-muted">No combo fits {rupees(budget)}. Try a higher budget.</p>}
                   <div className="mt-3 space-y-3">
                     {(combos || []).map((c) => (
-                      <div key={c.id} className="rounded-2xl border border-gray-200 p-4">
+                      <div key={c.id} className="card p-4">
                         <div className="flex items-start justify-between gap-3">
                           <div>
                             <div className="font-medium">{c.items.map((i) => i.name).join(' + ')}</div>
-                            <div className="text-sm text-muted">{rupees(c.total)}{c.savings > 0 && <span className="ml-2 text-green-700">saves {rupees(c.savings)}</span>}</div>
+                            <div className="text-sm text-muted">{rupees(c.total)}{c.savings > 0 && <span className="ml-2 text-ok">saves {rupees(c.savings)}</span>}</div>
                           </div>
-                          <button className={btn} disabled={!!ticket && !editable} onClick={() => (ticket ? tAddCombo(c) : addCombo(c))}>{ticket ? 'Add to ticket' : 'Add to cart'}</button>
+                          <button className={btn2} disabled={!!ticket && !editable} onClick={() => (ticket ? tAddCombo(c) : addCombo(c))}>{ticket ? 'Add to ticket' : 'Add to cart'}</button>
                         </div>
-                        <button className="mt-2 text-sm text-swiggy underline" onClick={() => setOpen(open === c.id ? null : c.id)}>Why this?</button>
+                        <button className="mt-2 text-sm text-subtle underline underline-offset-4 hover:text-charcoal" onClick={() => setOpen(open === c.id ? null : c.id)}>Why this?</button>
                         {open === c.id && <ul className="mt-1 list-disc pl-5 text-sm text-muted">{c.reasons.map((r) => <li key={r}>{r}</li>)}</ul>}
                       </div>
                     ))}
@@ -230,8 +233,8 @@ export default function Pos() {
                       <div className="text-sm font-medium text-muted">{cat}</div>
                       <div className="mt-1 grid gap-2 sm:grid-cols-2">
                         {items.filter((i) => i.category === cat).map((i) => (
-                          <button key={i.id} disabled={!i.available || (!!ticket && !editable)} onClick={() => pick(i.id)} className="flex justify-between rounded-xl border border-gray-200 px-3 py-2 text-left text-sm hover:bg-tint disabled:opacity-40">
-                            <span>{i.name}{!i.available && ' (unavailable / out of stock)'}</span><span>{rupees(i.price)}</span>
+                          <button key={i.id} disabled={!i.available || (!!ticket && !editable)} onClick={() => pick(i.id)} className="flex justify-between gap-3 rounded-control border border-line bg-white px-3 py-2 text-left text-sm transition-colors duration-150 ease-ui hover:bg-raised disabled:opacity-40">
+                            <span>{i.name}{!i.available && ' (unavailable / out of stock)'}</span><span className="num text-subtle">{rupees(i.price)}</span>
                           </button>
                         ))}
                       </div>
@@ -240,13 +243,13 @@ export default function Pos() {
                 </section>
 
                 <section className="no-print">
-                  <button className="text-sm text-swiggy underline" onClick={() => setStock((v) => !v)}>{stock ? 'Hide' : 'Show'} out-of-stock items</button>
+                  <button className="text-sm text-subtle underline underline-offset-4 hover:text-charcoal" onClick={() => setStock((v) => !v)}>{stock ? 'Hide' : 'Show'} out-of-stock items</button>
                   {stock && (
                     <div className="mt-2 space-y-1">
                       {(menu?.data?.items || []).filter((i) => !i.available).length === 0 && <p className="text-sm text-muted">Everything is available.</p>}
                       {(menu?.data?.items || []).filter((i) => !i.available).map((i) => (
-                        <div key={i.id} className="flex items-center justify-between rounded-xl border border-gray-200 px-3 py-2 text-sm">
-                          <span>{i.name}</span><button className="text-swiggy underline" onClick={() => switchOn(i.id)}>Switch back on</button>
+                        <div key={i.id} className="flex items-center justify-between rounded-control border border-line bg-white px-3 py-2 text-sm">
+                          <span>{i.name}</span><button className="text-subtle underline underline-offset-4 hover:text-charcoal" onClick={() => switchOn(i.id)}>Switch back on</button>
                         </div>))}
                       <p className="text-xs text-muted">Items the menu itself lists as unavailable stay off.</p>
                     </div>
@@ -256,7 +259,7 @@ export default function Pos() {
 
               {ticket ? (
               <aside className={`${card} h-fit lg:sticky lg:top-6`}>
-                <div className="flex items-center justify-between"><h2 className="font-medium">App ticket</h2><span className="rounded-full bg-white px-2 py-0.5 text-xs">{STATUS_TEXT[ticket.status] || ticket.status}</span></div>
+                <div className="flex items-center justify-between"><h2 className="font-medium">App ticket</h2><span className="text-sm text-subtle">{STATUS_TEXT[ticket.status] || ticket.status}</span></div>
                 {ticket.items.length === 0 && <p className="mt-2 text-sm text-muted">Ticket is empty. Add items from the menu.</p>}
                 <ul className="mt-2 space-y-2">
                   {ticket.items.map((i) => (
@@ -264,21 +267,21 @@ export default function Pos() {
                       <div className="flex items-center justify-between">
                         <span>{i.name || byId.get(i.itemId)?.name}</span>
                         <span className="flex items-center gap-2">
-                          <button className="h-6 w-6 rounded-full bg-white disabled:opacity-40" disabled={!editable} onClick={() => tQty(i.itemId, -1)}>-</button>{i.qty}
-                          <button className="h-6 w-6 rounded-full bg-white disabled:opacity-40" disabled={!editable} onClick={() => tQty(i.itemId, 1)}>+</button>
+                          <button className="h-7 w-7 rounded-control border border-charcoal/20 bg-white leading-none hover:bg-raised disabled:opacity-40" disabled={!editable} onClick={() => tQty(i.itemId, -1)} aria-label="One less">−</button>{i.qty}
+                          <button className="h-7 w-7 rounded-control border border-charcoal/20 bg-white leading-none hover:bg-raised disabled:opacity-40" disabled={!editable} onClick={() => tQty(i.itemId, 1)} aria-label="One more">+</button>
                         </span>
                       </div>
-                      {editable && <button className="text-xs text-red-700 underline" onClick={() => tOut(i.itemId)}>Out of stock</button>}
+                      {editable && <button className="text-xs text-bad underline" onClick={() => tOut(i.itemId)}>Out of stock</button>}
                     </li>
                   ))}
                 </ul>
                 {ticket.items.length > 0 && (() => { const q = money(ticket); return (
-                  <div className="mt-3 space-y-1 border-t border-white pt-3 text-sm">
+                  <div className="mt-3 space-y-1 border-t border-line pt-3 text-sm tabular-nums">
                     <div className="flex justify-between"><span>Subtotal</span><span>{rupees(q.subtotal)}</span></div>
-                    {q.discount > 0 && <div className="flex justify-between text-green-700"><span>Combo discount</span><span>- {rupees(q.discount)}</span></div>}
+                    {q.discount > 0 && <div className="flex justify-between text-ok"><span>Combo discount</span><span>- {rupees(q.discount)}</span></div>}
                     <AdjLines q={q} opts={sess.adjustOptions} />
                     <div className="flex justify-between"><span>{q.taxLabel || 'Tax'}</span><span>{rupees(q.tax)}</span></div>
-                    <div className="flex justify-between text-base font-semibold"><span>Total</span><span>{rupees(q.total)}</span></div>
+                    <div className="flex justify-between pt-1 text-lg font-medium"><span>Total</span><span>{rupees(q.total)}</span></div>
                   </div>); })()}
                 {editable && ticket.items.length > 0 && (
                   <AdjustBox
@@ -298,16 +301,16 @@ export default function Pos() {
                 {ticket.status === 'awaiting_payment' && (
                   <div className="mt-4 space-y-2">
                     {ticket.upi && ticket.upi.status !== 'declined' ? (
-                      <p className="rounded-xl bg-white p-3 text-sm">UPI request sent. Waiting for the student to pay in the app. <Badge /></p>
+                      <p className="rounded-control bg-raised p-3 text-sm">UPI request sent. Waiting for the student to pay in the app. <Badge /></p>
                     ) : null}
                     <div className="flex gap-2">
                       <button className={btn + ' flex-1'} onClick={() => tPay('cash')}>Cash received</button>
-                      <button className="flex-1 rounded-full border border-swiggy px-4 py-2 text-sm text-swiggy hover:bg-white" onClick={() => tPay('upi')}>Send UPI request</button>
+                      <button className={btn2 + ' flex-1'} onClick={() => tPay('upi')}>Send UPI request</button>
                     </div>
                     <p className="text-xs text-muted">If the student declines UPI, take cash instead. Edit items above to change the order (needs a new confirm).</p>
                   </div>
                 )}
-                {editable && <button className="mt-3 text-sm text-muted underline" onClick={tCancel}>Cancel ticket</button>}
+                {editable && <button className="mt-3 text-sm text-muted underline underline-offset-4 hover:text-charcoal" onClick={tCancel}>Cancel ticket</button>}
               </aside>
               ) : (
               <aside className={`${card} h-fit lg:sticky lg:top-6`}>
@@ -318,19 +321,19 @@ export default function Pos() {
                     <li key={id} className="flex items-center justify-between text-sm">
                       <span>{byId.get(id)?.name}</span>
                       <span className="flex items-center gap-2">
-                        <button className="h-6 w-6 rounded-full bg-white" onClick={() => setQty(id, -1)}>-</button>{q}
-                        <button className="h-6 w-6 rounded-full bg-white" onClick={() => setQty(id, 1)}>+</button>
+                        <button className="h-7 w-7 rounded-control border border-charcoal/20 bg-white leading-none hover:bg-raised" onClick={() => setQty(id, -1)} aria-label="One less">−</button>{q}
+                        <button className="h-7 w-7 rounded-control border border-charcoal/20 bg-white leading-none hover:bg-raised" onClick={() => setQty(id, 1)} aria-label="One more">+</button>
                       </span>
                     </li>
                   ))}
                 </ul>
                 {quote && (
-                  <div className="mt-3 space-y-1 border-t border-white pt-3 text-sm">
+                  <div className="mt-3 space-y-1 border-t border-line pt-3 text-sm tabular-nums">
                     <div className="flex justify-between"><span>Subtotal</span><span>{rupees(quote.subtotal)}</span></div>
-                    {quote.discount > 0 && <div className="flex justify-between text-green-700"><span>Combo discount</span><span>- {rupees(quote.discount)}</span></div>}
+                    {quote.discount > 0 && <div className="flex justify-between text-ok"><span>Combo discount</span><span>- {rupees(quote.discount)}</span></div>}
                     <AdjLines q={quote} opts={sess.adjustOptions} />
                     <div className="flex justify-between"><span>{quote.taxLabel}</span><span>{rupees(quote.tax)}</span></div>
-                    <div className="flex justify-between text-base font-semibold"><span>Total</span><span>{rupees(quote.total)}</span></div>
+                    <div className="flex justify-between pt-1 text-lg font-medium"><span>Total</span><span>{rupees(quote.total)}</span></div>
                     <p className="text-xs text-muted">Menu prices are the same for every student.</p>
                   </div>
                 )}
@@ -344,7 +347,7 @@ export default function Pos() {
                   />
                 )}
                 <div className="mt-3 flex items-center gap-2 text-sm">
-                  {['cash', 'upi'].map((m) => <button key={m} onClick={() => setPayment(m)} className={`rounded-full px-3 py-1 ${payment === m ? 'bg-swiggy text-white' : 'bg-white'}`}>{m.toUpperCase()}</button>)}
+                  {['cash', 'upi'].map((m) => <button key={m} onClick={() => setPayment(m)} className={chip(payment === m)}>{m.toUpperCase()}</button>)}
                   <Badge />
                 </div>
                 <button className={btn + ' mt-4 w-full'} disabled={!quote} onClick={confirm}>Confirm order</button>

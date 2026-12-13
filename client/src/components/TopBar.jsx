@@ -6,17 +6,20 @@ export default function TopBar() {
   const { session, logout } = useAuth();
   const nav = useNavigate();
   return (
-    <header className="no-print bg-charcoal px-6 py-3 flex items-center gap-4">
-      <span className="font-semibold text-white">Swiggy <span className="text-swiggy">Campus+</span></span>
-      {session && (
-        <>
-          <NavLink to={HOME[session.role]} className="ml-4 px-3 py-1.5 rounded-full text-sm bg-swiggy text-white">{LABEL[session.role]}</NavLink>
-          <div className="ml-auto flex items-center gap-3 text-sm text-white/80">
-            <span>{session.name}{session.outletName ? ` \u00B7 ${session.outletName}` : ''}</span>
-            <button className="rounded-full border border-white/30 px-3 py-1 hover:bg-white/10" onClick={() => { logout(); nav('/login'); }}>Log out</button>
-          </div>
-        </>
-      )}
+    <header className="no-print border-b border-line bg-white">
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-6">
+        <img src="/assets/swiggy-1.svg" alt="Swiggy" className="h-6 w-auto" />
+        <span className="text-base font-medium">Campus+</span>
+        {session && (
+          <>
+            <NavLink to={HOME[session.role]} className="ml-3 text-sm text-muted transition-colors duration-150 ease-ui hover:text-charcoal">{LABEL[session.role]}</NavLink>
+            <div className="ml-auto flex items-center gap-4 text-sm">
+              <span className="text-subtle">{session.name}{session.outletName ? ` \u00B7 ${session.outletName}` : ''}</span>
+              <button className="btn btn-secondary h-8" onClick={() => { logout(); nav('/login'); }}>Log out</button>
+            </div>
+          </>
+        )}
+      </div>
     </header>
   );
 }
