@@ -2,6 +2,8 @@
 // Flow: request-code (email) -> 6-digit code by email -> verify-code -> 90-day device session.
 // Rules: code stored hashed, 10 minutes, single use, 5 wrong attempts kill it, same reply for unknown emails,
 // the email is sent in the background so response time does not reveal whether the email is registered.
+// Create account (self sign-up): POST /api/auth/student/signup/request-code sends the same kind of code. The account is only
+// created by verify-code, after the code proves the person owns the college email. Registration number comes from the email.
 import crypto from 'node:crypto';
 import * as store from './store.js';
 import { sign, requireAuth, makeLimiter } from './auth.js';
@@ -19,6 +21,7 @@ const makeLimits = () => ({
   reqCooldown: makeLimiter(1, 60_000),      // one request per email per minute
   verIp: makeLimiter(20, 10 * 60_000),      // verify attempts per IP
   verPair: makeLimiter(5, 10 * 60_000),     // verify attempts per IP + email
+  signupIp: makeLimiter(5, 60 * 60_000),    // sign-up code requests per IP per hour
 });
 let limits = makeLimits();
 
@@ -32,6 +35,38 @@ function findStudent(email) {
   const owner = (process.env.OWNER_EMAIL || '').trim().toLowerCase();
   if (owner && email === owner) return students.find((s) => s.demo === 'owner');
   return students.find((s) => s.email && String(s.email).toLowerCase() === email);
+}
+
+// ---------- create account ----------
+const DIETS = ['veg', 'eggetarian', 'non-veg'];
+const NAME_RE = /^\p{L}[\p{L} .'-]{1,59}$/u;
+const COLLEGE_LOCAL = /^[a-z0-9_-]+(?:\.[a-z0-9_-]+)*\.(\d{2}[a-z]{3}\d{5})$/; // name.24bai10017 (no + aliases)
+const signupDomain = () => (process.env.SIGNUP_DOMAIN || 'vitbhopal.ac.in').trim().toLowerCase();
+
+// Everything here depends only on what the person typed, so its errors reveal nothing about who has an account.
+function readSignup(b) {
+  const email = normEmail(b?.email);
+  if (!validEmail(email)) return { error: 'email-invalid' };
+  const [local, domain] = email.split('@');
+  if (domain !== signupDomain()) return { error: 'email-domain' };
+  const m = COLLEGE_LOCAL.exec(local);
+  if (!m) return { error: 'email-not-college' };
+  const name = String(b?.name ?? '').trim().replace(/\s+/g, ' ');
+  if (!NAME_RE.test(name)) return { error: 'name-invalid' };
+  const diet = b?.diet ?? 'veg';
+  if (!DIETS.includes(diet)) return { error: 'diet-invalid' };
+  return { email, name, diet, regNo: m[1].toUpperCase(), personalised: b?.personalised === true };
+}
+
+// Safe starting profile: the student's own diet, nothing guessed, birthday sharing off. Personalisation and history are on
+// only if the student ticked the box on the sign-up form. Everything can be changed in My data.
+function newStudent(p) {
+  const outlet = store.outlets.find((o) => o.id === 'bistro') ?? store.outlets[0];
+  return {
+    regNo: p.regNo, name: p.name, email: p.email, diet: p.diet, budget: { min: 20, max: 100 }, birthday: null, favourites: [],
+    consent: { personalisation: p.personalised, birthday: false, history: p.personalised }, dontShow: [],
+    primaryOutlet: outlet.id, demo: false, selfSignup: true, createdAt: new Date().toISOString(),
+  };
 }
 
 // ---------- mail ----------
@@ -72,6 +107,26 @@ export function registerStudentAuthRoutes(app) {
     res.json({ ok: true, expiresIn: CODE_TTL_MS / 1000 });
   });
 
+  // Create account, step 1. Same code, same limits, same reply for everyone with a valid-looking college email.
+  // An existing account just gets a normal login code. A registration number already used by a different email gets no mail.
+  app.post('/api/auth/student/signup/request-code', (req, res) => {
+    const p = readSignup(req.body);
+    if (p.error) return res.status(400).json({ error: p.error });
+    const ip = String(req.ip);
+    if (limits.reqIp.blocked(ip) || limits.signupIp.blocked(ip) || limits.reqEmail.blocked(p.email) || limits.reqCooldown.blocked(p.email)) return res.status(429).json({ error: 'too-many-requests' });
+    limits.reqIp.hit(ip); limits.signupIp.hit(ip); limits.reqEmail.hit(p.email); limits.reqCooldown.hit(p.email);
+
+    const existing = findStudent(p.email);
+    if (existing || !store.getStudent(p.regNo)) {
+      const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
+      const salt = crypto.randomBytes(16).toString('hex');
+      challenges.set(p.email, { salt, hash: hashCode(salt, code), exp: Date.now() + CODE_TTL_MS, attempts: 0, signup: existing ? null : p });
+      store.addAudit({ actor: maskRegNo(existing ? existing.regNo : p.regNo), action: 'signup-code-requested' });
+      Promise.resolve().then(() => mailer({ to: p.email, code })).catch((e) => console.error('login email failed:', e.message));
+    }
+    res.json({ ok: true, expiresIn: CODE_TTL_MS / 1000 });
+  });
+
   app.post('/api/auth/student/verify-code', (req, res) => {
     const email = normEmail(req.body?.email);
     const code = String(req.body?.code ?? '').trim();
@@ -92,7 +147,13 @@ export function registerStudentAuthRoutes(app) {
     }
     challenges.delete(email); // single use
     limits.verPair.clear(pair);
-    const s = findStudent(email);
+    let s = findStudent(email);
+    if (!s && ch.signup) { // Create account, step 2: the code proved the email, so the account is made now.
+      if (store.getStudent(ch.signup.regNo)) return res.status(401).json({ error: 'invalid-or-expired-code' });
+      s = newStudent(ch.signup);
+      store.addStudent(s);
+      store.addAudit({ actor: maskRegNo(s.regNo), action: 'student-signup' });
+    }
     if (!s) return res.status(401).json({ error: 'invalid-or-expired-code' });
 
     const sid = crypto.randomBytes(16).toString('hex');

@@ -78,13 +78,16 @@ export const ordersOf = (regNo) => state.orders.filter((o) => o.regNo === regNo)
 export function save() { persist(); }
 // Reset restores the seed (tickets and out-of-stock marks go too) but keeps device sessions, so pressing Reset before a demo
 // does not sign the phone out. The runtime file is only deleted outside tests, so a test can never wipe the demo state.
+// Accounts students created themselves in the app (selfSignup) are kept too, so Reset never deletes a real sign-up.
 export function reset() {
   const devices = state.devices || [];
+  const signedUp = state.students.filter((s) => s.selfSignup);
   if (!process.env.CAMPUS_NO_PERSIST) fs.rmSync(RUNTIME, { force: true });
-  state = loadSeed(); state.devices = devices; persist();
+  state = loadSeed(); state.devices = devices; state.students.push(...signedUp); persist();
 }
 
 export function addOrder(o) { state.orders.push(o); persist(); }
+export function addStudent(s) { state.students.push(s); persist(); } // self sign-up (emailOtp.js)
 export function addKot(k) { state.kots.push(k); persist(); }
 // Audit log keeps masked IDs only, never food history.
 export function addAudit(a) { state.audit.push({ ts: new Date().toISOString(), ...a }); if (state.audit.length > 500) state.audit.splice(0, state.audit.length - 500); persist(); }
