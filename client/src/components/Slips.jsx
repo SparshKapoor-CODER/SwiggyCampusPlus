@@ -6,28 +6,41 @@ export function printSlip(which) {
   window.print();
   setTimeout(() => delete document.body.dataset.print, 500);
 }
-const Row = ({ l, r, bold }) => <div className={`flex justify-between ${bold ? 'font-bold' : ''}`}><span>{l}</span><span>{r}</span></div>;
+
+// The token slip (the signature of Campus+): mono type, dashed edges, the token number as the one big figure.
+// The mono face has no rupee sign, so the font stack falls back to Figtree for it.
+const SLIP_FONT = { fontFamily: "'JetBrains Mono', Figtree, ui-monospace, monospace" };
+const RULE = 'border-t border-dashed border-muted';
+
+const Row = ({ l, r, bold }) => <div className={`flex justify-between gap-3 ${bold ? 'font-medium' : ''}`}><span>{l}</span><span className="tabular-nums">{r}</span></div>;
+const Token = ({ n }) => n == null ? null : (
+  <div className="my-3 border-y border-dashed border-muted py-3 text-center">
+    <div className="text-[11px] uppercase tracking-widest text-muted">Token</div>
+    <div className="text-4xl font-medium leading-none">{n}</div>
+  </div>
+);
 const Slip = ({ id, title, children, which }) => (
   <div>
-    <div id={id} className="slip w-[300px] bg-white border border-dashed border-muted p-4 font-mono text-xs leading-relaxed text-charcoal">
-      <div className="text-center font-bold text-sm">{title}</div>
+    <div id={id} style={SLIP_FONT} className="slip w-[300px] border border-dashed border-muted bg-white p-5 text-xs leading-relaxed text-charcoal">
+      <div className="text-center text-sm font-medium">{title}</div>
       {children}
     </div>
-    <button className="no-print mt-2 rounded-full border border-charcoal px-4 py-1 text-sm hover:bg-tint" onClick={() => printSlip(which)}>Print {which.toUpperCase()}</button>
+    <button className="btn btn-secondary no-print mt-3 h-8 px-3" onClick={() => printSlip(which)}>Print {which.toUpperCase()}</button>
   </div>
 );
 
 export function Kot({ kot }) {
   return (
     <Slip id="slip-kot" which="kot" title={`KOT ${kot.kotNo}`}>
-      <div className="text-center">{kot.outletName}</div>
-      <div className="my-2 border-t border-dashed border-muted pt-2">
-        {kot.token != null && <Row l="Token" r={`#${kot.token}`} bold />}<Row l="Type" r={kot.orderType} /><Row l="Time" r={when(kot.time)} /><Row l="Student" r={kot.student} />
+      <div className="text-center text-muted">{kot.outletName}</div>
+      <Token n={kot.token} />
+      <div className="space-y-0.5 pb-2">
+        <Row l="Type" r={kot.orderType} /><Row l="Time" r={when(kot.time)} /><Row l="Student" r={kot.student} />
       </div>
-      <div className="border-t border-dashed border-muted pt-2">
-        {kot.items.map((i) => <Row key={i.name} l={i.name} r={`x ${i.qty}`} bold />)}
+      <div className={`${RULE} space-y-0.5 pt-2`}>
+        {kot.items.map((i) => <Row key={i.name} l={i.name} r={`\u00D7 ${i.qty}`} bold />)}
       </div>
-      <div className="mt-3 border-t border-dashed border-muted pt-2 text-center font-bold">{kot.note}</div>
+      <div className={`mt-3 ${RULE} pt-2 text-center font-medium`}>{kot.note}</div>
     </Slip>
   );
 }
@@ -35,20 +48,21 @@ export function Kot({ kot }) {
 export function Bill({ bill }) {
   return (
     <Slip id="slip-bill" which="bill" title={`BILL ${bill.billNo}`}>
-      <div className="text-center">{bill.outletName}</div>
-      <div className="my-2 border-t border-dashed border-muted pt-2">{bill.token != null && <Row l="Token" r={`#${bill.token}`} bold />}<Row l="Time" r={when(bill.time)} /><Row l="Student" r={bill.student} /></div>
-      <div className="border-t border-dashed border-muted pt-2">
-        {bill.items.map((i) => <Row key={i.itemId} l={`${i.name} x ${i.qty}`} r={rupees(i.amount)} />)}
+      <div className="text-center text-muted">{bill.outletName}</div>
+      <Token n={bill.token} />
+      <div className="space-y-0.5 pb-2"><Row l="Time" r={when(bill.time)} /><Row l="Student" r={bill.student} /></div>
+      <div className={`${RULE} space-y-0.5 pt-2`}>
+        {bill.items.map((i) => <Row key={i.itemId} l={`${i.name} \u00D7 ${i.qty}`} r={rupees(i.amount)} />)}
       </div>
-      <div className="mt-2 border-t border-dashed border-muted pt-2">
+      <div className={`mt-2 ${RULE} space-y-0.5 pt-2`}>
         <Row l="Subtotal" r={rupees(bill.subtotal)} />
-        {bill.discount > 0 && <Row l="Combo discount" r={`- ${rupees(bill.discount)}`} />}
-        {bill.comp && <Row l={`Complimentary: ${bill.comp.name}`} r={`- ${rupees(bill.compValue)}`} />}
-        {bill.cashierDiscount > 0 && <Row l={`Cashier discount ${bill.cashierPercent}%`} r={`- ${rupees(bill.cashierDiscount)}`} />}
+        {bill.discount > 0 && <Row l="Combo discount" r={`\u2212 ${rupees(bill.discount)}`} />}
+        {bill.comp && <Row l={`Complimentary: ${bill.comp.name}`} r={`\u2212 ${rupees(bill.compValue)}`} />}
+        {bill.cashierDiscount > 0 && <Row l={`Cashier discount ${bill.cashierPercent}%`} r={`\u2212 ${rupees(bill.cashierDiscount)}`} />}
         <Row l={bill.taxLabel} r={rupees(bill.tax)} />
-        <Row l="TOTAL" r={rupees(bill.total)} bold />
+        <div className="pt-1 text-sm"><Row l="TOTAL" r={rupees(bill.total)} bold /></div>
       </div>
-      <div className="mt-2 border-t border-dashed border-muted pt-2">
+      <div className={`mt-2 ${RULE} space-y-0.5 pt-2`}>
         <Row l="Payment" r={bill.payment.method.toUpperCase()} /><Row l="Status" r={bill.payment.status} />
       </div>
     </Slip>
