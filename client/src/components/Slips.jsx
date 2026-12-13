@@ -13,6 +13,18 @@ const SLIP_FONT = { fontFamily: "'JetBrains Mono', Figtree, ui-monospace, monosp
 const RULE = 'border-t border-dashed border-muted';
 const LOGO_SRC = '/assets/swiggy-1.svg';
 
+// An <img> can't be recoloured with CSS, so the SVG is used as a mask and filled with currentColor,
+// which makes it the same colour as the slip text (text-charcoal).
+const LOGO_MASK = {
+  backgroundColor: 'currentColor',
+  WebkitMaskImage: `url(${LOGO_SRC})`, maskImage: `url(${LOGO_SRC})`,
+  WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
+  WebkitMaskPosition: 'center', maskPosition: 'center',
+  WebkitMaskSize: 'contain', maskSize: 'contain',
+  printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact',
+};
+const Logo = () => <div role="img" aria-label="Swiggy" className="mx-auto mb-2 h-7 w-full" style={LOGO_MASK} />;
+
 const Row = ({ l, r, bold }) => <div className={`flex justify-between gap-3 ${bold ? 'font-medium' : ''}`}><span>{l}</span><span className="tabular-nums">{r}</span></div>;
 const Token = ({ n }) => n == null ? null : (
   <div className="my-3 border-y border-dashed border-muted py-3 text-center">
@@ -23,14 +35,7 @@ const Token = ({ n }) => n == null ? null : (
 const Slip = ({ id, title, children, which, logo }) => (
   <div>
     <div id={id} style={SLIP_FONT} className="slip w-[300px] border border-dashed border-muted bg-white p-5 text-xs leading-relaxed text-charcoal">
-      {logo && (
-        <img
-          src={LOGO_SRC}
-          alt="Swiggy"
-          className="mx-auto mb-2 h-7 w-auto"
-          style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}
-        />
-      )}
+      {logo && <Logo />}
       <div className="text-center text-sm font-medium">{title}</div>
       {children}
     </div>
