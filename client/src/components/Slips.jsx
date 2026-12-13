@@ -11,6 +11,7 @@ export function printSlip(which) {
 // The mono face has no rupee sign, so the font stack falls back to Figtree for it.
 const SLIP_FONT = { fontFamily: "'JetBrains Mono', Figtree, ui-monospace, monospace" };
 const RULE = 'border-t border-dashed border-muted';
+const LOGO_SRC = '/assets/swiggy-1.svg';
 
 const Row = ({ l, r, bold }) => <div className={`flex justify-between gap-3 ${bold ? 'font-medium' : ''}`}><span>{l}</span><span className="tabular-nums">{r}</span></div>;
 const Token = ({ n }) => n == null ? null : (
@@ -19,9 +20,17 @@ const Token = ({ n }) => n == null ? null : (
     <div className="text-4xl font-medium leading-none">{n}</div>
   </div>
 );
-const Slip = ({ id, title, children, which }) => (
+const Slip = ({ id, title, children, which, logo }) => (
   <div>
     <div id={id} style={SLIP_FONT} className="slip w-[300px] border border-dashed border-muted bg-white p-5 text-xs leading-relaxed text-charcoal">
+      {logo && (
+        <img
+          src={LOGO_SRC}
+          alt="Swiggy"
+          className="mx-auto mb-2 h-7 w-auto"
+          style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}
+        />
+      )}
       <div className="text-center text-sm font-medium">{title}</div>
       {children}
     </div>
@@ -47,7 +56,7 @@ export function Kot({ kot }) {
 
 export function Bill({ bill }) {
   return (
-    <Slip id="slip-bill" which="bill" title={`BILL ${bill.billNo}`}>
+    <Slip id="slip-bill" which="bill" title={`BILL ${bill.billNo}`} logo>
       <div className="text-center text-muted">{bill.outletName}</div>
       <Token n={bill.token} />
       <div className="space-y-0.5 pb-2"><Row l="Time" r={when(bill.time)} /><Row l="Student" r={bill.student} /></div>
