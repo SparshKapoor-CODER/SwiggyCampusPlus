@@ -188,35 +188,47 @@ class _OrderScreenState extends State<OrderScreen> {
           ),
         if (_active != null)
           Card(
-            color: kTint,
-            elevation: 0,
+            margin: const EdgeInsets.only(bottom: 12),
             child: ListTile(
               title: const Text('You have an order waiting'),
               subtitle: Text('${_active!['outletName']}, ${rs((_active!['pricing']?['total'] ?? 0) as num)}'),
-              trailing: FilledButton(onPressed: _openActive, child: const Text('Open')),
+              trailing: OutlinedButton(onPressed: _openActive, child: const Text('Open')),
             ),
           ),
-        Row(children: [Text('Find a combo', style: t.titleLarge), const SizedBox(width: 8), const SimBadge()]),
-        const SizedBox(height: 12),
         if (_outlets.isNotEmpty)
-          DropdownButton<String>(
-            isExpanded: true,
-            value: _outletId,
-            items: [for (final o in _outlets) DropdownMenuItem(value: o['id'] as String, child: Text(o['name'] as String))],
-            onChanged: _busy ? null : (v) => setState(() { _outletId = v; _combos = []; _asked = false; }),
+          InputDecorator(
+            decoration: const InputDecoration(labelText: 'Outlet', contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 4)),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                isExpanded: true,
+                value: _outletId,
+                items: [for (final o in _outlets) DropdownMenuItem(value: o['id'] as String, child: Text(o['name'] as String))],
+                onChanged: _busy ? null : (v) => setState(() { _outletId = v; _combos = []; _asked = false; }),
+              ),
+            ),
           ),
-        const SizedBox(height: 8),
-        Text('Budget: ${rs(_budget)}', style: t.titleMedium),
+        const SizedBox(height: 16),
+        Row(children: [
+          Text('Budget', style: t.titleSmall),
+          const Spacer(),
+          Text(rs(_budget), style: numStyle(size: 16, weight: FontWeight.w500)),
+        ]),
         Slider(value: _budget, min: 20, max: 300, divisions: 28, label: rs(_budget), onChanged: _busy ? null : (v) => setState(() => _budget = v)),
-        FilledButton(onPressed: _busy || _outletId == null ? null : () => _suggest(), child: const Text('Suggest combos for me')),
+        const SizedBox(height: 8),
+        // The orange button is the main action: finding combos first, then ordering the top one.
+        if (_combos.isEmpty)
+          FilledButton(onPressed: _busy || _outletId == null ? null : () => _suggest(), child: const Text('Suggest combos for me'))
+        else
+          OutlinedButton(onPressed: _busy || _outletId == null ? null : () => _suggest(), child: const Text('Suggest combos for me')),
+        const SizedBox(height: 8),
         OutlinedButton.icon(onPressed: _busy || _outletId == null ? null : _openMenu, icon: const Icon(Icons.menu_book_outlined), label: const Text('Browse full menu')),
         if (_busy) const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()),
         if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
         const SizedBox(height: 12),
         if (_noConsent) const Text('Personalised suggestions are switched off for your account, so there are no combos to show.'),
         if (_asked && !_noConsent && _combos.isEmpty && !_busy) const Text('No combos fit that budget at this outlet right now. Try a higher budget.'),
-        for (final c in _combos)
-          _ComboCard(combo: c, busy: _busy, onOrder: () => _order(c), onNotForMe: () => _notForMe(c)),
+        for (final (k, c) in _combos.indexed)
+          _ComboCard(combo: c, lead: k == 0, busy: _busy, onOrder: () => _order(c), onNotForMe: () => _notForMe(c)),
         if (_combos.isNotEmpty) OutlinedButton(onPressed: _busy ? null : () => _suggest(cheaper: true), child: const Text('Show cheaper')),
         if (_combos.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Menu prices are the same for every student. Cafe staff may add a discount or a free birthday item.', style: t.bodySmall?.copyWith(color: kGrey))),
       ],
@@ -225,8 +237,9 @@ class _OrderScreenState extends State<OrderScreen> {
 }
 
 class _ComboCard extends StatelessWidget {
-  const _ComboCard({required this.combo, required this.busy, required this.onOrder, required this.onNotForMe});
+  const _ComboCard({required this.combo, required this.lead, required this.busy, required this.onOrder, required this.onNotForMe});
   final Json combo;
+  final bool lead; // the first combo carries the orange button
   final bool busy;
   final VoidCallback onOrder;
   final VoidCallback onNotForMe;
@@ -236,12 +249,11 @@ class _ComboCard extends StatelessWidget {
     final items = (combo['items'] as List).cast<Json>();
     final reasons = ((combo['reasons'] as List?) ?? const []).cast<String>();
     final savings = (combo['savings'] as num?) ?? 0;
+    final tt = Theme.of(context).textTheme;
     return Card(
-      elevation: 0,
-      color: const Color(0xFFFAFAFA),
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -250,14 +262,16 @@ class _ComboCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(children: [
                   Expanded(child: Text('${i['name']} × ${i['qty']}')),
-                  Text(rs(i['price'] as num)),
+                  Text(rs(i['price'] as num), style: numStyle()),
                 ]),
               ),
             const Divider(),
             Row(children: [
-              Text('Total ${rs(combo['total'] as num)}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              Text('Total', style: tt.bodyMedium),
+              const SizedBox(width: 8),
+              Text(rs(combo['total'] as num), style: numStyle(size: 18, weight: FontWeight.w500)),
               const Spacer(),
-              if (savings > 0) Chip(label: Text('Saves ${rs(savings)}'), backgroundColor: kTint, side: BorderSide.none, visualDensity: VisualDensity.compact),
+              if (savings > 0) Text('Saves ${rs(savings)}', style: const TextStyle(color: kOk, fontWeight: FontWeight.w500)),
             ]),
             if (reasons.isNotEmpty)
               ExpansionTile(
@@ -268,7 +282,10 @@ class _ComboCard extends StatelessWidget {
             Row(children: [
               TextButton(onPressed: busy ? null : onNotForMe, child: const Text('Not for me')),
               const Spacer(),
-              FilledButton(onPressed: busy ? null : onOrder, child: const Text('Order at counter')),
+              if (lead)
+                FilledButton(onPressed: busy ? null : onOrder, child: const Text('Order at counter'))
+              else
+                OutlinedButton(onPressed: busy ? null : onOrder, child: const Text('Order at counter')),
             ]),
           ],
         ),

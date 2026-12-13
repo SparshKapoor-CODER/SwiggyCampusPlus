@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'api.dart';
+import 'common.dart';
 import 'session.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -57,16 +58,20 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Campus+', style: t.headlineLarge?.copyWith(fontWeight: FontWeight.w800, color: const Color(0xFFFC8019))),
-                  const SizedBox(height: 4),
-                  Text('Sign in with your college email.', style: t.bodyLarge?.copyWith(color: const Color(0xFF686B78))),
-                  const SizedBox(height: 24),
+                  Row(children: [
+                    Image.asset('assets/swiggy-mark.png', height: 32),
+                    const SizedBox(width: 12),
+                    Text('Campus+', style: t.headlineSmall?.copyWith(fontSize: 28)),
+                  ]),
+                  const SizedBox(height: 8),
+                  Text('Sign in with your college email', style: t.bodyLarge?.copyWith(color: kText2)),
+                  const SizedBox(height: 32),
                   if (!_codeStep) ...[
                     TextField(
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,
                       autofillHints: const [AutofillHints.email],
-                      decoration: const InputDecoration(labelText: 'College email', border: OutlineInputBorder()),
+                      decoration: const InputDecoration(labelText: 'College email'),
                       onSubmitted: (_) => _busy ? null : _sendCode(),
                     ),
                     const SizedBox(height: 16),
@@ -78,7 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       controller: _code,
                       keyboardType: TextInputType.number,
                       maxLength: 6,
-                      decoration: const InputDecoration(labelText: '6-digit code', border: OutlineInputBorder()),
+                      decoration: const InputDecoration(labelText: '6-digit code', counterText: ''),
                       onSubmitted: (_) => _busy ? null : _verify(),
                     ),
                     const SizedBox(height: 8),
@@ -91,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   if (_busy) const Padding(padding: EdgeInsets.only(top: 16), child: LinearProgressIndicator()),
                   if (_error != null) Padding(padding: const EdgeInsets.only(top: 16), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
                   const SizedBox(height: 24),
-                  const Align(alignment: Alignment.centerLeft, child: _Badge('Simulated')),
+                  const Align(alignment: Alignment.centerLeft, child: SimBadge()),
                 ],
               ),
             ),
@@ -100,15 +105,4 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-}
-
-class _Badge extends StatelessWidget {
-  const _Badge(this.text);
-  final String text;
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(color: const Color(0xFFFFF3E8), borderRadius: BorderRadius.circular(8)),
-        child: Text(text, style: const TextStyle(fontSize: 12, color: Color(0xFFFC8019), fontWeight: FontWeight.w600)),
-      );
 }

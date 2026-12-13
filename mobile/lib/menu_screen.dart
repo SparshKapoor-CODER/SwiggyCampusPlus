@@ -84,7 +84,7 @@ class _MenuScreenState extends State<MenuScreen> {
     }
   }
 
-  static Color _dietColor(dynamic d) => d == 'veg' ? const Color(0xFF2E7D32) : (d == 'eggetarian' ? const Color(0xFFF9A825) : const Color(0xFFC62828));
+  static Color _dietColor(dynamic d) => d == 'veg' ? kOk : (d == 'eggetarian' ? kWarn : kBad);
 
   @override
   Widget build(BuildContext context) {
@@ -93,11 +93,10 @@ class _MenuScreenState extends State<MenuScreen> {
     for (final i in shown) { byCat.putIfAbsent('${i['category'] ?? 'Other'}', () => []).add(i); }
     final tt = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.outletName)),
+      appBar: AppBar(title: Text(widget.outletName), actions: const [SimBadge(), SizedBox(width: 16)]),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Row(children: [Text('Full menu', style: tt.titleLarge), const SizedBox(width: 8), const SimBadge()]),
           if (_diet != null)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -112,7 +111,7 @@ class _MenuScreenState extends State<MenuScreen> {
           ],
           if (!_loading && _error == null && shown.isEmpty) const Text('Nothing to show for this outlet.'),
           for (final e in byCat.entries) ...[
-            Padding(padding: const EdgeInsets.only(top: 12, bottom: 4), child: Text(e.key, style: tt.titleMedium?.copyWith(color: kOrange, fontWeight: FontWeight.w700))),
+            Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Text(e.key, style: tt.titleSmall?.copyWith(color: kGrey))),
             for (final i in e.value) _tile(i),
           ],
           const SizedBox(height: 8),
@@ -122,13 +121,16 @@ class _MenuScreenState extends State<MenuScreen> {
       ),
       bottomNavigationBar: _count == 0
           ? null
-          : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(children: [
-                  Expanded(child: Text('$_count item${_count == 1 ? '' : 's'}  ·  ${rs(_sum)} (before tax)', style: const TextStyle(fontWeight: FontWeight.w700))),
-                  FilledButton(onPressed: _busy ? null : _order, child: const Text('Order at counter')),
-                ]),
+          : DecoratedBox(
+              decoration: const BoxDecoration(color: kCard, border: Border(top: BorderSide(color: kLine))),
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(children: [
+                    Expanded(child: Text('$_count item${_count == 1 ? '' : 's'}  ·  ${rs(_sum)} before tax', style: numStyle(size: 14, weight: FontWeight.w500))),
+                    FilledButton(onPressed: _busy ? null : _order, child: const Text('Order at counter')),
+                  ]),
+                ),
               ),
             ),
     );
@@ -140,21 +142,19 @@ class _MenuScreenState extends State<MenuScreen> {
     final ok = i['available'] != false;
     final grey = ok ? null : kGrey;
     return Card(
-      elevation: 0,
-      color: const Color(0xFFFAFAFA),
-      margin: const EdgeInsets.only(bottom: 6),
+      margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
         leading: Icon(Icons.circle, size: 14, color: _dietColor(i['diet'])),
         title: Text('${i['name']}', style: TextStyle(color: grey)),
-        subtitle: Text(ok ? rs(i['price'] as num) : '${rs(i['price'] as num)}  ·  Not available now', style: TextStyle(color: grey)),
+        subtitle: Text(ok ? rs(i['price'] as num) : '${rs(i['price'] as num)}  ·  Not available now', style: numStyle(color: grey)),
         trailing: !ok
             ? null
             : q == 0
                 ? OutlinedButton(onPressed: _busy ? null : () => _change(id, 1), child: const Text('Add'))
                 : Row(mainAxisSize: MainAxisSize.min, children: [
-                    IconButton(icon: const Icon(Icons.remove_circle_outline), onPressed: _busy ? null : () => _change(id, -1)),
-                    Text('$q', style: const TextStyle(fontWeight: FontWeight.w700)),
-                    IconButton(icon: const Icon(Icons.add_circle_outline), onPressed: _busy || q >= _maxQty ? null : () => _change(id, 1)),
+                    IconButton.outlined(visualDensity: VisualDensity.compact, tooltip: 'One less', icon: const Icon(Icons.remove), onPressed: _busy ? null : () => _change(id, -1)),
+                    SizedBox(width: 32, child: Text('$q', textAlign: TextAlign.center, style: numStyle(size: 16, weight: FontWeight.w500))),
+                    IconButton.outlined(visualDensity: VisualDensity.compact, tooltip: 'One more', icon: const Icon(Icons.add), onPressed: _busy || q >= _maxQty ? null : () => _change(id, 1)),
                   ]),
       ),
     );

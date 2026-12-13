@@ -64,14 +64,16 @@ class _OrdersScreenState extends State<OrdersScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Row(children: [Text('My orders', style: Theme.of(context).textTheme.titleLarge), const SizedBox(width: 8), const SimBadge()]),
-          const SizedBox(height: 8),
           if (_loading && _tickets.isEmpty) const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())),
           if (_error != null) ...[
             Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             TextButton(onPressed: _load, child: const Text('Try again')),
           ],
-          if (!_loading && _error == null && _tickets.isEmpty) const Text('No orders yet. Orders you remove with "Delete my order history" are not listed.'),
+          if (!_loading && _error == null && _tickets.isEmpty) ...[
+            Text('No orders yet', style: Theme.of(context).textTheme.bodyLarge),
+            const SizedBox(height: 4),
+            Text('Orders removed with "Delete my order history" are not listed', style: Theme.of(context).textTheme.bodySmall),
+          ],
           for (final t in _tickets) _tile(t),
         ],
       ),
@@ -79,25 +81,45 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 
   Widget _tile(Json t) {
+    final tt = Theme.of(context).textTheme;
     final items = ((t['items'] as List?) ?? const []).cast<Json>();
     final status = t['status'] as String;
     final total = (t['pricing'] as Map?)?['total'];
     final paid = status == 'paid';
     final kitchen = paid ? kStatusWords[t['orderStatus']] : null;
+    final tone = paid ? kOk : (status == 'cancelled' || status == 'expired' ? kGrey : kWarn);
     return Card(
-      elevation: 0,
-      color: const Color(0xFFFAFAFA),
       margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: () => _open(t),
-        title: Text('${t['outletName']}  ·  ${_statusLabel[status] ?? status}'),
-        subtitle: Text([
-          _when(t['createdAt']),
-          items.map((i) => '${i['name']} × ${i['qty']}').join(', '),
-          if (paid && t['token'] != null) 'Token ${t['token']}${kitchen != null ? ', $kitchen' : ''}',
-        ].where((x) => x.isNotEmpty).join('\n')),
-        isThreeLine: true,
-        trailing: total is num ? Text(rs(total), style: const TextStyle(fontWeight: FontWeight.w700)) : null,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Expanded(child: Text('${t['outletName']}', style: tt.titleSmall)),
+              if (total is num) Text(rs(total), style: numStyle(size: 16, weight: FontWeight.w500)),
+            ]),
+            const SizedBox(height: 4),
+            Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+              StatusLabel(_statusLabel[status] ?? status, tone),
+              Text(_when(t['createdAt']), style: tt.bodySmall),
+            ]),
+            if (items.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(items.map((i) => '${i['name']} × ${i['qty']}').join(', '), style: tt.bodyMedium?.copyWith(color: kText2)),
+            ],
+            if (paid && t['token'] != null) ...[
+              const SizedBox(height: 8),
+              Row(children: [
+                Text('Token', style: tt.bodySmall),
+                const SizedBox(width: 8),
+                Text('${t['token']}', style: monoStyle(size: 14, weight: FontWeight.w500)),
+                if (kitchen != null) Text('  ·  $kitchen', style: tt.bodyMedium?.copyWith(color: kText2)),
+              ]),
+            ],
+          ]),
+        ),
       ),
     );
   }

@@ -145,7 +145,7 @@ class _DataScreenState extends State<DataScreen> {
       context: context,
       builder: (ctx) => SimpleDialog(
         title: const Text('Tap an item to show it again'),
-        children: [for (final n in names) SimpleDialogOption(onPressed: () => Navigator.pop(ctx, n), child: Row(children: [Expanded(child: Text(n)), const Icon(Icons.close, size: 18)]))],
+        children: [for (final n in names) SimpleDialogOption(onPressed: () => Navigator.pop(ctx, n), child: Row(children: [Expanded(child: Text(n)), const Icon(Icons.close, size: 20)]))],
       ),
     );
     if (name == null) return;
@@ -160,7 +160,7 @@ class _DataScreenState extends State<DataScreen> {
         content: const Text('Your past orders are unlinked from your account and will no longer appear in My orders or help rank combos. The outlet keeps its sales numbers without your name. An order that is still open is kept.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Keep it')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: kBad, foregroundColor: Colors.white), onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
         ],
       ),
     );
@@ -199,16 +199,27 @@ class _DataScreenState extends State<DataScreen> {
           if (_data != null) ...[
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: kTint, borderRadius: BorderRadius.circular(12)),
-              child: Text(_data!['banner'] as String, style: const TextStyle(fontWeight: FontWeight.w600)),
+              decoration: BoxDecoration(color: kRaised, borderRadius: BorderRadius.circular(kRControl)),
+              child: Text(_data!['banner'] as String, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
             ),
-            const SizedBox(height: 12),
-            Row(children: [Text('Your data', style: Theme.of(context).textTheme.titleMedium), const SizedBox(width: 8), const SimBadge()]),
-            const SizedBox(height: 8),
+            const SizedBox(height: 16),
             if (_busy) const Padding(padding: EdgeInsets.only(bottom: 8), child: LinearProgressIndicator()),
-            for (final r in rows) _row(r),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(onPressed: _busy ? null : _deleteHistory, icon: const Icon(Icons.delete_outline), label: const Text('Delete my order history')),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: Column(children: [
+                for (var i = 0; i < rows.length; i++) ...[
+                  if (i > 0) const Divider(height: 1),
+                  _row(rows[i]),
+                ],
+              ]),
+            ),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(foregroundColor: kBad, side: BorderSide(color: kBad.withValues(alpha: 0.4))),
+              onPressed: _busy ? null : _deleteHistory,
+              icon: const Icon(Icons.delete_outline),
+              label: const Text('Delete my order history'),
+            ),
           ],
         ],
       ),
@@ -223,18 +234,19 @@ class _DataScreenState extends State<DataScreen> {
     if (consentKey != null) {
       trailing = Switch(value: r['on'] == true, onChanged: _busy ? null : (v) => _act(() => _api.updateConsent({consentKey: v})));
     } else if (tap != null) {
-      trailing = const Icon(Icons.edit_outlined, size: 20);
+      trailing = const Icon(Icons.edit_outlined);
     }
-    return Card(
-      elevation: 0,
-      color: const Color(0xFFFAFAFA),
-      child: ListTile(
-        onTap: tap,
-        title: Text(r['label'] as String),
-        subtitle: Text('${_fmt(r['value'])}\n${r['why']}'),
-        isThreeLine: true,
-        trailing: trailing,
-      ),
+    final tt = Theme.of(context).textTheme;
+    return ListTile(
+      onTap: tap,
+      title: Text(r['label'] as String),
+      subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const SizedBox(height: 2),
+        Text(_fmt(r['value']), style: tt.bodyMedium?.copyWith(color: kCharcoal)),
+        const SizedBox(height: 2),
+        Text('${r['why']}', style: tt.bodySmall),
+      ]),
+      trailing: trailing,
     );
   }
 }

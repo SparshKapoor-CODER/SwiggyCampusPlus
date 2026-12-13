@@ -103,7 +103,7 @@ class _TicketScreenState extends State<TicketScreen> {
         title: const Text('Cancel this order?'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Keep it')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Cancel order')),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: kBad, foregroundColor: Colors.white), onPressed: () => Navigator.pop(ctx, true), child: const Text('Cancel order')),
         ],
       ),
     );
@@ -159,15 +159,13 @@ class _TicketScreenState extends State<TicketScreen> {
       const SizedBox(height: 8),
       Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: kTint, borderRadius: BorderRadius.circular(12)),
-        child: Text(_statusText[status] ?? status, style: const TextStyle(fontWeight: FontWeight.w600)),
+        decoration: BoxDecoration(color: kRaised, borderRadius: BorderRadius.circular(kRControl)),
+        child: Text(_statusText[status] ?? status, style: tt.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
       ),
       if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
       if (status == 'paid') ...[
         const SizedBox(height: 16),
-        Center(child: Text('Token ${t['token']}', style: tt.displaySmall?.copyWith(fontWeight: FontWeight.w800, color: kOrange))),
-        const SizedBox(height: 8),
-        OrderStatusCard(ticket: t),
+        OrderStatusCard(ticket: t, large: true),
         if (t['orderStatus'] == 'ready')
           Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -177,13 +175,12 @@ class _TicketScreenState extends State<TicketScreen> {
       if (status == 'awaiting_payment' && upi != null && upi['status'] == 'pending') ...[
         const SizedBox(height: 16),
         Card(
-          elevation: 0,
-          color: const Color(0xFFFAFAFA),
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(16),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Payment request: ${rs(upi['amount'] as num)}', style: tt.titleMedium),
-              const Text('Simulated UPI. No real money moves.'),
+              const SizedBox(height: 4),
+              Text('Simulated UPI. No real money moves.', style: tt.bodyMedium?.copyWith(color: kText2)),
               const SizedBox(height: 8),
               Row(children: [
                 FilledButton(onPressed: _busy ? null : () => _act(() => _api.payTicket(widget.ticketId)), child: const Text('Pay')),
@@ -201,7 +198,7 @@ class _TicketScreenState extends State<TicketScreen> {
       for (final i in items)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(children: [Expanded(child: Text('${i['name']} × ${i['qty']}')), Text(rs((i['amount'] ?? i['price']) as num))]),
+          child: Row(children: [Expanded(child: Text('${i['name']} × ${i['qty']}')), Text(rs((i['amount'] ?? i['price']) as num), style: numStyle())]),
         ),
       if (p != null) ...[
         const Divider(),
@@ -224,14 +221,13 @@ class _TicketScreenState extends State<TicketScreen> {
           FilledButton(onPressed: _busy ? null : _showCode, child: const Text('Show my counter code'))
         else
           Card(
-            elevation: 0,
-            color: const Color(0xFFFAFAFA),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(children: [
-                Text('Registration number: ${_regNo ?? ''}'),
-                const SizedBox(height: 4),
-                Text(_code!, style: tt.displayMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 4)),
+                Text('Registration number', style: tt.bodySmall),
+                Text(_regNo ?? '', style: monoStyle(size: 14, weight: FontWeight.w500)),
+                const SizedBox(height: 8),
+                Text(_code!, style: monoStyle(size: 36, weight: FontWeight.w500, letterSpacing: 4)),
                 const SizedBox(height: 8),
                 QrImageView(data: '${_regNo ?? ''}|$_code', size: 160),
                 const SizedBox(height: 8),
@@ -243,13 +239,17 @@ class _TicketScreenState extends State<TicketScreen> {
       ],
       if (live) ...[
         const SizedBox(height: 8),
-        OutlinedButton(onPressed: _busy ? null : _cancel, child: const Text('Cancel order')),
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(foregroundColor: kBad, side: BorderSide(color: kBad.withValues(alpha: 0.4))),
+          onPressed: _busy ? null : _cancel,
+          child: const Text('Cancel order'),
+        ),
       ],
     ];
   }
 
   Widget _line(String label, String value, {bool bold = false}) {
-    final style = TextStyle(fontWeight: bold ? FontWeight.w700 : FontWeight.w400, fontSize: bold ? 16 : 14);
-    return Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Row(children: [Expanded(child: Text(label, style: style)), Text(value, style: style)]));
+    final style = numStyle(size: bold ? 18 : 14, weight: bold ? FontWeight.w500 : FontWeight.w400);
+    return Padding(padding: EdgeInsets.symmetric(vertical: bold ? 4 : 2), child: Row(children: [Expanded(child: Text(label, style: style.copyWith(fontFeatures: const []))), Text(value, style: style)]));
   }
 }

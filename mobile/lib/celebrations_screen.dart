@@ -205,8 +205,6 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Row(children: [Text('Plan a celebration', style: t.titleLarge), const SizedBox(width: 8), const SimBadge()]),
-          const SizedBox(height: 4),
           Text('The planner proposes a package from the real menu. The cafe confirms it.', style: t.bodySmall?.copyWith(color: kGrey)),
           const SizedBox(height: 12),
           if (_loading) const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
@@ -215,9 +213,9 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
             minLines: 2,
             maxLines: 4,
             maxLength: 500,
-            decoration: const InputDecoration(border: OutlineInputBorder(), hintText: 'e.g. Birthday for 10 friends at Bistro, budget Rs 3000, vegetarian, basic decoration, Saturday 7 pm'),
+            decoration: const InputDecoration(hintText: 'e.g. Birthday for 10 friends at Bistro, budget Rs 3000, vegetarian, basic decoration, Saturday 7 pm'),
           ),
-          Wrap(spacing: 8, children: [
+          Wrap(spacing: 8, runSpacing: 8, children: [
             for (final o in occasions)
               ChoiceChip(
                 label: Text('${o['label']}'),
@@ -227,14 +225,24 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
           ]),
           const SizedBox(height: 8),
           if (outlets.isNotEmpty)
-            DropdownButton<String>(
-              isExpanded: true,
-              hint: const Text('Outlet (the planner picks if empty)'),
-              value: _outletId,
-              items: [for (final o in outlets) DropdownMenuItem(value: o['id'] as String, child: Text('${o['name']}'))],
-              onChanged: _busy ? null : (v) => setState(() => _outletId = v),
+            InputDecorator(
+              decoration: const InputDecoration(labelText: 'Outlet', contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 4)),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  hint: const Text('The planner picks if empty'),
+                  value: _outletId,
+                  items: [for (final o in outlets) DropdownMenuItem(value: o['id'] as String, child: Text('${o['name']}'))],
+                  onChanged: _busy ? null : (v) => setState(() => _outletId = v),
+                ),
+              ),
             ),
-          Text('Guests: ${_guests ?? 'not set'}', style: t.titleSmall),
+          const SizedBox(height: 8),
+          Row(children: [
+            Text('Guests', style: t.titleSmall),
+            const Spacer(),
+            Text('${_guests ?? 'not set'}', style: numStyle(size: 14, weight: FontWeight.w500)),
+          ]),
           Slider(
             value: (_guests ?? 8).toDouble().clamp(gMin.toDouble(), gMax.toDouble()).toDouble(),
             min: gMin.toDouble(),
@@ -248,12 +256,12 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
               child: TextField(
                 controller: _budgetCtl,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Budget in ₹ (optional)', border: OutlineInputBorder(), isDense: true),
+                decoration: const InputDecoration(labelText: 'Budget in ₹ (optional)', isDense: true),
               ),
             ),
           ]),
           const SizedBox(height: 8),
-          Wrap(spacing: 8, children: [
+          Wrap(spacing: 8, runSpacing: 8, children: [
             for (final d in _diets)
               ChoiceChip(label: Text(_dietWords[d]!), selected: _diet == d, onSelected: _busy ? null : (v) => setState(() => _diet = v ? d : null)),
           ]),
@@ -274,7 +282,11 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
             value: _cake ?? false,
             onChanged: _busy ? null : (v) => setState(() => _cake = v),
           ),
-          FilledButton(onPressed: _busy ? null : _planIt, child: const Text('Plan it')),
+          // The orange button is the main action: planning first, then requesting the booking.
+          if (_plan == null)
+            FilledButton(onPressed: _busy ? null : _planIt, child: const Text('Plan it'))
+          else
+            OutlinedButton(onPressed: _busy ? null : _planIt, child: const Text('Plan it')),
           if (_busy) const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()),
           if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
           if (_plan != null) ..._planWidgets(t),
@@ -310,10 +322,8 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
     return [
       const SizedBox(height: 16),
       Card(
-        elevation: 0,
-        color: const Color(0xFFFAFAFA),
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${_occasionLabel(req['occasion'])} · ${req['guests']} guests · ${_dietWords[req['diet']] ?? req['diet']}', style: t.titleMedium),
             Text('${_outletLabel(req['outletId'])}${hasTime ? ' · ${_when(req['startsAt'])}' : ''}', style: t.bodySmall?.copyWith(color: kGrey)),
@@ -324,24 +334,26 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(children: [
                   Expanded(child: Text(l['free'] == true ? '${l['name']} (complimentary)' : '${l['name']} × ${l['qty']}')),
-                  Text(l['free'] == true ? 'Free' : rs(l['amount'] as num)),
+                  Text(l['free'] == true ? 'Free' : rs(l['amount'] as num), style: numStyle()),
                 ]),
               ),
             for (final a in addons)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(children: [Expanded(child: Text('${a['label']}')), Text(a['free'] == true ? 'Free' : rs(a['amount'] as num))]),
+                child: Row(children: [Expanded(child: Text('${a['label']}')), Text(a['free'] == true ? 'Free' : rs(a['amount'] as num), style: numStyle())]),
               ),
             if ((pkg['discount'] as num) > 0)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(children: [Expanded(child: Text('Offers (${pkg['discountPercent']}%)')), Text('-${rs(pkg['discount'] as num)}')]),
+                child: Row(children: [Expanded(child: Text('Offers (${pkg['discountPercent']}%)')), Text('-${rs(pkg['discount'] as num)}', style: numStyle())]),
               ),
             const Divider(),
             Row(children: [
-              Text('Total ${rs(pkg['total'] as num)}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              Text('Total', style: t.bodyMedium),
+              const SizedBox(width: 8),
+              Text(rs(pkg['total'] as num), style: numStyle(size: 18, weight: FontWeight.w500)),
               const Spacer(),
-              Text('${rs(pkg['perPerson'] as num)} per person'),
+              Text('${rs(pkg['perPerson'] as num)} per person', style: numStyle(size: 14, color: kText2)),
             ]),
             Text('Deposit ${rs(pkg['deposit'] as num)} (simulated)', style: t.bodySmall?.copyWith(color: kGrey)),
             if (!fits)
@@ -374,19 +386,17 @@ class _CelebrationsScreenState extends State<CelebrationsScreen> {
     final note = b['note'];
     final lines = ((b['lines'] as List?) ?? const []).cast<Json>();
     return Card(
-      elevation: 0,
-      color: const Color(0xFFFAFAFA),
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Expanded(child: Text('${_occasionLabel(b['occasion'])} · ${b['guests']} guests', style: const TextStyle(fontWeight: FontWeight.w700))),
-            Chip(label: Text(_statusWords[status] ?? status), backgroundColor: status == 'accepted' ? const Color(0xFFE8F5E9) : kTint, side: BorderSide.none, visualDensity: VisualDensity.compact),
+            Expanded(child: Text('${_occasionLabel(b['occasion'])} · ${b['guests']} guests', style: const TextStyle(fontWeight: FontWeight.w500))),
+            StatusLabel(_statusWords[status] ?? status, status == 'accepted' ? kOk : (status == 'pending' ? kWarn : kGrey)),
           ]),
           Text('${b['outletName']} · ${_when(b['startsAt'])}'),
           Text(lines.map((l) => l['free'] == true ? '1 free ${l['name']}' : '${l['qty']} × ${l['name']}').join(', '), style: Theme.of(context).textTheme.bodySmall?.copyWith(color: kGrey)),
-          Text('Total ${rs(b['total'] as num)} · deposit ${rs((dep?['amount'] as num?) ?? 0)} ${_depositWords[dep?['status']] ?? ''}'),
+          Text('Total ${rs(b['total'] as num)} · deposit ${rs((dep?['amount'] as num?) ?? 0)} ${_depositWords[dep?['status']] ?? ''}', style: numStyle()),
           if (note != null) Text('Cafe note: $note'),
           if (status == 'pending') Align(alignment: Alignment.centerRight, child: TextButton(onPressed: _busy ? null : () => _cancel(b['id'] as String), child: const Text('Cancel request'))),
         ]),
