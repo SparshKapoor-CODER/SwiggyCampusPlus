@@ -96,3 +96,15 @@
 - Tests folder is `server/tests/`, run with `node --test --import ./tests/setup.js`.
 - Swiggy MCP (12 Dec 2026): the owner has no access, so Phase H is dropped and `swiggyMcp.js` stays a mock. Everything remains labelled `Simulated`.
 - UI polish (12 Dec 2026, planned): the interface will be reworked with the unslop method by Damir Sokolovsky (https://github.com/heydamir/unslop, CC BY 4.0; credit it in `README.md`). It audits, sets a direction, waits for the owner's approval, then changes spacing, colour, icons, copy, type, layout, details, visuals and motion in that order. Behaviour does not change. The real Swiggy logo `public/assets/swiggy-1.svg` is kept as it is. Swiggy orange stays the accent but leaves the surfaces. The `Simulated` labels and the fairness wording stay (they are rules). A new font or `flutter_svg` would be a new dependency and needs a line here before it is added; bundling font files or a PNG logo needs none.
+
+## NLP course project (29 Dec 2026)
+Entries above are the hackathon history. From here the project is Campus+ NL Search (see CLAUDE.md).
+- Owner decision: keep the existing Swiggy branding and files.
+- The student app search box is built first, to collect real queries anonymously.
+- Method follows the Zomato NLS approach (BIO tagging, BiLSTM-CRF, word2vec + BPE). Added tags QTY, PRICE, DIET to Zomato's dish and restaurant.
+- Training data is synthetic; the test set is real, hand-labelled student queries.
+- Baselines (rules, HMM, CRF) are required so the neural model has something to beat.
+- Tagger runs as a separate Python service; Node keeps menus, pricing and consent.
+- Planned Python dependencies: numpy, sklearn-crfsuite, seqeval, torch, pytorch-crf, gensim, sentencepiece, fastapi, uvicorn (transformers only if model 4 is built).
+- Student app redesign comes before the NLP work: Swiggy-style cafe cards on home, each opening its menu, with ordering through the existing ticket flow.
+- Search bars on both home and menu. They use plain word matching until the NL tagger is ready.

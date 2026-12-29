@@ -1,3 +1,37 @@
+# Next steps: Campus+ NL Search (updated 29 Dec 2026)
+
+| Phase | Work | Done when |
+|---|---|---|
+| 0 | Student app redesign with search (below), after-tax budget fix | `npm test` green, queries being saved |
+| 1 | Annotation guide, aliases, `generate.py`; start collecting real queries | tags and tokens align on every line |
+| 2 | Models 0 and 1, `evaluate.py` | first results table |
+| 3 | Model 2 (CRF) | per-type F1 |
+| 4 | Model 3 (BiLSTM-CRF) and ablations | table with dev and gold F1 |
+| 5 | Normaliser, `serve.py`, `/api/search` | three query shapes return menu items |
+| 6 | `/search` page | demo runs offline |
+| 7 | Report, error analysis, slides | examples of real failures included |
+| Optional | MuRIL | only after phase 7 |
+
+Short on time: drop the optional row, then ablations. Keep phases 1, 2, 4, 5 and the real test set.
+
+## Now: student app redesign (planned, not started)
+Make the Flutter app work like Swiggy.
+
+1. **Home:** a search bar on top, then one card per cafe (name, type, open or closed). Order status cards stay above; combo suggestions move below the cafe cards.
+2. **Tap a card:** opens that cafe's menu, where the student adds items and taps **Order at counter** (the existing ticket flow).
+3. **Home search:** finds cafes and dishes across all menus. Tapping a dish opens its cafe's menu.
+4. **Menu search:** filters that cafe's items.
+5. **Query collection:** save the search text and time only, no registration number, via `POST /api/student/search-log`. Tell the student it is saved for a college project.
+
+Search uses plain word matching until `/api/search` (phase 5) replaces it.
+
+Done when: both search bars work on the phone, ordering still works end to end, queries are saved and `npm test` passes.
+
+Open: course deadline, required deliverables, team members, whether pretrained models are allowed.
+
+---
+# Earlier hackathon plan (history, not current work)
+
 # Next steps and plan (updated 12 Dec 2026: Phase G and the cashier adjustments are done and confirmed on web and phone, `npm test` 97 of 97; Swiggy MCP is not available, so everything stays Simulated; next is the UI polish, Phase U; deadline 22 Dec 2026)
 
 ## 0. Owner answers and open checks
