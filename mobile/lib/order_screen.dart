@@ -1,4 +1,4 @@
-// Order tab: pick outlet and budget, get combos with reasons, "Not for me", "Show cheaper", "Order at counter".
+// Order tab: search, cafe cards, then combos: pick outlet and budget, get combos with reasons, "Not for me", "Show cheaper", "Order at counter".
 // Prices are never computed here: they come from the server for every student alike.
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'api.dart';
 import 'common.dart';
 import 'menu_screen.dart';
+import 'search.dart';
 import 'session.dart';
 import 'ticket_screen.dart';
 
@@ -27,6 +28,10 @@ class _OrderScreenState extends State<OrderScreen> {
   Json? _active; // an unfinished ticket, if there is one
   Json? _paid; // today's paid order that is still being prepared (or ready), for the status card
   Timer? _timer;
+  final _search = TextEditingController();
+  String _logged = '';
+  List<Json>? _dishes; // every menu's items with their outlet, loaded on first search
+  bool _loadingDishes = false;
 
   ApiClient get _api => context.read<Session>().api;
 
@@ -45,6 +50,7 @@ class _OrderScreenState extends State<OrderScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _search.dispose();
     super.dispose();
   }
 
@@ -56,7 +62,7 @@ class _OrderScreenState extends State<OrderScreen> {
 
   Future<void> _init() async {
     try {
-      final outlets = await _api.outlets();
+      final outlets = await _api.cafes();
       final p = await _api.profile();
       if (!mounted) return;
       final primary = p['primaryOutlet'] as String?;
@@ -164,9 +170,72 @@ class _OrderScreenState extends State<OrderScreen> {
     if (mounted) await _loadActive();
   }
 
-  Future<void> _openMenu() async {
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => MenuScreen(outletId: _outletId!, outletName: _outletName(_outletId))));
+  Future<void> _openMenu(String outletId, {String query = ''}) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => MenuScreen(outletId: outletId, outletName: _outletName(outletId), initialQuery: query)));
     if (mounted) await _loadActive();
+  }
+
+  void _log() {
+    final q = _search.text.trim();
+    if (q.isEmpty || q == _logged) return;
+    _logged = q;
+    _api.logSearch(q);
+  }
+
+  Future<void> _onSearch(String q) async {
+    setState(() {});
+    if (q.trim().isEmpty) { _dishes = null; return; } // reload next time, so stock marks stay fresh
+    if (_dishes != null || _loadingDishes || _outlets.isEmpty) return;
+    setState(() { _loadingDishes = true; _error = null; });
+    try {
+      final api = _api;
+      final menus = await Future.wait(_outlets.map((o) => api.menu(o['id'] as String)));
+      if (!mounted) return;
+      _dishes = [
+        for (final (k, items) in menus.indexed)
+          for (final i in items) {...i, 'outletId': _outlets[k]['id'], 'outletName': _outlets[k]['name']},
+      ];
+    } on ApiException catch (e) {
+      if (mounted) _error = e.message;
+    } finally {
+      if (mounted) setState(() => _loadingDishes = false);
+    }
+  }
+
+  Widget _cafeCard(Json o) {
+    final open = o['open'];
+    final h = o['hours'] as Map?;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        title: Text('${o['name']}'),
+        subtitle: Text('${o['type'] ?? ''}${h == null ? '' : '\n${h['open']} to ${h['close']}'}'),
+        isThreeLine: h != null,
+        trailing: open == null ? null : StatusLabel(open == true ? 'Open' : 'Closed', open == true ? kOk : kGrey),
+        onTap: () { _log(); _openMenu(o['id'] as String); },
+      ),
+    );
+  }
+
+  List<Widget> _results(TextTheme t) {
+    final q = _search.text;
+    final cafes = matching<Json>(_outlets, q, (o) => '${o['name']} ${o['type'] ?? ''}');
+    final dishes = matching<Json>(_dishes ?? const [], q, (i) => '${i['name']} ${i['category'] ?? ''} ${i['outletName']}');
+    return [
+      for (final o in cafes) _cafeCard(o),
+      for (final i in dishes.take(30))
+        Card(
+          margin: const EdgeInsets.only(bottom: 8),
+          child: ListTile(
+            title: Text('${i['name']}'),
+            subtitle: Text('${i['outletName']}${i['available'] == false ? '  ·  Not available now' : ''}'),
+            trailing: Text(rs(i['price'] as num), style: numStyle()),
+            onTap: () { _log(); _openMenu(i['outletId'] as String, query: i['name'] as String); },
+          ),
+        ),
+      if (_loadingDishes) const LinearProgressIndicator(),
+      if (_dishes != null && cafes.isEmpty && dishes.isEmpty) Text('Nothing matches that search.', style: t.bodyMedium),
+    ];
   }
 
   Future<void> _openActive() async {
@@ -180,6 +249,12 @@ class _OrderScreenState extends State<OrderScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        SearchBox(controller: _search, hint: 'Search dishes or cafes', onChanged: _onSearch, onSubmitted: (_) => _log()),
+        const SizedBox(height: 12),
+        if (_search.text.trim().isNotEmpty) ...[
+          if (_error != null) Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          ..._results(t),
+        ] else ...[
         if (_paid != null)
           OrderStatusCard(
             ticket: _paid!,
@@ -195,6 +270,8 @@ class _OrderScreenState extends State<OrderScreen> {
               trailing: OutlinedButton(onPressed: _openActive, child: const Text('Open')),
             ),
           ),
+        for (final o in _outlets) _cafeCard(o),
+        if (_outlets.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 16, bottom: 12), child: Text('Combo suggestions', style: t.titleMedium)),
         if (_outlets.isNotEmpty)
           InputDecorator(
             decoration: const InputDecoration(labelText: 'Outlet', contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 4)),
@@ -220,8 +297,6 @@ class _OrderScreenState extends State<OrderScreen> {
           FilledButton(onPressed: _busy || _outletId == null ? null : () => _suggest(), child: const Text('Suggest combos for me'))
         else
           OutlinedButton(onPressed: _busy || _outletId == null ? null : () => _suggest(), child: const Text('Suggest combos for me')),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(onPressed: _busy || _outletId == null ? null : _openMenu, icon: const Icon(Icons.menu_book_outlined), label: const Text('Browse full menu')),
         if (_busy) const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()),
         if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
         const SizedBox(height: 12),
@@ -231,6 +306,7 @@ class _OrderScreenState extends State<OrderScreen> {
           _ComboCard(combo: c, lead: k == 0, busy: _busy, onOrder: () => _order(c), onNotForMe: () => _notForMe(c)),
         if (_combos.isNotEmpty) OutlinedButton(onPressed: _busy ? null : () => _suggest(cheaper: true), child: const Text('Show cheaper')),
         if (_combos.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Menu prices are the same for every student. Cafe staff may add a discount or a free birthday item.', style: t.bodySmall?.copyWith(color: kGrey))),
+        ],
       ],
     );
   }
@@ -267,9 +343,9 @@ class _ComboCard extends StatelessWidget {
               ),
             const Divider(),
             Row(children: [
-              Text('Total', style: tt.bodyMedium),
+              Text('Total with tax', style: tt.bodyMedium),
               const SizedBox(width: 8),
-              Text(rs(combo['total'] as num), style: numStyle(size: 18, weight: FontWeight.w500)),
+              Text(rs((combo['payable'] ?? combo['total']) as num), style: numStyle(size: 18, weight: FontWeight.w500)),
               const Spacer(),
               if (savings > 0) Text('Saves ${rs(savings)}', style: const TextStyle(color: kOk, fontWeight: FontWeight.w500)),
             ]),

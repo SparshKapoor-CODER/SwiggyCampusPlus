@@ -4,13 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'api.dart';
 import 'common.dart';
+import 'search.dart';
 import 'session.dart';
 import 'ticket_screen.dart';
 
 class MenuScreen extends StatefulWidget {
-  const MenuScreen({super.key, required this.outletId, required this.outletName});
+  const MenuScreen({super.key, required this.outletId, required this.outletName, this.initialQuery = ''});
   final String outletId;
   final String outletName;
+  final String initialQuery; // set when a dish was tapped in the home search
   @override
   State<MenuScreen> createState() => _MenuScreenState();
 }
@@ -24,6 +26,8 @@ class _MenuScreenState extends State<MenuScreen> {
   bool _loading = true;
   bool _busy = false;
   String? _error;
+  late final _search = TextEditingController(text: widget.initialQuery);
+  late String _logged = widget.initialQuery; // the home screen has already logged this
 
   ApiClient get _api => context.read<Session>().api;
 
@@ -31,6 +35,19 @@ class _MenuScreenState extends State<MenuScreen> {
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _log() {
+    final q = _search.text.trim();
+    if (q.isEmpty || q == _logged) return;
+    _logged = q;
+    _api.logSearch(q);
   }
 
   Future<void> _load() async {
@@ -64,6 +81,7 @@ class _MenuScreenState extends State<MenuScreen> {
   num get _sum => _cart.entries.fold<num>(0, (a, e) => a + ((_byId(e.key)?['price'] as num?) ?? 0) * e.value);
 
   void _change(String id, int delta) {
+    if (delta > 0) _log();
     setState(() {
       final q = ((_cart[id] ?? 0) + delta).clamp(0, _maxQty);
       if (q == 0) { _cart.remove(id); } else { _cart[id] = q; }
@@ -88,7 +106,8 @@ class _MenuScreenState extends State<MenuScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final shown = _items.where((i) => !_onlyMyDiet || _fitsDiet(i)).toList();
+    final fits = _items.where((i) => !_onlyMyDiet || _fitsDiet(i)).toList();
+    final shown = matching<Json>(fits, _search.text, (i) => '${i['name']} ${i['category'] ?? ''}');
     final byCat = <String, List<Json>>{};
     for (final i in shown) { byCat.putIfAbsent('${i['category'] ?? 'Other'}', () => []).add(i); }
     final tt = Theme.of(context).textTheme;
@@ -97,6 +116,8 @@ class _MenuScreenState extends State<MenuScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          SearchBox(controller: _search, hint: 'Search this menu', onChanged: (_) => setState(() {}), onSubmitted: (_) => _log()),
+          const SizedBox(height: 8),
           if (_diet != null)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -109,7 +130,7 @@ class _MenuScreenState extends State<MenuScreen> {
             Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             if (_items.isEmpty) TextButton(onPressed: _load, child: const Text('Try again')),
           ],
-          if (!_loading && _error == null && shown.isEmpty) const Text('Nothing to show for this outlet.'),
+          if (!_loading && _error == null && shown.isEmpty) Text(_search.text.trim().isEmpty ? 'Nothing to show for this outlet.' : 'No item matches that search.'),
           for (final e in byCat.entries) ...[
             Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Text(e.key, style: tt.titleSmall?.copyWith(color: kGrey))),
             for (final i in e.value) _tile(i),

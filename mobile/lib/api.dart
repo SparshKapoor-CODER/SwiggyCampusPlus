@@ -128,6 +128,15 @@ class ApiClient {
   }
   Future<List<Json>> outlets() async => _list((await _send('GET', '/api/outlets'))['data']);
 
+  // cafe cards for the home screen (name, type, hours, open now)
+  Future<List<Json>> cafes() async => _list((await _send('GET', '/api/student/outlets'))['outlets']);
+  // Saves the search text without the student's ID. Failure is ignored: it must never get in the way of ordering.
+  Future<void> logSearch(String text) async {
+    try {
+      await _send('POST', '/api/student/search-log', {'text': text});
+    } on ApiException catch (_) {}
+  }
+
   // combos
   Future<Json> combos({required String outletId, required num budget, bool cheaper = false}) =>
       _send('POST', '/api/student/combos', {'outletId': outletId, 'budget': budget, if (cheaper) 'cheaper': true});
