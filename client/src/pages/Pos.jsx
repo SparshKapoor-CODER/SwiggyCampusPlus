@@ -142,7 +142,8 @@ export default function Pos() {
   const tConfirm = () => take(api.posConfirm(tBase()));
   const tPay = (method) => take(api.posPayment({ ...tBase(), method }));
   const tCancel = () => { if (window.confirm('Cancel this ticket?')) take(api.posTicketCancel({ sessionId: sess.sessionId })); };
-  const switchOn = (itemId) => safe(api.setAvailability({ itemId, outOfStock: false }).then(loadMenu));
+  const switchOn = (itemId) => safe(api.setAvailability({ itemId, available: true }).then(loadMenu));
+  const switchOff = (itemId) => { if (window.confirm('Mark this item out of stock for this outlet until switched back on?')) safe(api.setAvailability({ itemId, available: false }).then(loadMenu)); };
   const reset = () => { setTicket(null); setStock(false); setSess(null); setDone(null); setCart({}); setAdj(NO_ADJ); setCombos(null); setRegNo(''); setCode(''); setErr(''); };
   const paid = ticket?.status === 'paid' ? slipsOf(ticket) : null;
   const finished = done || (paid && (paid.kot || paid.bill) ? paid : null);
@@ -243,15 +244,14 @@ export default function Pos() {
                 </section>
 
                 <section className="no-print">
-                  <button className="text-sm text-subtle underline underline-offset-4 hover:text-charcoal" onClick={() => setStock((v) => !v)}>{stock ? 'Hide' : 'Show'} out-of-stock items</button>
+                  <button className="text-sm text-subtle underline underline-offset-4 hover:text-charcoal" onClick={() => setStock((v) => !v)}>{stock ? 'Hide' : 'Manage'} item availability</button>
                   {stock && (
                     <div className="mt-2 space-y-1">
-                      {(menu?.data?.items || []).filter((i) => !i.available).length === 0 && <p className="text-sm text-muted">Everything is available.</p>}
-                      {(menu?.data?.items || []).filter((i) => !i.available).map((i) => (
+                      {(menu?.data?.items || []).map((i) => (
                         <div key={i.id} className="flex items-center justify-between rounded-control border border-line bg-white px-3 py-2 text-sm">
-                          <span>{i.name}</span><button className="text-subtle underline underline-offset-4 hover:text-charcoal" onClick={() => switchOn(i.id)}>Switch back on</button>
+                          <span>{i.name}{!i.available && <span className="text-bad"> (out of stock)</span>}</span>
+                          <button className="text-subtle underline underline-offset-4 hover:text-charcoal" onClick={() => (i.available ? switchOff(i.id) : switchOn(i.id))}>{i.available ? 'Mark out of stock' : 'Switch back on'}</button>
                         </div>))}
-                      <p className="text-xs text-muted">Items the menu itself lists as unavailable stay off.</p>
                     </div>
                   )}
                 </section>
