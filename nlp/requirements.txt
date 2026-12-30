@@ -1,0 +1,3 @@
+numpy
+seqeval
+sklearn-crfsuite

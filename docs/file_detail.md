@@ -1,4 +1,4 @@
-# File detail: Swiggy Campus+ (updated 30 Dec 2026: NLP Phase 0 and the POS availability fix done, tested on the phone, pushed to git)
+# File detail: Swiggy Campus+ (updated 30 Dec 2026: NLP phase 1 run on the owner\'s machine; phase 2 written, run not yet confirmed)
 
 Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet. **Written** = file supplied/written but not yet confirmed on the owner's machine (Phase C: run only against stand-in files).
 Rule that applies everywhere: prices come only from menus and outlet combo discounts. Merchants and cashiers never see a student's food history.
@@ -174,7 +174,25 @@ Still to add in the app: the owner's other requested changes (list not yet recei
 | mobile/lib/order_screen.dart, menu_screen.dart, api.dart | Cafe cards, search, query logging |
 | docs/annotation-guide.md | New: tagging rules and 20 examples |
 
+## NLP course project (30 Dec 2026)
+| File | Purpose | Status |
+|---|---|---|
+| docs/annotation-guide.md | Tagging rules and 20 examples | Written |
+| docs/results.md | Results table, written by `evaluate.py` | Created on each run |
+| docs/Next.md | Plan and current phase | Updated |
+| nlp/data/aliases.json | Dish aliases, short forms, outlet names | Written; owner to check |
+| nlp/data/train.jsonl, dev.jsonl | Synthetic data from `generate.py` | Generated |
+| nlp/text.py | Shared tokeniser | Confirmed (phase 1 tests) |
+| nlp/generate.py | Templates x catalogue, seed 42 | Confirmed; one template fixed in phase 2 |
+| nlp/models/gazetteer.py | Model 0 | Written |
+| nlp/models/hmm.py | Model 1 | Written |
+| nlp/evaluate.py | Entity-level scores | Written |
+| nlp/requirements.txt | numpy, seqeval | Written |
+| nlp/tests/test_generate.py | 3 tests | Passed on owner's machine |
+| nlp/tests/test_models.py | 2 tests | Written |
+
 ## Files still to be created
+- NLP: CRF (model 2), BiLSTM-CRF (model 3), `serve.py`, `/api/search`, the `/search` page, `nlp/data/gold.jsonl`
 - Phase U (UI polish): planned. Likely new files: `mobile/lib/theme.dart`, font files in `mobile/assets/fonts`, the logo in `client/public/assets/` and `mobile/assets/`; edits to `tailwind.config.js`, `index.css` and most screens. See `Next.md` section 2b
 - Phase G and the cashier adjustments: done and confirmed 12 Dec (files above)
 - Housekeeping: delete `client/src/merchant.routes.js`, `client/src/lib/api.merchant.additions.js`, `*.bak`, `temp_share/`, `context.txt` when done

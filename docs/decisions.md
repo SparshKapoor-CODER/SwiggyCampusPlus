@@ -121,3 +121,15 @@ Entries above are the hackathon history. From here the project is Campus+ NL Sea
 - Replaces the Phase C rule that menu-unavailable items stay off. Staff marks in `overrides` switch an item off, or (with `on: true`) switch on an item the menu file lists as unavailable. Per outlet, seen by the student app, cleared by merchant Reset.
 - `POST /api/availability` takes `{ itemId, available }`.
 - Any item can be marked from the POS panel. To remove an item already on a ticket, use "Out of stock" on the ticket line.
+
+## NLP Phase 1: data (30 Dec 2026)
+- Tagging: "ab1" is always REST; category words ("drinks", "meetha") are O; "chicken" or "egg" alone is DISH, "veg" alone is DIET.
+- Data: seed 42; 15% of dish names (with their aliases) and a separate set of templates are used only in dev.
+- One tokeniser (`nlp/text.py`) for generation, labelling and serving.
+- Aliases and short forms in `aliases.json` were written by the assistant; the owner should check them.
+
+## NLP Phase 2: models 0 and 1 (30 Dec 2026)
+- Model 0: longest match over menu names, aliases, outlets and diet words; regex for QTY and PRICE.
+- Model 1: bigram HMM, add-k smoothing (k = 0.01), words seen once treated as unknown, I- tags only after the same type.
+- Scores are entity level with seqeval; `evaluate.py` writes `docs/results.md` and reads `nlp/data/gold.jsonl` when it exists.
+- Phase 2 Python dependencies: numpy, seqeval.

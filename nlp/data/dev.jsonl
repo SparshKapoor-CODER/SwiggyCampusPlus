@@ -1,0 +1,1000 @@
+{"tokens": ["do", "grilled", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "one", "filter", "coffee", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["200", "tak", "wala", "filter", "coffee", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["do", "chicken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "40", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "4", "brownie", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["chocolate", "shake", "with", "grilled", "cheese", "sandwich", "rs", "50", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "max", "100"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["egg", "sandwich", "with", "chocolate", "shake", "150", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "₹", "60"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "ek", "bread", "pakora", "from", "underbely"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yara", "ab1", "se", "chicken", "wings", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["one", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "teen", "grlled", "cheese", "sandwich", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["bread", "pakora", "with", "filter", "coffee", "120", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["1", "chocolate", "shake", "odrer", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["1", "brownie", "ke", "saath", "1", "brownie"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["a", "egg", "sandwich", "ke", "saath", "a", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizzza", "with", "filter", "coffee", "₹", "50"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["50", "ke", "andar", "wala", "chicken", "tikkka", "pizza", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["egg", "sandwich", "with", "grilled", "cheese", "sandwich", "rs", "150", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["egg", "sandwich", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "veg", "sandwich", "150", "tak"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["1", "chicken", "wings", "ke", "saath", "ek", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["brownie", "with", "grilled", "cheese", "sandich", "120", "ke", "under"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "sandwich", "milega", "mayuri", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["yaar", "ab1", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "three", "paneer", "parantha", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "chicken", "roll", "60", "me"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "ab1", "se", "brownie", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["chicken", "wings", "with", "filter", "coffee", "rs", "100", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "brownei", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["half", "dozen", "chicken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "budget", "200"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bread", "pakora", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["veg", "sandwich", "with", "egg", "sandwich", "200", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "2", "veg", "sandwich", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["ek", "bread", "pakora", "ke", "saath", "half", "dozen", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH"]}
+{"tokens": ["two", "bread", "pkora", "ke", "saath", "two", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["120", "me", "wala", "chicken", "wings", "aur", "grilled", "cheese", "sandwih"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["₹", "200", "wala", "veg", "sandwich", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["budget", "30", "wala", "paneer", "paratha", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "dakshin", "se", "grilled", "cheese", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["yaar", "mayyuri", "cafe", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "150", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "5", "chicken", "roll", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yaar", "under", "belly", "se", "chciken", "tikka", "pizza", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["below", "40", "wala", "brownie", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["1", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["under", "rs", "50", "wala", "paneer", "parantha", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["under", "150", "wala", "veg", "sandwich", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "wings", "wih", "filter", "coffee", "50", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "bistro", "se", "chocolate", "shake", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ek", "chicken", "wings", "ke", "saath", "3", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "three", "chocoolate", "shake", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "char", "chocolate", "shake", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["two", "chicken", "wings", "ke", "saath", "ek", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["two", "chicken", "tikka", "pizza", "ke", "saath", "5", "grilled", "cheese", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["two", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bread", "pakora", "milega", "mayuri", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "₹", "200"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "80", "ke", "under"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "veg", "sandwich", "₹", "60"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "grilled", "cheese", "sandwich", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["bread", "pakora", "with", "egg", "sandwich", "max", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["three", "grilled", "cheese", "sandwich", "ke", "saath", "one", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["rs", "30", "tak", "wala", "chicken", "wings", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["2", "chicken", "wings", "ke", "saath", "teen", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["brownie", "milega", "underbelly", "pe"], "tags": ["B-DISH", "O", "B-REST", "O"]}
+{"tokens": ["three", "egg", "sandwich", "ke", "saath", "one", "paneer", "parantha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["3", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "roll", "with", "chicken", "wings", "30", "me"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "under", "belly", "se", "grilled", "cheese", "sanwdich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["3", "filter", "coffee", "ke", "saath", "ek", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "roll", "ke", "saath", "4", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["2", "chocolate", "shake", "ke", "saath", "one", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "ab1", "se", "veg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "3", "chicken", "tikka", "pizza", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["5", "chicken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["budget", "60", "wala", "chicken", "roll", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["5", "grrilled", "cheese", "sandwich", "ke", "saath", "3", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayyuri", "cafe", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "sandwich", "with", "brownie", "under", "rs", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["ek", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "3", "paneer", "paratha", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["yar", "under", "belly", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "200", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "bistro", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["80", "ke", "andar", "wala", "brownie", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "max", "120"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["2", "paneer", "parantha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "sandwich", "with", "chicken", "tikka", "pzza", "budget", "80"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "milega", "abs", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "80", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["two", "veg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "2", "grilled", "cheese", "sandwich", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["veg", "sandwich", "milega", "underbelly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["200", "ke", "andar", "wala", "chocolate", "shake", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["chicekn", "roll", "with", "egg", "sandwich", "rs", "40", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "30", "rupees", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["₹", "30", "wala", "egg", "sandwich", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["under", "rs", "80", "wala", "veg", "sandwich", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["4", "chicekn", "tikka", "pizza", "ke", "saath", "three", "chicken", "roll"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["one", "egg", "sandwich", "ke", "saath", "char", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "ab1", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "rs", "60"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["2", "chicken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["three", "veg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["two", "brownie", "ke", "saath", "two", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["non-veg", "khana", "chahiye", "under", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "grilled", "cheese", "sandwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "budget", "40"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "one", "chicken", "tikka", "pizza", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["1", "chicken", "roll", "ke", "saath", "half", "dozen", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "underbelly", "se", "brownie", "magnwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["bread", "pakora", "with", "chickne", "tikka", "pizza", "under", "120"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "ab1", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["rs", "30", "tak", "wala", "chicken", "roll", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["rs", "150", "tak", "wala", "paneer", "paratha", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["half", "dozen", "chicken", "wings", "ke", "saath", "3", "egg", "sandwich"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["3", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "5", "paneer", "paratha", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["chocolate", "shake", "with", "grilled", "cheese", "sandwich", "80", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "rs", "40", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "chicken", "rlol", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["yaar", "under", "belly", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["4", "grilled", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["three", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["under", "30", "wala", "egg", "sandwich", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["half", "dozen", "choocolate", "shake", "ke", "saath", "4", "grilled", "cheese", "sndwich"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["half", "dozen", "brownie", "ke", "saath", "3", "grilled", "cheese", "sandwcih"], "tags": ["B-QTY", "I-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["char", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["below", "100", "wala", "bread", "pakora", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["non-veg", "khana", "chahiye", "budget", "40"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non-veg", "khana", "chahiye", "max", "30"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "100", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["ek", "chicken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "sandwich", "with", "chicken", "wins", "40", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "2", "egg", "sandwich", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yar", "mayuri", "ab1", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "a", "brownie", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["three", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "below", "200"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "do", "chicken", "roll", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["paneer", "paratha", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["non-veg", "khana", "chahhiye", "120", "rupees", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "bistro", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "two", "filter", "coffee", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["120", "me", "wala", "chicken", "wings", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["5", "paneer", "parantha", "ke", "saath", "char", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "underbelly", "se", "brownie", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "50", "ke", "under"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "with", "chicken", "tikka", "pizza", "80", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["200", "tak", "wala", "egg", "sandwich", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["bread", "pakora", "with", "chicken", "roll", "below", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "200", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["half", "dozen", "chicken", "tikka", "pizza", "ke", "saath", "teen", "grilled", "cheese", "sandwich"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "ab's", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["bread", "pakora", "with", "paneer", "paratha", "max", "100"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bread", "pakora", "with", "veg", "sandwich", "rs", "50", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["three", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wings", "with", "chicken", "tikka", "pizza", "50", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["char", "chicken", "roll", "ke", "saath", "three", "grilled", "cheese", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "with", "brownie", "₹", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["a", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["below", "30", "wala", "bread", "pakora", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "char", "chicken", "tikka", "pizza", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "4", "egg", "sandwich", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["under", "rs", "50", "wala", "paneer", "parantha", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["paneer", "paratha", "witth", "egg", "sandwihc", "60", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["ek", "veg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["50", "me", "wala", "chicken", "winngs", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "khana", "chahiye", "rs", "40", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "2", "veg", "sandwich", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["chicken", "roll", "with", "egg", "sandwich", "budget", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["budget", "120", "wala", "paneer", "paratha", "aur", "grilled", "cheese", "sanddwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["paneer", "parantha", "with", "paneer", "paratha", "budget", "120"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "below", "50"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "1", "chicken", "tikka", "pizza", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yaar", "underbelly", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "a", "chicken", "roll", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["5", "chocolate", "shake", "ke", "saath", "ek", "grilled", "cheese", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["two", "chicken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "150", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "a", "veg", "sandwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["teen", "chicken", "tikka", "pizza", "ke", "saah", "half", "dozen", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "chicken", "wings", "below", "120"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "ab1", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "max", "60"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "two", "brownie", "from", "under", "belyl"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["eggetarian", "khana", "chahiiye", "max", "30"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["2", "veg", "sandwich", "ke", "saath", "char", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["can", "i", "get", "two", "paneer", "paratha", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yaar", "mayuri", "se", "veg", "sandwicch", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["80", "ke", "under", "wala", "chicken", "tikka", "pizza", "aur", "panere", "parantha"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "grilled", "cheese", "sandwich", "from", "ab's", "dakshiin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "ek", "brownie", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["char", "brownie", "ke", "saath", "teen", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["5", "chicken", "wings", "ke", "saath", "half", "dozen", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "two", "bread", "pakora", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yaar", "abs", "dakshin", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["1", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["teen", "paneer", "parantha", "ke", "saath", "char", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["one", "grilled", "cheese", "sandwich", "ke", "saath", "2", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayuri", "se", "brownie", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["chicken", "wings", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "50", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["budget", "40", "wala", "egg", "sandwich", "aur", "paneer", "parantha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayuri", "ab1", "se", "chicken", "tikka", "pizza", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "sandwich", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["150", "me", "wala", "bread", "pakora", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["bread", "pakora", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["egg", "sandwich", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["2", "chicken", "wings", "orrder", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["yaar", "under", "belly", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["teen", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["teen", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["two", "chicken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["below", "30", "wala", "paneer", "paratha", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayuri", "se", "filter", "cofffee", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "do", "grilled", "cheese", "sandwich", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["bread", "pakora", "milega", "underbelly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["half", "dozen", "fiilter", "coffee", "ke", "saath", "1", "chocolate", "shake"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["150", "tak", "wala", "filter", "coffee", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["budget", "60", "wala", "grilled", "cheese", "sandwich", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "rs", "120"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["under", "rs", "40", "wala", "brownie", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["non-veg", "khana", "chahiye", "150", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["char", "grilled", "cheese", "sandwich", "ke", "saath", "3", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["bread", "pakora", "with", "brownie", "50", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "under", "60"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["a", "chicken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["three", "chicken", "roll", "ke", "saath", "three", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["80", "ke", "under", "wala", "chocollate", "shake", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["below", "40", "wala", "veg", "sandwich", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "wngs", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "50", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "ab1", "se", "chocolate", "shake", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["char", "filter", "cofee", "ke", "saath", "4", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["80", "tak", "wala", "chocolate", "shake", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["non-veg", "khana", "chahiye", "150", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["₹", "120", "wala", "grilled", "cheese", "sandwich", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["one", "veg", "sandwich", "ke", "sath", "three", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["brownie", "milega", "mayuri", "pe"], "tags": ["B-DISH", "O", "B-REST", "O"]}
+{"tokens": ["egg", "sandwich", "with", "grilled", "cheese", "sandwich", "50", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["30", "ke", "under", "wala", "veg", "sandwich", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "two", "egg", "sandwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["ek", "chicken", "tikka", "pizza", "ke", "saath", "2", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "a", "egg", "sandwich", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["chicken", "wings", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["budget", "100", "waala", "veg", "sandwich", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "with", "brownie", "30", "me"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "chocolate", "shake", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["filter", "coffee", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["3", "paneer", "paratha", "ke", "saath", "char", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "with", "filter", "coffee", "₹", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["budget", "40", "wala", "chicken", "tikka", "pizza", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["80", "me", "wala", "veg", "sandwich", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["do", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["brownie", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "₹", "120"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["paneer", "parantha", "with", "bread", "pakora", "40", "me"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bread", "pakora", "with", "veg", "sandwich", "₹", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["4", "grilled", "ceese", "sandwich", "ke", "saath", "half", "dozen", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["char", "chicken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "4", "bread", "pakora", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["yaar", "bistro", "se", "chicken", "wings", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["paneer", "parantha", "milega", "ab's", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["can", "i", "get", "do", "bread", "pakora", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "char", "chicken", "tikka", "pizza", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["ek", "grilled", "cheese", "sandwich", "ke", "saath", "4", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["max", "40", "wala", "paneer", "parantha", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "mayuri", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["yaar", "ab1", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["two", "paneer", "paratha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "filter", "coffee", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["do", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["brownie", "with", "chicken", "tikka", "piza", "150", "tak"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["paneer", "paratha", "with", "veg", "sandwich", "below", "200"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "char", "paneer", "parantha", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["chocolate", "shake", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["a", "bread", "pakora", "ke", "saath", "a", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "underbelly", "se", "chicken", "wings", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["half", "dozen", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "char", "chicken", "tikka", "pizza", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["chicken", "tikka", "pzza", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["two", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "200", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "bistro", "se", "grilled", "cheese", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bread", "pakora", "with", "paneer", "paratha", "30", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chocolate", "shake", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["under", "200", "wala", "chciken", "roll", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["can", "i", "get", "one", "chicken", "wings", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "one", "filter", "coffee", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["char", "veg", "sandwich", "ke", "sath", "char", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["do", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["ek", "veg", "sandwich", "ke", "saath", "three", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["veg", "khana", "chahiye", "60", "rupees", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "chicken", "wings", "50", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["filter", "coffee", "with", "chicken", "wings", "under", "200"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cae", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "under", "150"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["40", "me", "wala", "filter", "coffee", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "chicken", "roll", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["ek", "paneer", "parantha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "1", "grilled", "cheese", "sandwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["egg", "sandwich", "with", "bread", "pakora", "max", "100"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["a", "paneer", "parantha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chocolate", "shake", "with", "bread", "pakora", "rs", "80", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chocolate", "shake", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "150", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "grilled", "cheese", "sandwich", "below", "40"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chaihye", "120", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["char", "veg", "sandwich", "ke", "saath", "3", "chicken", "roll"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "abs", "dakshin", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "rs", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["₹", "100", "wala", "chicken", "rol", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["three", "chicken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["breead", "pakora", "with", "paneer", "parantha", "₹", "50"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "abs", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "rs", "80", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["max", "40", "wala", "chicken", "tikka", "pizza", "aur", "egg", "sndwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "underbelly", "se", "chocolate", "shake", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bread", "pakora", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["50", "rupees", "ke", "andar", "wala", "paneer", "praatha", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["50", "me", "wala", "chicken", "roll", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "three", "chicken", "tikak", "pizza", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "ek", "veg", "sandwich", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["chicken", "wings", "with", "paneer", "paratha", "max", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["egg", "sandwich", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "veg", "sandwich", "under", "80"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "under", "120"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "under", "belly", "se", "chicken", "wings", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["budget", "30", "wala", "chocolate", "shake", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["100", "ke", "andar", "wala", "veg", "sandwich", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["brownie", "with", "chicken", "tikka", "pizza", "100", "me"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["₹", "100", "wala", "bread", "pakora", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["max", "150", "wala", "egg", "sandwich", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["half", "dozen", "grilld", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["a", "filter", "coffee", "ke", "saath", "ek", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "rs", "60", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["₹", "40", "wala", "chicken", "tikka", "pizza", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "bistro", "se", "chicken", "tikka", "pizza", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "max", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["char", "grilled", "cheese", "sandwich", "ke", "saath", "3", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["two", "chicken", "roll", "ke", "saath", "5", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["₹", "200", "wala", "veg", "sandwich", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["two", "grilled", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["half", "dozen", "veg", "sandwich", "ke", "saath", "char", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["2", "grilled", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "under", "rs", "40"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khana", "cahhiye", "max", "100"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["two", "filter", "coffee", "ke", "saath", "char", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["char", "paneer", "parantha", "ke", "saath", "two", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["60", "ke", "andar", "wala", "panneer", "parantha", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["teen", "chicken", "roll", "ke", "saath", "a", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["one", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["50", "ke", "andar", "wala", "chicken", "tikka", "pizza", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayuri", "se", "veg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ek", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["rs", "40", "tak", "wala", "grilled", "cheese", "sandwich", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "char", "paneer", "paratha", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["rs", "50", "tak", "wala", "grilled", "cheese", "sandwich", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "milega", "underbelly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["rs", "80", "tak", "wlaa", "grilled", "cheese", "sandwiich", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["one", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "abs", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["three", "chocolate", "shake", "ke", "saath", "teen", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "paratha", "with", "brownie", "below", "80"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["teen", "chocolaet", "shake", "ke", "saath", "4", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["4", "filter", "coffee", "ke", "saath", "char", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "paneer", "parantha", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["yaar", "dakshin", "se", "brownie", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["egggetarian", "khana", "chahiye", "rs", "40", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "200"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["under", "rs", "80", "wala", "grilled", "cheese", "sandwich", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "two", "chicken", "roll", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["bread", "pakora", "with", "grilled", "cheese", "sandwich", "rs", "60", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["max", "200", "wala", "brownie", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "roll", "with", "egg", "sandwich", "120", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["3", "chicken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["two", "paner", "paratha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "under", "80"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["2", "chicken", "tikka", "pizaz", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["three", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["half", "dozen", "chicken", "roll", "ke", "saath", "ek", "chocolate", "shake"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "ab1", "se", "paneer", "paratha", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["4", "egg", "sandwich", "ke", "saath", "half", "dozen", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "paneer", "paratha", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["veg", "khana", "chahiye", "40", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["char", "paneer", "parantha", "ke", "saatth", "teen", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["below", "120", "wala", "paneer", "parantha", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["4", "paneer", "parantha", "ke", "saath", "a", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["1", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["3", "grilled", "cheese", "sandwich", "ke", "saath", "a", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "chocolate", "shake", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["150", "me", "wala", "chicken", "roll", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["1", "chicken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["a", "chicken", "roll", "ke", "saath", "4", "chicken", "rlol"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "three", "bread", "pakora", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["non-veg", "khana", "chahiye", "under", "120"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "1", "veg", "sandwich", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["a", "chicken", "tikka", "pizza", "ke", "saath", "5", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "with", "chocolate", "shake", "₹", "120"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "mayuri", "cfae", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["char", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "40", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["under", "40", "wala", "brownie", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH"]}
+{"tokens": ["1", "bread", "pakora", "ke", "saath", "char", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chaihye", "rs", "120", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["40", "ke", "under", "wala", "veg", "sandwich", "aur", "filter", "coffe"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["5", "grilled", "cheese", "sandwich", "ke", "saath", "2", "chicken", "roll"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "under", "belly", "se", "veg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["paneer", "parantha", "with", "grilled", "cheese", "sandwich", "rs", "120", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "teen", "grilled", "cheese", "sandwich", "form", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["3", "brownie", "ke", "saath", "char", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "paratha", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "max", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayui", "se", "panneer", "parantha", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "do", "veg", "sandwich", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["paneer", "paratha", "milega", "mayuri", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["half", "dozen", "bread", "pakora", "ke", "saath", "half", "dozen", "egg", "sandwich"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "150", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "roll", "with", "chhicken", "tikka", "pizza", "200", "me"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "2", "veg", "sandwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["teen", "filter", "coffee", "ke", "saath", "ek", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["max", "200", "wala", "chicken", "wings", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "200", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["egg", "sandwich", "with", "grilled", "cheese", "sandwich", "₹", "100"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "under", "60"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "30", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["non-veg", "khana", "chahiye", "max", "80"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["under", "60", "wala", "brownie", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "below", "30"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "ab's", "dakshin", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "₹", "80"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "milega", "abs", "daakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["1", "paneer", "paratha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["filter", "coffee", "milega", "ab's", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["150", "rupees", "ke", "andar", "wala", "chocolate", "shake", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayuri", "se", "chicken", "wings", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "roll", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["rs", "200", "tak", "wala", "chicken", "roll", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "80", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["a", "egg", "sandwich", "ke", "saath", "4", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "under", "belly", "se", "chocolate", "shake", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "under", "60"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "ab1", "se", "brownie", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "brownie", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["half", "dozen", "egg", "sandwich", "ke", "saath", "half", "dozen", "grilled", "cheese", "sandwich"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["1", "grilled", "cheese", "sandwich", "ke", "saath", "2", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["150", "rupees", "ke", "andar", "wala", "chicken", "wings", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["chocolate", "shake", "with", "chicken", "roll", "30", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "ab's", "dakshin", "se", "chicken", "tikka", "pizza", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["yaar", "ab1", "se", "grilled", "cheese", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["two", "filter", "cofffee", "ke", "saath", "char", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "with", "paneer", "paratha", "budget", "80"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["under", "rs", "50", "wala", "chicken", "tikak", "pizza", "aur", "chiicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "bistro", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["paneer", "parantha", "with", "chocolate", "shake", "under", "rs", "60"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["char", "brownie", "ke", "saath", "1", "brownie"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "rs", "80", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "se", "chocolate", "shake", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "veg", "sandwich", "₹", "40"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "mlega", "mayuri", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["can", "i", "get", "3", "filter", "coffee", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["filter", "coffee", "with", "egg", "sandwich", "80", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "₹", "40"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "under", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["under", "rs", "150", "wala", "chicken", "wings", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["max", "60", "waa", "veg", "sandwich", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "ek", "brownie", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["1", "chocolate", "shake", "ke", "saath", "two", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["under", "rs", "60", "wala", "chicken", "roll", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["one", "grilled", "cheese", "sandwich", "ke", "saath", "a", "grilled", "cheese", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["under", "150", "wala", "pnaeer", "paratha", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "dakshin", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bread", "pakora", "with", "bread", "pakora", "30", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["filter", "coffee", "with", "chocolate", "shake", "60", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "max", "120"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "4", "chicken", "wings", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["do", "chicken", "roll", "ke", "saath", "4", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["char", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["100", "me", "wala", "brownie", "aur", "grilled", "cheese", "sndwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "with", "grilled", "cheese", "sandwich", "₹", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "underbelly", "se", "veg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["₹", "60", "wala", "paneer", "paratha", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "veg", "sandwich", "form", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["2", "chicken", "roll", "ke", "saath", "5", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["4", "paneer", "parantha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["yaar", "mayuri", "ab1", "se", "paneer", "paratha", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["1", "chocolate", "shake", "ke", "saath", "4", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["max", "30", "wala", "brownie", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["100", "me", "wala", "brownie", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "5", "chocolate", "shake", "frrom", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "120", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "3", "paneer", "parantha", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "5", "brownie", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST"]}
+{"tokens": ["paneer", "paratha", "with", "egg", "sandwich", "max", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "2", "veg", "sandwich", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["three", "grilled", "cheese", "sandwich", "ke", "saath", "one", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["non-veg", "khana", "chahiye", "under", "200"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["below", "50", "wala", "chocolate", "shake", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "150", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["one", "chocolate", "shake", "ke", "saath", "do", "filter", "cofffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "a", "chicken", "wings", "from", "dakshni"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "4", "chocolate", "shake", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["one", "chicken", "tikka", "pizza", "ke", "saath", "two", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "paratha", "miilega", "underbelly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["rs", "80", "tak", "wala", "chicken", "wngs", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "veg", "sandwich", "from", "mayuir", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "ek", "chocolate", "shake", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["bina", "adne", "khana", "chahiye", "200", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["half", "dozen", "chicken", "wings", "ke", "saath", "ek", "brownie"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["200", "tak", "wala", "brownie", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["veg", "sandwich", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["char", "breda", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["₹", "40", "wala", "filter", "coffee", "aur", "paneer", "paratha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "5", "veg", "sandwich", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["two", "chicken", "wings", "ke", "saath", "5", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["yaar", "underbelly", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "two", "veg", "sandwich", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "paneer", "paratha", "max", "80"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "150", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "char", "chicken", "tikka", "pizza", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "paneer", "parantha", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "rs", "120", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "three", "chocolate", "shake", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["yaar", "ab's", "dakshin", "se", "chocolate", "shake", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["do", "grilled", "cheese", "sandwich", "ke", "saath", "5", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["40", "ke", "andar", "wala", "brownie", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "ab's", "dakshin", "se", "bread", "pakora", "manggwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["150", "ke", "under", "wala", "chicken", "roll", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "3", "browine", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST"]}
+{"tokens": ["teen", "bread", "pakora", "ke", "saath", "5", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "brownie", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST"]}
+{"tokens": ["2", "chicken", "roll", "ke", "saath", "2", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "chocolate", "shake", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["1", "egg", "sandwich", "ke", "saath", "teen", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["char", "chciken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["5", "filter", "cooffee", "ke", "saaath", "2", "chicken", "roll"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["5", "paneer", "parantha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["yaar", "under", "belly", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "egg", "sandwich", "below", "30"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["50", "me", "wala", "brownie", "aur", "paneer", "parantha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "roll", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["chicken", "wings", "with", "paneer", "parantha", "under", "rs", "100"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["3", "veg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "5", "grilled", "cheese", "sandwich", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["yaar", "bisto", "se", "veg", "sandwich", "manwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "budget", "30"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["paneer", "paratha", "with", "bread", "pakora", "150", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["do", "paneer", "paratha", "ke", "saath", "4", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["₹", "200", "wala", "filter", "coffee", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "dakshin", "se", "egg", "sandwich", "maangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "80", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "chocolate", "shake", "below", "200"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "wings", "milega", "mayuri", "cfae", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["4", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chocolate", "shake", "with", "grilled", "cheese", "sandwich", "80", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "do", "filter", "coffee", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "a", "chocolate", "shake", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["bread", "pakora", "with", "veg", "sandwich", "30", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["under", "40", "wala", "chicken", "wings", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["5", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["one", "grilled", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["yaaar", "ab1", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "under", "50"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "grilled", "cheese", "sandwich", "60", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["bread", "pakora", "with", "grilled", "cheese", "sandwich", "budget", "200"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["4", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "120", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chocolate", "shake", "with", "egg", "sandwich", "30", "me"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["2", "filter", "coffee", "ke", "saath", "do", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "with", "chocolate", "shake", "₹", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["two", "egg", "sandwich", "oder", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["50", "tak", "wala", "veg", "sandwich", "aur", "paneer", "paratha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "parantha", "with", "filter", "coffee", "30", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "under", "rs", "120"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["40", "ke", "under", "wala", "filter", "coffeee", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["3", "grilled", "cheese", "sandwich", "ke", "saath", "char", "paneer", "parantha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "paaratha", "with", "chicken", "roll", "120", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["2", "egg", "sandwich", "ordre", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bread", "pakora", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["budget", "40", "wlaa", "grilled", "cheese", "sandwich", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "wiht", "chicken", "wings", "max", "120"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["3", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wings", "with", "filter", "coffee", "₹", "60"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "chicken", "roll", "120", "ke", "under"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["non-veg", "khana", "chahiye", "budget", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "chicken", "tikka", "pizza", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "max", "80"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "40", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "4", "paneer", "paratha", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["char", "paneer", "parantha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["4", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["rs", "150", "tak", "wala", "chocolate", "shake", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["5", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "three", "paneer", "parantha", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["2", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "sandwich", "with", "chicken", "wings", "below", "120"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "ab1", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "4", "egg", "sandwich", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["non-veg", "khana", "chahiye", "below", "40"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "2", "bread", "pakora", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["one", "chicken", "wings", "ke", "saath", "do", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "under", "40"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["80", "rupees", "ke", "andar", "wala", "chicken", "tikka", "pizza", "aur", "paneer", "paratha"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["3", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wings", "with", "brownie", "50", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["bread", "pakora", "milega", "abs", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["max", "30", "wala", "chicken", "roll", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["non-veg", "khana", "chahiye", "budget", "200"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["filter", "coffee", "with", "chicken", "tikka", "pizza", "below", "30"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["1", "bread", "pakora", "ke", "saath", "3", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["chocolate", "shake", "with", "chicken", "tikka", "pizza", "120", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "120", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "50", "ke", "under"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["5", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wings", "with", "filter", "coffee", "under", "80"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["char", "chicken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["half", "dozen", "filter", "coffee", "ke", "saath", "1", "egg", "sandwich"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "with", "chicken", "roll", "₹", "50"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "wings", "milega", "mayuri", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["5", "chicken", "wings", "odrer", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["yaar", "underbelly", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "below", "60"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "bistro", "se", "bread", "pakora", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["yaar", "ab's", "dakshin", "se", "paneer", "paratha", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["teen", "veg", "sandwich", "ke", "saath", "teen", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["2", "egg", "sandwich", "ke", "saath", "3", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["egg", "sandwich", "with", "paneer", "parantha", "₹", "80"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "ab1", "se", "chicken", "wings", "mangaw", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["50", "me", "wala", "brownie", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["do", "egg", "sandwich", "ke", "saath", "char", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "bread", "pakora", "200", "tak"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["three", "chicken", "wings", "ke", "saath", "3", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["5", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["paneer", "paratha", "milega", "ab's", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["egg", "sandwich", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["bread", "pakora", "with", "brownie", "40", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicen", "wings", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "grilled", "cheese", "sandwich", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["three", "grilled", "cheese", "sandwich", "ke", "saath", "teen", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "bistro", "se", "paneer", "parantha", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["biina", "ande", "khana", "chahiye", "budget", "80"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "ek", "paneer", "parantha", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["chicken", "wings", "with", "brwonie", "budget", "50"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["3", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["3", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["ek", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["paneer", "parantha", "with", "chocolate", "shake", "under", "60"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "4", "grilled", "cheese", "sandwich", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["150", "me", "wala", "veg", "sandwich", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "milega", "mayuri", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["below", "100", "wala", "egg", "sandwich", "aur", "paneer", "parantha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["under", "100", "wala", "filter", "coffee", "aur", "paneer", "paratha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["below", "80", "wala", "paneer", "paratha", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "filter", "coffee", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["one", "chicken", "wings", "ke", "saath", "1", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["rs", "150", "tak", "wala", "brownie", "aur", "paneer", "parantha"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "with", "brownie", "budget", "120"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["paneer", "paratha", "with", "veg", "sandwich", "budget", "60"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "80", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "under", "80"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "ab's", "dakshin", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "veg", "sandwich", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["max", "50", "wala", "chicken", "wings", "aur", "grilled", "cheese", "snadwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["half", "dozen", "grilled", "cheese", "sandwich", "ke", "saath", "ek", "paneer", "paratha"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "with", "grilled", "cheese", "sandwich", "max", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "char", "bread", "pakora", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["₹", "200", "wala", "grilled", "cheese", "sandwich", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["three", "veg", "sandwich", "ke", "saath", "1", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "60"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chickken", "wings", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["under", "60", "wala", "filter", "coffee", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "60", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["two", "paneer", "paratha", "ke", "saath", "teen", "chicken", "roll"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["50", "rupees", "ke", "andar", "wala", "grilled", "cheese", "sandwich", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "with", "brownie", "budget", "30"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "rs", "50"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["char", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chocolate", "shake", "with", "chicken", "roll", "max", "60"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "budget", "60"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["brownei", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["half", "dozen", "chicken", "roll", "ke", "saath", "3", "chicken", "wings"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "100", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "30"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "milega", "ab's", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["yaar", "ab's", "dakshn", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "tikkka", "pizza", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["do", "veg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wnigs", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["ek", "egg", "sandwich", "ke", "saath", "1", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["1", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["below", "150", "wala", "chicken", "tikka", "pizza", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["budget", "40", "wala", "veg", "sandwich", "aur", "paneer", "paratha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["2", "veg", "sandwich", "ke", "sath", "half", "dozen", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH"]}
+{"tokens": ["chiken", "tikka", "pizza", "with", "chocolate", "shake", "80", "ke", "under"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["ek", "chicken", "roll", "ke", "saath", "three", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "4", "egg", "sandwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "three", "brownie", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["2", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["teen", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "ab's", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "filter", "coffee", "below", "60"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["paneer", "parantha", "with", "bread", "pakora", "rs", "100", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "ab1", "se", "chicken", "wings", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "one", "bread", "pakora", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["60", "tak", "wala", "chicken", "roll", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "abs", "dakshin", "se", "chicken", "roll", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "150", "me"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "filter", "coffee", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["budget", "80", "wala", "brownie", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "char", "chicken", "tikka", "pizza", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["3", "chocolate", "sahke", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["char", "bread", "pakora", "ke", "saath", "half", "dozen", "paneer", "parantha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "budget", "200"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["rs", "200", "tak", "wala", "brownie", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["3", "cihcken", "wings", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["non", "veg", "khaan", "chahiye", "200", "ke", "under"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["100", "tak", "wala", "egg", "sandwich", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["brownie", "milega", "bistro", "pe"], "tags": ["B-DISH", "O", "B-REST", "O"]}
+{"tokens": ["ek", "veg", "sandwich", "ke", "saath", "5", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["3", "brownie", "ke", "saath", "5", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["budget", "120", "wala", "chicken", "tikka", "pizza", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["200", "rupees", "ke", "andar", "wala", "bread", "pakora", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["brownie", "with", "brownie", "budget", "150"], "tags": ["B-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non-veg", "khana", "chahiye", "200", "ke", "under"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "teen", "veg", "sandwich", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["eggetarian", "khna", "chahiye", "40", "ke", "under"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "do", "egg", "sandwich", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["chicken", "wings", "mliega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["can", "i", "get", "ek", "chicken", "tikka", "pizzza", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["3", "brownie", "ke", "saath", "4", "grilled", "cheese", "sandwich"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["a", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["char", "paneer", "parantha", "ke", "saath", "ek", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["chicken", "wings", "milega", "underbelly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "50", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "150", "rupees", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["1", "grilled", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["can", "i", "get", "ek", "chicken", "wings", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "3", "chicken", "wings", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["yaar", "mayuri", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "filter", "coffee", "under", "rs", "200"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "1", "bread", "pakora", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yaar", "mauri", "se", "veg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "wings", "with", "veg", "sandwich", "under", "rs", "200"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "milega", "dakkshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["rs", "120", "tak", "wala", "bread", "pakora", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["2", "filter", "coffee", "ke", "saath", "three", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "veg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "filter", "coffee", "150", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khnaa", "chahiye", "₹", "80"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["half", "dozen", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "rs", "50", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["two", "filter", "coffee", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["teen", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["4", "chocolate", "shake", "ke", "saath", "1", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["60", "tak", "wala", "egg", "sandwich", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["three", "chicken", "roll", "ke", "saath", "2", "chicken", "roll"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["a", "chicken", "roll", "ke", "saath", "three", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["three", "grilled", "cheese", "sandwich", "ke", "saath", "two", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "chicken", "tikka", "pizza", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["yaar", "under", "belly", "se", "paneer", "parantha", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "5", "veg", "sandwich", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["filter", "coffee", "with", "brownie", "budget", "60"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "under", "80"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["half", "dozen", "chocolate", "shake", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["1", "chicken", "roll", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["2", "veg", "sandwich", "ke", "saath", "two", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "below", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "abs", "dakshin", "se", "grilled", "cheese", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["char", "chicken", "roll", "ke", "saath", "half", "dozen", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "saandwich", "with", "chicken", "roll", "120", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["egg", "sandwich", "with", "chicken", "wings", "under", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["egg", "sadwich", "with", "filter", "coffee", "150", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["brownie", "with", "chocolate", "shake", "rs", "40", "tak"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "sandwich", "with", "grilled", "cheese", "sandwich", "budget", "200"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["paneer", "parantha", "with", "grilled", "cheese", "sandwich", "30", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "se", "paneer", "parantha", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizaz", "with", "chicken", "tikka", "pizza", "60", "tak"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["4", "chocolate", "shake", "order", "krana", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["4", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["under", "rs", "80", "wala", "chicken", "roll", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["100", "me", "wala", "paneer", "parantha", "aur", "paneer", "parantha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["3", "brownie", "ke", "saath", "2", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "ab1", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["rs", "30", "tak", "wala", "chicken", "roll", "aur", "egg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["4", "brread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["yaar", "underelly", "se", "chicken", "tikka", "pizza", "maangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["brownie", "with", "chicken", "tikka", "pizza", "budget", "80"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "veg", "sandwich", "30", "ke", "under"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "with", "chicken", "tikka", "pizza", "below", "60"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "budget", "150"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "do", "egg", "sandwich", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["100", "rupees", "ke", "andar", "wala", "paneer", "parantha", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "teen", "bread", "pakoar", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "120", "ke", "andar"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "3", "grilled", "cheese", "sandwich", "frrom", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["one", "paneer", "parantha", "ke", "saath", "one", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["bread", "pakora", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["can", "i", "get", "two", "grilled", "cheese", "sandiwch", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["three", "paneer", "paratha", "ke", "saath", "char", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["below", "100", "wala", "grilled", "cheese", "sandwich", "aur", "filtre", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["bread", "pakora", "milega", "undebelly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["chicken", "roll", "with", "chicken", "roll", "40", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "one", "chicken", "wings", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "budget", "80"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["paneer", "parantha", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["under", "rs", "40", "wala", "chocolate", "shake", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["char", "filter", "coffee", "ke", "saath", "one", "bread", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "200", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["under", "rs", "50", "wala", "brownie", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "with", "chocolate", "shake", "150", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "a", "filter", "coffee", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "rs", "80"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "4", "brownie", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "half", "dozen", "filter", "coffee", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["yaar", "dakshin", "se", "paneer", "paratha", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["5", "veg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["paneer", "parantha", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["can", "i", "get", "a", "egg", "sandwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["non-veg", "khana", "chahiye", "rs", "200", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "80"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chocolate", "shake", "milega", "abs", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["chicken", "wings", "with", "chicken", "wings", "200", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "50", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahhiye", "150", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["a", "grilled", "cheese", "snadwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["paener", "paratha", "milega", "under", "belly", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "max", "50"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["50", "ke", "under", "wala", "chicken", "wings", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "with", "bread", "pakora", "₹", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "3", "grilled", "cheese", "sandwich", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["2", "chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["max", "50", "wala", "chicken", "wings", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "filter", "coffee", "under", "60"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "veg", "sanndwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "2", "chocolate", "shake", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "1", "chicken", "wings", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["below", "120", "wala", "grilled", "cheese", "sandwich", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["5", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bread", "pakora", "with", "paneer", "parantha", "rs", "150", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "roll", "with", "paneer", "parantha", "200", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["₹", "120", "wala", "veg", "sandwich", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["3", "chicken", "roll", "ke", "saath", "two", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "bread", "pakora", "budget", "200"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "three", "grilled", "cheese", "sandwwich", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "under", "120"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["egg", "sandwich", "with", "chocolaet", "shake", "₹", "30"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["half", "dozen", "paneer", "parantha", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["grilled", "cheese", "sanddwich", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["filter", "coffee", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["chicken", "roll", "with", "bread", "pakora", "under", "rs", "50"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "char", "paneer", "parantha", "frm", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["can", "i", "get", "two", "bread", "pakora", "from", "under", "belly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["cihcken", "tikka", "pizza", "with", "grilled", "cheese", "sandwich", "max", "150"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "100", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["bina", "ande", "khaan", "chahiye", "below", "100"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["max", "100", "wala", "veg", "sandwich", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["two", "chicken", "wigs", "ke", "saath", "half", "dozen", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "3", "bread", "pakora", "from", "mayuri", "cafe"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["40", "me", "wala", "filter", "coffee", "aur", "egg", "sndwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["60", "me", "wala", "chicken", "wings", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["half", "dozen", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "khana", "chahiye", "80", "me"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "three", "paneer", "parantha", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "1", "bread", "pakora", "from", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["non-veg", "khana", "chahiye", "200", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "wings", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["yaar", "under", "belly", "se", "paneer", "paratha", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["4", "paneer", "paratha", "ke", "saath", "two", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "5", "chicken", "wings", "from", "mayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["chocolate", "shake", "with", "chicken", "rol", "80", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["rs", "120", "tak", "wala", "chocolate", "shake", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "4", "grilled", "cheese", "sandwich", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["fillter", "coffee", "with", "brownie", "rs", "60", "tak"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["100", "ke", "andar", "wala", "chicken", "wings", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["120", "me", "wala", "bread", "pakora", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["max", "200", "wala", "paneer", "paratha", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["budget", "100", "wala", "chicken", "roll", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["brownie", "milega", "ab1", "pe"], "tags": ["B-DISH", "O", "B-REST", "O"]}
+{"tokens": ["50", "ke", "andar", "wala", "chicken", "wings", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "two", "filter", "coffee", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "under", "rs", "30"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "three", "chicken", "wings", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["chicken", "wings", "with", "grilled", "cheese", "sandwich", "under", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["under", "rs", "80", "wala", "egg", "sndwich", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["paneer", "paratha", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["three", "brownie", "ke", "saath", "two", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "grilled", "cheese", "sandwich", "120", "me"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["a", "paneer", "paratha", "ke", "saath", "ek", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["rs", "100", "tak", "wala", "chocolate", "shake", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "budget", "150"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["budget", "100", "wala", "chocolate", "sake", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["budget", "80", "wala", "egg", "sandwich", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["half", "dozen", "egg", "sandwich", "order", "karna", "hai"], "tags": ["B-QTY", "I-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["3", "paneer", "parantha", "ke", "saath", "one", "chocolate", "shake"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["bina", "ande", "khana", "chahiye", "200", "me"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["two", "brownie", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "O", "O", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "40", "rupees", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["under", "100", "wala", "filter", "coffee", "aur", "chocolate", "shake"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["₹", "60", "wala", "chicken", "roll", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "mayuri", "cafe", "se", "grilled", "cheese", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "max", "50"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["3", "veg", "sandwich", "ke", "saath", "char", "braed", "pakora"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "milega", "abs", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["veg", "sandwich", "with", "filter", "coffee", "200", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["grilled", "cheese", "sandwich", "with", "chicken", "roll", "100", "ke", "under"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["₹", "30", "wala", "egg", "sandwich", "aur", "filter", "coffee"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "do", "chocolate", "shake", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["50", "ke", "andar", "wala", "brownie", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "milega", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "120", "ke", "under"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "1", "chocolate", "shake", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["one", "bread", "pakora", "ke", "saath", "ek", "paner", "parantha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["chocolate", "shake", "milega", "mayuri", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["bread", "pakora", "with", "brownie", "max", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chicken", "tikka", "pizza", "with", "brownie", "120", "ke", "under"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["char", "grilled", "cheese", "sandwich", "ke", "saath", "char", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "two", "egg", "sandwich", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["50", "ke", "andar", "wala", "chocolate", "shake", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["rs", "40", "tak", "wala", "filter", "coffee", "aur", "grilled", "cheese", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["veg", "khana", "chahiye", "rs", "50", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["non", "veg", "khana", "chahiye", "200", "tak"], "tags": ["B-DIET", "I-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["40", "ke", "under", "wala", "chocolate", "shake", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["max", "50", "wala", "grilled", "cheese", "sandwich", "aur", "chicken", "roll"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["100", "ke", "under", "wala", "chocolate", "shake", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["yaaar", "bistro", "se", "chicken", "wings", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["can", "i", "get", "a", "paneer", "paratha", "from", "maayuri"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["teen", "chicken", "wings", "ke", "saath", "do", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["30", "tak", "wala", "veg", "sandwich", "aur", "chicken", "wings"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "wiings", "milega", "ab's", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["can", "i", "get", "do", "chocolate", "shhake", "from", "underbelly"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["bread", "pakora", "with", "paneer", "parantha", "below", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}
+{"tokens": ["chickne", "roll", "milega", "abs", "dakshin", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["50", "tak", "wala", "egg", "sandwich", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chocolate", "shake", "with", "egg", "sandwich", "50", "ke", "under"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "do", "chocolate", "shake", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["4", "filter", "coffee", "ke", "saath", "two", "chicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "khana", "chahiye", "rs", "80", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["yaar", "underbelly", "se", "filter", "coffee", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "under", "rs", "200"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "do", "egg", "sandwich", "from", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["a", "bread", "pakora", "ke", "saath", "ek", "chicken", "roll"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["yaar", "bistro", "se", "brownie", "mangwa", "do"], "tags": ["O", "B-REST", "O", "B-DISH", "O", "O"]}
+{"tokens": ["char", "filter", "coffee", "ke", "saath", "4", "filter", "coffee"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["1", "paneer", "paratha", "ke", "saath", "two", "brownie"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH"]}
+{"tokens": ["under", "150", "wala", "veg", "sandwich", "aur", "veg", "sandwich"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "three", "brownie", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["two", "paneer", "parrantha", "ke", "saath", "char", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["bread", "pakora", "milega", "ab1", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["under", "50", "wala", "chicken", "wings", "aur", "paneer", "parantha"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["below", "120", "wala", "paneer", "parantha", "aur", "chicken", "tikka", "pizza"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "one", "chicken", "wings", "from", "abs", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["can", "i", "get", "two", "grilled", "cheese", "sandwich", "from", "mayuri", "ab1"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["two", "egg", "sandwich", "ke", "saath", "two", "egg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["can", "i", "get", "one", "chocolate", "shake", "from", "ab's", "dakshin"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["egg", "sandwich", "milega", "bistro", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "O"]}
+{"tokens": ["paneer", "parantha", "with", "paneer", "parantha", "60", "rupees", "ke", "andar"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["veg", "khana", "chahiye", "40", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "40", "rupees", "ke", "andar"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["ek", "chicken", "tikka", "pizza", "ke", "saath", "do", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["120", "tak", "wala", "chocolate", "shake", "aur", "bread", "pakora"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["a", "filter", "coffee", "ke", "saath", "4", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["1", "chocolate", "shake", "ke", "saath", "one", "chhicken", "wings"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["5", "brownie", "ke", "saath", "5", "chicken", "tikka", "pizza"], "tags": ["B-QTY", "B-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "with", "veg", "sandwich", "under", "rs", "150"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["teen", "chicken", "tikka", "pizza", "ke", "saath", "two", "paneer", "paratha"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O", "B-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["5", "paneer", "paratha", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["non-veg", "khana", "chahiye", "30", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE"]}
+{"tokens": ["can", "i", "get", "char", "chicken", "wings", "from", "bistro"], "tags": ["O", "O", "O", "B-QTY", "B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["egg", "sandwich", "milega", "mayuri", "cafe", "pe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST", "O"]}
+{"tokens": ["yaar", "mayuri", "cfe", "se", "egg", "sandwich", "mangwa", "do"], "tags": ["O", "B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "sandwich", "with", "chicken", "tikka", "piizza", "under", "rs", "200"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["max", "30", "wala", "chicken", "wings", "aur", "brownie"], "tags": ["B-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH"]}
+{"tokens": ["150", "ke", "andar", "wala", "chocolate", "shake", "aur", "paneer", "parantha"], "tags": ["B-PRICE", "I-PRICE", "I-PRICE", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["eggetarian", "khana", "chahiye", "rs", "120", "tak"], "tags": ["B-DIET", "O", "O", "B-PRICE", "I-PRICE", "I-PRICE"]}
+{"tokens": ["2", "chicken", "roll", "ke", "saath", "half", "dozen", "veg", "sandwich"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "B-QTY", "I-QTY", "B-DISH", "I-DISH"]}
+{"tokens": ["one", "bread", "pakora", "order", "karna", "hai"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["paneer", "parantha", "with", "grilled", "cheese", "sandwich", "₹", "40"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "I-DISH", "B-PRICE", "I-PRICE"]}

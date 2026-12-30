@@ -1,4 +1,4 @@
-# Next steps: Campus+ NL Search (updated 30 Dec 2026: NLP Phase 0 and the POS availability fix done, tested on the phone, pushed to git)
+# Next steps: Campus+ NL Search (updated 30 Dec 2026: NLP phase 1 done; phase 2 written, run it, then phase 3)
 
 | Phase | Work | Done when |
 |---|---|---|
@@ -17,13 +17,20 @@ Short on time: drop the optional row, then ablations. Keep phases 1, 2, 4, 5 and
 ## Phase 0: done (30 Dec)
 Swiggy-style home with cafe cards, search on home and menu, anonymous query saving, after-tax budget fix, POS item availability. Tested on the phone and pushed to git.
 
-## Now: phase 1 (data)
-1. `docs/annotation-guide.md` (written 30 Dec; copy into `docs/` if not there).
-2. `nlp/data/aliases.json` from the five menus and `outlets.json`.
-3. `nlp/generate.py`: templates x catalogue, fixed seed, dev split by held-out dishes and templates.
-4. Start collecting real queries (at least 300). The app reaches the server only over USB (`localhost` with `adb reverse`), so classmates cannot use it from their own phones. Use an anonymous form for them: one question, no name, email or registration number.
+## Phase 1: done (30 Dec)
+Annotation guide, aliases, tokeniser and generator: 8,000 train and 1,000 dev queries, 3 tests passed on the owner's machine.
 
-Done when: tags and tokens align on every generated line and real queries are coming in.
+## Phase 2: written, to confirm
+1. Run `pip install -r nlp/requirements.txt`, `python nlp/generate.py`, `python -m unittest discover -s nlp/tests` (expect 5), `python nlp/evaluate.py`.
+2. Commit.
+
+Dev F1: model 0 0.948, model 1 0.721. No gold results yet.
+
+## Next: phase 3 (CRF)
+Model 2 with sklearn-crfsuite: shape, prefix, suffix and gazetteer features. Done when per-type F1 is in the results table.
+
+## Running alongside: real queries
+Collect at least 300 through the app search box or an anonymous one-question form (no name, email or registration number). Label them by the annotation guide into `nlp/data/gold.jsonl`. Never train on them or write templates from them.
 
 Open: course deadline, required deliverables, team members, whether pretrained models are allowed.
 

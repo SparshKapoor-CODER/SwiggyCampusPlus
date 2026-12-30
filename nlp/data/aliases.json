@@ -1,0 +1,35 @@
+{
+  "dishes": {
+    "masala chai": ["chai", "tea", "masala tea"],
+    "adrak chai": ["ginger tea", "adrak wali chai"],
+    "coffee": ["kofi"],
+    "french fries": ["fries"],
+    "samosa": ["samose"],
+    "idli (2 pcs)": ["idli", "idly"],
+    "medu vada": ["vada", "wada"],
+    "masala dosa": ["masala dosai"],
+    "plain dosa": ["sada dosa"],
+    "curd rice": ["dahi chawal", "curd chawal"],
+    "lemon rice": ["lemon chawal"],
+    "sambar rice": ["sambar chawal"],
+    "egg omelette": ["omelette", "anda omelette"],
+    "soft drink": ["cold drink", "coke"],
+    "fresh lime soda": ["lime soda", "nimbu soda"],
+    "gulab jamun": ["gulaab jamun"],
+    "aloo paratha": ["aloo parantha"],
+    "paneer paratha": ["paneer parantha"],
+    "ice cream cup": ["ice cream"],
+    "peri peri fries": ["peri fries"],
+    "veg momos": ["veg momo"],
+    "chicken momos": ["chicken momo"],
+    "brownie with ice cream": ["brownie ice cream"]
+  },
+  "short": ["maggi", "dosa", "momos", "pizza", "pasta", "sandwich", "burger", "paratha", "roll", "wrap", "puff", "shake"],
+  "outlets": {
+    "bistro": ["bistro"],
+    "mayuri-cafe": ["mayuri cafe", "mayuri"],
+    "underbelly": ["underbelly", "under belly"],
+    "abs-dakshin": ["ab's dakshin", "abs dakshin", "dakshin"],
+    "mayuri-ab1": ["mayuri ab1", "ab1"]
+  }
+}

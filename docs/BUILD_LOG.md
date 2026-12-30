@@ -205,3 +205,14 @@ Real issues found, in order of importance:
 - Milestone 9: demo mode and polish, update README (credit unslop) and CLAUDE.md (sections 3, 6, 8.2, 13, Phase G, cashier adjustments).
 - P2 Food Rescue: not started (optional).
 - Update the deck in `report/` only if the owner wants it to mention the app (deck is the source of truth; do not modify without asking).
+
+## NLP course project, Phase 1: data (30 Dec 2026, done)
+- Added `docs/annotation-guide.md`, `nlp/data/aliases.json`, `nlp/text.py` (tokeniser), `nlp/generate.py`, `nlp/tests/test_generate.py`.
+- Seed 42: 8,000 train and 1,000 dev queries. Dev uses held-out dishes and separate templates.
+- Owner ran it on Windows: same held-out dishes, 3 of 3 tests passed.
+
+## NLP course project, Phase 2: models 0 and 1 (30 Dec 2026, written; owner's run not yet confirmed)
+- Added `nlp/models/` (gazetteer + regex, HMM + Viterbi), `nlp/evaluate.py`, `nlp/requirements.txt`, `nlp/tests/test_models.py` (5 NLP tests passing in the assistant's environment).
+- Fixed a dev template in `generate.py` ("{P} me ..." tagged "me" as O, against the guide).
+- Dev results, entity level (synthetic data): model 0 P 0.942, R 0.954, F1 0.948; model 1 P 0.651, R 0.807, F1 0.721 (DISH F1 0.571).
+- Model 0 knows every menu name, held-out ones included, so its dev score is favoured. No gold results yet.
