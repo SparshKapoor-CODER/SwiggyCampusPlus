@@ -34,11 +34,12 @@ const makeLimits = () => ({ create: makeLimiter(20, 60_000) }); // new tickets p
 let limits = makeLimits();
 
 // ---------- menus with out-of-stock marks ----------
-// A mark only switches an item OFF for that outlet. Items the menu itself lists as unavailable stay unavailable.
+// Staff marks apply to their own outlet only: off (out of stock), or on for an item the menu file lists as unavailable.
 export function applyOverrides(outletId, menu) {
   const off = new Set(store.outOfStock(outletId).map((o) => o.itemId));
-  if (!off.size) return menu;
-  return { ...menu, items: menu.items.map((i) => (off.has(i.id) ? { ...i, available: false } : i)) };
+  const on = new Set(store.switchedOn(outletId).map((o) => o.itemId));
+  if (!off.size && !on.size) return menu;
+  return { ...menu, items: menu.items.map((i) => (off.has(i.id) ? { ...i, available: false } : on.has(i.id) ? { ...i, available: true } : i)) };
 }
 export async function menuFor(outletId) {
   const r = await getMenu(outletId);
@@ -393,7 +394,8 @@ export function registerTicketRoutes(app, { sessions, limitUse }) {
     const base = (await getMenu(req.auth.outletId))?.data;
     if (!base) return res.status(404).json({ error: 'outlet-not-found' });
     const off = new Set(store.outOfStock(req.auth.outletId).map((o) => o.itemId));
-    res.json({ outletId: req.auth.outletId, items: base.items.map((i) => ({ itemId: i.id, name: i.name, category: i.category, available: i.available && !off.has(i.id), outOfStock: off.has(i.id) })) });
+    const items = applyOverrides(req.auth.outletId, base).items;
+    res.json({ outletId: req.auth.outletId, items: items.map((i) => ({ itemId: i.id, name: i.name, category: i.category, available: i.available, outOfStock: off.has(i.id) })) });
   }));
 
   app.post('/api/availability', outletStaff, limitUse, ah(async (req, res) => {
@@ -403,9 +405,11 @@ export function registerTicketRoutes(app, { sessions, limitUse }) {
     const base = (await getMenu(req.auth.outletId))?.data;
     const item = base?.items.find((i) => i.id === itemId);
     if (!item) return res.status(404).json({ error: 'item-not-found' });
-    if (available) store.clearOutOfStock(req.auth.outletId, itemId); else store.setOutOfStock(req.auth.outletId, itemId, req.auth.sub);
+    if (!available) store.setOutOfStock(req.auth.outletId, itemId, req.auth.sub);
+    else if (item.available) store.clearOutOfStock(req.auth.outletId, itemId);
+    else store.setSwitchedOn(req.auth.outletId, itemId, req.auth.sub);
     store.addAudit({ actor: req.auth.sub, action: available ? 'back-in-stock' : 'out-of-stock', item: itemId });
-    res.json({ itemId, outOfStock: !available, available: item.available && available });
+    res.json({ itemId, outOfStock: !available, available });
   }));
 }
 

@@ -15,12 +15,12 @@ export const menus = Object.fromEntries(outlets.map((o) => [o.id, readJson(`menu
 
 let state;
 function loadSeed() {
-  return { students: readJson('students.json'), orders: readJson('orders.json'), kots: [], bookings: [], audit: [], devices: [], tickets: [], overrides: [] };
+  return { students: readJson('students.json'), orders: readJson('orders.json'), kots: [], bookings: [], audit: [], devices: [], tickets: [], overrides: [], searches: [] };
 }
 function load() {
   if (process.env.CAMPUS_NO_PERSIST) { state = loadSeed(); return; }
   try { state = JSON.parse(fs.readFileSync(RUNTIME, 'utf8')); } catch { state = loadSeed(); }
-  state.audit ??= []; state.kots ??= []; state.bookings ??= []; state.devices ??= []; state.tickets ??= []; state.overrides ??= [];
+  state.audit ??= []; state.kots ??= []; state.bookings ??= []; state.devices ??= []; state.tickets ??= []; state.overrides ??= []; state.searches ??= [];
 }
 function persist() {
   if (process.env.CAMPUS_NO_PERSIST) return; // tests must never touch the demo's runtime file
@@ -36,6 +36,7 @@ const KEYS = {
   devices: (r) => r.id, // student device sessions (email login), 90 days
   tickets: (r) => r.id, // Phase C: app orders waiting for the counter (open -> at_counter -> awaiting_payment -> paid)
   overrides: (r) => r.id, // Phase C: items an outlet marked out of stock ("outletId:itemId")
+  searches: (r) => r.id, // anonymous search text for the NLP test set: { id, text, ts }
   audit: (r) => crypto.createHash('sha1').update(JSON.stringify(r)).digest('hex'),
 };
 const saved = Object.fromEntries(Object.keys(KEYS).map((t) => [t, new Map()])); // what the database has now
@@ -83,7 +84,8 @@ export function reset() {
   const devices = state.devices || [];
   const signedUp = state.students.filter((s) => s.selfSignup);
   if (!process.env.CAMPUS_NO_PERSIST) fs.rmSync(RUNTIME, { force: true });
-  state = loadSeed(); state.devices = devices; state.students.push(...signedUp); persist();
+  const searches = state.searches || []; // collected queries are real data, so Reset keeps them
+  state = loadSeed(); state.searches = searches; state.devices = devices; state.students.push(...signedUp); persist();
 }
 
 export function addOrder(o) { state.orders.push(o); persist(); }
@@ -91,6 +93,9 @@ export function addStudent(s) { state.students.push(s); persist(); } // self sig
 export function addKot(k) { state.kots.push(k); persist(); }
 // Audit log keeps masked IDs only, never food history.
 export function addAudit(a) { state.audit.push({ ts: new Date().toISOString(), ...a }); if (state.audit.length > 500) state.audit.splice(0, state.audit.length - 500); persist(); }
+
+// Search log: text and time only. The random id is just the database key and links to nobody.
+export function addSearch(text) { state.searches.push({ id: crypto.randomUUID(), text, ts: new Date().toISOString() }); persist(); }
 
 // Device sessions: { id, regNo, createdAt, exp (ms) }. Expired ones are dropped whenever a new one is added.
 export const getDevice = (id) => state.devices.find((d) => d.id === id);
@@ -101,12 +106,19 @@ export function removeDevice(id) { state.devices = state.devices.filter((d) => d
 export const getTicket = (id) => state.tickets.find((t) => t.id === id);
 export function addTicket(t) { state.tickets.push(t); persist(); }
 
-// Out-of-stock marks, per outlet: { id: "outletId:itemId", outletId, itemId, by, ts }. They only ever switch an item OFF.
-export const outOfStock = (outletId) => state.overrides.filter((o) => o.outletId === outletId);
-export function setOutOfStock(outletId, itemId, by) {
+// Staff availability marks, one per outlet and item: { id: "outletId:itemId", outletId, itemId, by, ts, on? }.
+// Without "on" the item is switched off (out of stock). With on: true, staff switched on an item the menu file lists as unavailable.
+const marks = (outletId) => state.overrides.filter((o) => o.outletId === outletId);
+export const outOfStock = (outletId) => marks(outletId).filter((o) => !o.on);
+export const switchedOn = (outletId) => marks(outletId).filter((o) => o.on);
+function setMark(outletId, itemId, by, extra = {}) {
   const id = `${outletId}:${itemId}`;
-  if (!state.overrides.some((o) => o.id === id)) { state.overrides.push({ id, outletId, itemId, by, ts: new Date().toISOString() }); persist(); }
+  state.overrides = state.overrides.filter((o) => o.id !== id);
+  state.overrides.push({ id, outletId, itemId, by, ts: new Date().toISOString(), ...extra });
+  persist();
 }
+export const setOutOfStock = (outletId, itemId, by) => setMark(outletId, itemId, by);
+export const setSwitchedOn = (outletId, itemId, by) => setMark(outletId, itemId, by, { on: true });
 export function clearOutOfStock(outletId, itemId) {
   const id = `${outletId}:${itemId}`;
   if (state.overrides.some((o) => o.id === id)) { state.overrides = state.overrides.filter((o) => o.id !== id); persist(); }

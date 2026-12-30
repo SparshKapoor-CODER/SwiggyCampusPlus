@@ -2,6 +2,10 @@
 // FAIRNESS RULE: prices only ever come from the outlet menu (and outlet-defined combo discounts).
 // No function here takes a student into a price calculation, so per-student pricing is impossible by construction.
 import { menus, getStudent, ordersOf } from './store.js';
+import { posConfig } from './config/pos.js';
+
+// What the counter will charge for a pre-tax amount (same rounding as priceCart). Budgets are checked against this.
+export const withTax = (amount) => amount + Math.round(amount * posConfig.illustrativeTaxRate);
 
 const DIET_RANK = { veg: 0, eggetarian: 1, 'non-veg': 2 };
 // Hard filter: veg sees only veg; eggetarian sees veg + egg; non-veg sees all. Diet is declared, never inferred.
@@ -42,7 +46,8 @@ export function buildCombos({ student, menu, orders, budget, now = new Date() })
     const gross = picked.reduce((s, i) => s + i.price, 0);
     const savings = defined.get(k) || 0;
     const total = gross - savings;
-    if (total > budget || total <= 0) return;
+    const payable = withTax(total);
+    if (payable > budget || total <= 0) return;
     let score = 0;
     let topLiked = null;
     for (const i of picked) {
@@ -54,8 +59,8 @@ export function buildCombos({ student, menu, orders, budget, now = new Date() })
       if (lastNames.has(i.name)) score -= 0.5; // variety versus last order
     }
     if (picked.every((i) => !lastNames.has(i.name))) score += 1;
-    score += savings * 0.5 + (savings > 0 ? 1.5 : 0) + (total / budget) * 1.5 + (new Set(picked.map((i) => i.category)).size > 1 ? 1 : 0);
-    out.push({ key: k, items: picked, total, savings, score, topLiked: topLiked?.name || null });
+    score += savings * 0.5 + (savings > 0 ? 1.5 : 0) + (payable / budget) * 1.5 + (new Set(picked.map((i) => i.category)).size > 1 ? 1 : 0);
+    out.push({ key: k, items: picked, total, payable, savings, score, topLiked: topLiked?.name || null });
   };
   for (let a = 0; a < items.length; a++) {
     consider([items[a]]);
@@ -65,27 +70,33 @@ export function buildCombos({ student, menu, orders, budget, now = new Date() })
     }
   }
   // Prefer combos that use at least 70% of the budget, if that still leaves something to show.
-  const strong = out.filter((c) => c.total >= 0.7 * budget);
+  const strong = out.filter((c) => c.payable >= 0.7 * budget);
   const pool = (strong.length >= 3 ? strong : out).sort((x, y) => y.score - x.score || x.key.localeCompare(y.key));
-  return diversify(pool, 5).map((c, n) => ({ ...c, id: `combo-${n + 1}-${c.key.length}`, now }));
+  return diversify(pool, 5, out).map((c, n) => ({ ...c, id: `combo-${n + 1}-${c.key.length}`, now }));
 }
 
-// Pick combos that differ from each other (penalise shared items), and make sure a discounted outlet combo
-// shows in the first three when one exists, so the "saves Rs X" reason can appear.
-function diversify(sorted, n) {
-  const cand = sorted.slice(0, 60);
+// Pick combos that differ from each other: take the best one that shares no item with those already picked, and only when
+// none is left, the best after a penalty for shared items. A discounted outlet combo shows in the first three when one
+// is affordable, so the "saves Rs X" reason can appear.
+function diversify(sorted, n, all) {
+  const cand = [...sorted];
   const picked = [];
+  const shared = (c, list) => c.items.filter((x) => list.some((p) => p.items.some((y) => y.id === x.id))).length;
   while (picked.length < n && cand.length) {
     let best = 0, bestVal = -Infinity;
     cand.forEach((c, i) => {
-      const overlap = Math.max(0, ...picked.map((p) => c.items.filter((x) => p.items.some((y) => y.id === x.id)).length));
-      const val = c.score - overlap * 1.5;
+      const overlap = shared(c, picked);
+      // Among combos with nothing in common, a pairing beats a lone item, so three picks show a real range.
+      const val = overlap ? c.score - 1000 - overlap * 1.5 : c.score + (c.items.length > 1 ? 100 : 0);
       if (val > bestVal) { bestVal = val; best = i; }
     });
     picked.push(cand.splice(best, 1)[0]);
   }
   if (!picked.slice(0, 3).some((c) => c.savings > 0)) {
-    const d = sorted.find((c) => c.savings > 0 && !picked.includes(c));
+    // A discounted combo can fall under the 70% line once tax is counted, so look at every affordable one.
+    // Choose the one that repeats the fewest items of the first two picks.
+    const first = picked.slice(0, 2);
+    const d = all.filter((c) => c.savings > 0).sort((a, b) => shared(a, first) - shared(b, first) || b.score - a.score)[0];
     if (d) { if (picked.length >= 3) picked[2] = d; else picked.push(d); }
   }
   return picked;
@@ -104,7 +115,7 @@ function reasonsFor(c, student, budget, now) {
 const shape = (c, student, budget, source, reasons) => ({
   id: c.id,
   items: c.items.map((i) => ({ itemId: i.id, name: i.name, price: i.price, qty: 1 })),
-  total: c.total, savings: c.savings, reasons: reasons ?? reasonsFor(c, student, budget), source,
+  total: c.total, payable: c.payable, savings: c.savings, reasons: reasons ?? reasonsFor(c, student, budget), source,
 });
 
 // Validate an LLM pick: it may only choose provided combos, within budget; anything else is discarded.
@@ -114,7 +125,7 @@ export function validateLlmPick(pick, candidates, budget) {
   const good = [];
   for (const p of pick) {
     const c = byId.get(p?.id);
-    if (!c || c.total > budget || typeof p.reason !== 'string' || !p.reason.trim()) continue;
+    if (!c || (c.payable ?? c.total) > budget || typeof p.reason !== 'string' || !p.reason.trim()) continue;
     if (good.some((g) => g.id === c.id)) continue;
     good.push({ id: c.id, reason: p.reason.trim() });
   }
@@ -136,7 +147,7 @@ async function llmRank(student, candidates, budget) {
   const payload = {
     declared: { diet: student.diet, favourites: student.favourites },
     budget,
-    combos: candidates.map((c) => ({ id: c.id, items: c.items.map((i) => i.name), total: c.total, savings: c.savings })),
+    combos: candidates.map((c) => ({ id: c.id, items: c.items.map((i) => i.name), total: c.payable, savings: c.savings })),
   };
   const res = await fetch(`${process.env.XAI_BASE_URL || 'https://api.x.ai/v1'}/chat/completions`, {
     method: 'POST',

@@ -28,7 +28,7 @@ const ah = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch
 const NAMES = new Map();
 for (const m of Object.values(store.menus)) for (const i of m.items) if (!NAMES.has(i.name.toLowerCase())) NAMES.set(i.name.toLowerCase(), i.name);
 
-const makeLimits = () => ({ write: makeLimiter(30, 60_000), combos: makeLimiter(30, 60_000) }); // per student per minute
+const makeLimits = () => ({ write: makeLimiter(30, 60_000), combos: makeLimiter(30, 60_000), search: makeLimiter(20, 60_000) }); // per student per minute
 let limits = makeLimits();
 const limited = (kind) => (req, res, next) => {
   const k = req.auth.sub;
@@ -47,6 +47,17 @@ const me = (req, res) => {
 };
 const actor = (s) => maskRegNo(s.regNo);
 const fail = (status, error, extra = {}) => ({ fail: { status, body: { error, ...extra } } });
+
+// Text that looks like it identifies someone (registration number, email, phone) is not stored.
+const IDENTIFYING = /\d{2}\s?[a-z]{3}\s?\d{4,5}|@|\d{10}/i;
+
+// Cafe cards: opening state in IST. A closing time at or before the opening time means it runs past midnight.
+export function isOpen(hours, now = new Date()) {
+  if (!hours?.open || !hours?.close) return null;
+  const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
+  const { open, close } = hours;
+  return close > open ? t >= open && t < close : t >= open || t < close;
+}
 
 const profileView = (s) => ({
   name: s.name, regNoMasked: maskRegNo(s.regNo), diet: s.diet, budget: s.budget, birthday: s.birthday ?? null,
@@ -193,6 +204,20 @@ export function registerStudentApi(app) {
   app.get('/api/student/data-centre', requireStudent, (req, res) => {
     const s = me(req, res); if (!s) return;
     res.json(dataCentre(s));
+  });
+
+  app.get('/api/student/outlets', requireStudent, (_req, res) => {
+    res.json({ outlets: store.outlets.map((o) => ({ id: o.id, name: o.name, type: o.type, hours: o.hours, open: isOpen(o.hours) })), source: 'simulated' });
+  });
+
+  // Anonymous query collection: only the text and time are stored. The student is used for the rate limit, in memory only.
+  // No audit entry on purpose, because its masked ID and time could be matched to the query.
+  app.post('/api/student/search-log', requireStudent, limited('search'), (req, res) => {
+    const text = typeof req.body?.text === 'string' ? req.body.text.replace(/\s+/g, ' ').trim() : '';
+    if (!text || text.length > 200) return res.status(400).json({ error: 'search-invalid' });
+    if (IDENTIFYING.test(text)) return res.json({ saved: false });
+    store.addSearch(text);
+    res.status(201).json({ saved: true });
   });
 
   // Combos for the signed-in student. The budget is the student's own input; "cheaper" re-runs with a lower one.
