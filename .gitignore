@@ -21,3 +21,4 @@ mobile/android/key.properties
 *.jks
 "@ | Set-Content .gitignore -Encoding utf8
 *.pyc
+nlp\__pycache__\
