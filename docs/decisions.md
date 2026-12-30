@@ -108,3 +108,10 @@ Entries above are the hackathon history. From here the project is Campus+ NL Sea
 - Planned Python dependencies: numpy, sklearn-crfsuite, seqeval, torch, pytorch-crf, gensim, sentencepiece, fastapi, uvicorn (transformers only if model 4 is built).
 - Student app redesign comes before the NLP work: Swiggy-style cafe cards on home, each opening its menu, with ordering through the existing ticket flow.
 - Search bars on both home and menu. They use plain word matching until the NL tagger is ready.
+
+## Phase 0 (30 Dec 2026)
+- Combo budgets are checked against the after-tax amount (`payable`), using the same rounding as `priceCart`. Search price limits will use `withTax()` too.
+- Search log: `POST /api/student/search-log` stores `{id, text, ts}` in the new `searches` collection, max 200 characters, 20 per minute per student, no audit entry. Text that looks like a registration number, email or phone number is not stored. Merchant Reset keeps it.
+- Cafe cards use the new `GET /api/student/outlets` (type, hours, open now in IST) from `data/outlets.json`.
+- Search bars use plain word matching in `mobile/lib/search.dart` until `/api/search` exists. Text is logged on keyboard search, or when a result is opened or an item added.
+- No new dependency.

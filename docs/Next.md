@@ -14,7 +14,7 @@
 
 Short on time: drop the optional row, then ablations. Keep phases 1, 2, 4, 5 and the real test set.
 
-## Now: student app redesign (planned, not started)
+## Now: student app redesign (written 30 Dec, not yet run on your machine or phone)
 Make the Flutter app work like Swiggy.
 
 1. **Home:** a search bar on top, then one card per cafe (name, type, open or closed). Order status cards stay above; combo suggestions move below the cafe cards.
