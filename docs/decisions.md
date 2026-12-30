@@ -115,3 +115,9 @@ Entries above are the hackathon history. From here the project is Campus+ NL Sea
 - Cafe cards use the new `GET /api/student/outlets` (type, hours, open now in IST) from `data/outlets.json`.
 - Search bars use plain word matching in `mobile/lib/search.dart` until `/api/search` exists. Text is logged on keyboard search, or when a result is opened or an item added.
 - No new dependency.
+- Combo variety: the next suggestion is the best one sharing no item with those already picked (pairings before single items); a discounted outlet combo is still included when one is affordable.
+
+## POS item availability (30 Dec 2026)
+- Replaces the Phase C rule that menu-unavailable items stay off. Staff marks in `overrides` switch an item off, or (with `on: true`) switch on an item the menu file lists as unavailable. Per outlet, seen by the student app, cleared by merchant Reset.
+- `POST /api/availability` takes `{ itemId, available }`.
+- Any item can be marked from the POS panel. To remove an item already on a ticket, use "Out of stock" on the ticket line.

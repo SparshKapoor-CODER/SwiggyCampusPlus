@@ -1,4 +1,4 @@
-# File detail: Swiggy Campus+ (12 Dec 2026, Phases A to G confirmed; Phase F working on the phone; cashier adjustments done; `npm test` 97 of 97; UI polish planned)
+# File detail: Swiggy Campus+ (updated 30 Dec 2026: NLP Phase 0 and the POS availability fix done, tested on the phone, pushed to git)
 
 Review status: **Full** = whole source read. **Mostly** = read, a few parts not seen. **Listed** = exists in your folder listing but I have not read it yet. **Written** = file supplied/written but not yet confirmed on the owner's machine (Phase C: run only against stand-in files).
 Rule that applies everywhere: prices come only from menus and outlet combo discounts. Merchants and cashiers never see a student's food history.
@@ -159,6 +159,20 @@ Still to add in the app: the owner's other requested changes (list not yet recei
 - Bookings and tickets are stored in Neon like everything else; the merchant Reset button clears bookings.
 - To demo the free birthday item: in My data set the birthday to today, turn on birthday sharing and personalisation, order at the counter and scan.
 - `npm test` is 97 passing (74 + 15 + 8).
+
+## Changes on 30 Dec 2026 (these override older rows above)
+| File | Change |
+|---|---|
+| server/src/combos.js | `withTax()`, `payable` on each combo, budget checked after tax, more varied picks |
+| server/src/store.js | `searches` collection, `addSearch()`, `switchedOn()`, `setSwitchedOn()` |
+| server/src/studentApi.js | Cafe cards route, search-log route, `isOpen()` |
+| server/src/tickets.js | Availability marks can switch items off or on |
+| server/tests/searchLog.test.js, availability.test.js | New |
+| server/tests/combos.test.js | Budget test checks `payable` |
+| client/src/pages/Pos.jsx | "Manage item availability" panel |
+| mobile/lib/search.dart | New: plain word matching and the search box |
+| mobile/lib/order_screen.dart, menu_screen.dart, api.dart | Cafe cards, search, query logging |
+| docs/annotation-guide.md | New: tagging rules and 20 examples |
 
 ## Files still to be created
 - Phase U (UI polish): planned. Likely new files: `mobile/lib/theme.dart`, font files in `mobile/assets/fonts`, the logo in `client/public/assets/` and `mobile/assets/`; edits to `tailwind.config.js`, `index.css` and most screens. See `Next.md` section 2b

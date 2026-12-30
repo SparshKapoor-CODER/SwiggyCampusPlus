@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 12 Dec 2026, Phases A to G confirmed; Phase F working on the phone; cashier adjustments done; `npm test` 97 of 97; UI polish planned)
+# Build log: Swiggy Campus+ prototype (updated 30 Dec 2026: NLP Phase 0 and the POS availability fix done, tested on the phone, pushed to git)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -186,6 +186,14 @@ Real issues found, in order of importance:
 10. `.gitignore` and `.env`: confirm with `git check-ignore .env data/runtime` that both are ignored before committing.
 11. `merchant.js` status change persists only because `addAudit` is called afterwards. Add an explicit `store.save()` if that ever changes. (`tickets.js` calls `store.save()` explicitly.)
 12. Check `store.reset()` in your repo: the copy sent on 11 Dec had no `CAMPUS_NO_PERSIST` guard on the runtime-file delete, although Phase A was logged as fixed. The Phase C `store.js` has it.
+
+## NLP course project, Phase 0 (30 Dec 2026, done)
+- App: home search and cafe cards with open or closed state, menu search, combo suggestions below the cards (`order_screen.dart`, `menu_screen.dart`, new `search.dart`, `api.dart`).
+- Server: `GET /api/student/outlets`, `POST /api/student/search-log`, new `searches` collection (kept on Reset).
+- Combos now fit the budget after tax and prefer suggestions that share no items.
+- POS: fixed "Switch back on" (`available-invalid`); items the menu file lists as unavailable can be switched on; any item can be marked out of stock from "Manage item availability".
+- Tests: 113 of 113 on the owner's machine after the combo fix; `availability.test.js` then added one more (114 expected).
+- Owner: everything works, tested on the phone, pushed to git.
 
 ## Not done yet
 - Phase F Flutter app, remaining: the owner's other requested changes (list not yet received), the favourites picker and a phone test of slice 3.

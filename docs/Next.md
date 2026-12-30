@@ -1,4 +1,4 @@
-# Next steps: Campus+ NL Search (updated 29 Dec 2026)
+# Next steps: Campus+ NL Search (updated 30 Dec 2026: NLP Phase 0 and the POS availability fix done, tested on the phone, pushed to git)
 
 | Phase | Work | Done when |
 |---|---|---|
@@ -14,18 +14,16 @@
 
 Short on time: drop the optional row, then ablations. Keep phases 1, 2, 4, 5 and the real test set.
 
-## Now: student app redesign (written 30 Dec, not yet run on your machine or phone)
-Make the Flutter app work like Swiggy.
+## Phase 0: done (30 Dec)
+Swiggy-style home with cafe cards, search on home and menu, anonymous query saving, after-tax budget fix, POS item availability. Tested on the phone and pushed to git.
 
-1. **Home:** a search bar on top, then one card per cafe (name, type, open or closed). Order status cards stay above; combo suggestions move below the cafe cards.
-2. **Tap a card:** opens that cafe's menu, where the student adds items and taps **Order at counter** (the existing ticket flow).
-3. **Home search:** finds cafes and dishes across all menus. Tapping a dish opens its cafe's menu.
-4. **Menu search:** filters that cafe's items.
-5. **Query collection:** save the search text and time only, no registration number, via `POST /api/student/search-log`. Tell the student it is saved for a college project.
+## Now: phase 1 (data)
+1. `docs/annotation-guide.md` (written 30 Dec; copy into `docs/` if not there).
+2. `nlp/data/aliases.json` from the five menus and `outlets.json`.
+3. `nlp/generate.py`: templates x catalogue, fixed seed, dev split by held-out dishes and templates.
+4. Start collecting real queries (at least 300). The app reaches the server only over USB (`localhost` with `adb reverse`), so classmates cannot use it from their own phones. Use an anonymous form for them: one question, no name, email or registration number.
 
-Search uses plain word matching until `/api/search` (phase 5) replaces it.
-
-Done when: both search bars work on the phone, ordering still works end to end, queries are saved and `npm test` passes.
+Done when: tags and tokens align on every generated line and real queries are coming in.
 
 Open: course deadline, required deliverables, team members, whether pretrained models are allowed.
 
