@@ -20,3 +20,4 @@ mobile/android/key.properties
 *.keystore
 *.jks
 "@ | Set-Content .gitignore -Encoding utf8
+*.pyc
