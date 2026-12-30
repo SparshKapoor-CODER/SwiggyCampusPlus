@@ -1,3 +1,13 @@
 numpy
 seqeval
 sklearn-crfsuite
+openpyxl
+matplotlib
+torch
+gensim
+sentencepiece
+pytorch-crf
+fastapi
+uvicorn
+httpx
+tqdm
