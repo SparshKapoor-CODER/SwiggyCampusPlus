@@ -133,3 +133,16 @@ Entries above are the hackathon history. From here the project is Campus+ NL Sea
 - Model 1: bigram HMM, add-k smoothing (k = 0.01), words seen once treated as unknown, I- tags only after the same type.
 - Scores are entity level with seqeval; `evaluate.py` writes `docs/results.md` and reads `nlp/data/gold.jsonl` when it exists.
 - Phase 2 Python dependencies: numpy, seqeval.
+
+## NLP Phase 4 and serving (30 Dec 2026)
+- BiLSTM-CRF: 64-d word2vec plus mean of 64-d BPE piece vectors (vocab 300), hidden 128, 8 epochs, seed 42, 5% word dropout.
+- `evaluate.py` trains all models and saves the full BiLSTM-CRF to `nlp/models/saved/` (git-ignored). No separate `train.py`.
+- `serve.py` uses the BiLSTM-CRF; `TAGGER=gazetteer` or a missing model file switches to model 0. Listens on 127.0.0.1 only; query text is not logged.
+- Normaliser: edit distance limit 0, 1 or 2 by length; unsure or tied names go to `unmatched`. "mayuri" returns `outletChoices`. "bina ande" is treated as veg.
+- New dependencies: torch, gensim, sentencepiece, pytorch-crf, fastapi, uvicorn, httpx (tests), openpyxl, matplotlib, sklearn-crfsuite.
+
+## Connector fix and evaluation notes (30 Dec 2026)
+- The normaliser drops leading and trailing connector words (ka, ki, ke, wala, wali, se, me, aur, and, de, kuch) from a dish span before matching.
+- Queries used to debug the model (such as "bistro ki coffee") are kept out of the gold set.
+- Ablation results are single-seed and change between runs; do not claim a component helps without averaging several seeds.
+- Gold queries will arrive as xlsx or csv from students; they need hand labelling into `nlp/data/gold.jsonl` before scoring.

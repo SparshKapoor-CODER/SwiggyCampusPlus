@@ -211,8 +211,24 @@ Real issues found, in order of importance:
 - Seed 42: 8,000 train and 1,000 dev queries. Dev uses held-out dishes and separate templates.
 - Owner ran it on Windows: same held-out dishes, 3 of 3 tests passed.
 
-## NLP course project, Phase 2: models 0 and 1 (30 Dec 2026, written; owner's run not yet confirmed)
+## NLP course project, Phase 2: models 0 and 1 (30 Dec 2026, done)
 - Added `nlp/models/` (gazetteer + regex, HMM + Viterbi), `nlp/evaluate.py`, `nlp/requirements.txt`, `nlp/tests/test_models.py` (5 NLP tests passing in the assistant's environment).
 - Fixed a dev template in `generate.py` ("{P} me ..." tagged "me" as O, against the guide).
 - Dev results, entity level (synthetic data): model 0 P 0.942, R 0.954, F1 0.948; model 1 P 0.651, R 0.807, F1 0.721 (DISH F1 0.571).
 - Model 0 knows every menu name, held-out ones included, so its dev score is favoured. No gold results yet.
+
+## NLP Phase 3: CRF, and results export (30 Dec 2026, done)
+- `nlp/models/crf.py`. Owner ran it: 6 of 6 tests; dev F1 0.895 with gazetteer features, 0.732 without.
+- `evaluate.py` now also writes `docs/results.xlsx` and `docs/figures/`.
+
+## NLP Phase 4 and tagging service (30 Dec 2026, done)
+- Added `nlp/models/bilstm.py` (BiLSTM-CRF, word2vec + BPE), `nlp/normalise.py`, `nlp/serve.py` (`POST /tag`, port 8000), `nlp/tests/test_serve.py`. 10 of 10 NLP tests passing in the assistant's environment.
+- Dev F1 (synthetic): BiLSTM-CRF 0.743; without CRF 0.752; without BPE 0.726; without word2vec 0.697. One seed each, so small gaps mean little.
+- The neural model is below model 0 (0.948) and the CRF with gazetteer (0.895) on dev. No gold results yet.
+- Not done: Node `POST /api/search`, app and web screens.
+- Owner ran it on Windows: 8 models trained, 10 tests passed, `/tag` answered correctly for "bistro ka veg burger" and "bistro ka burger". Owner's pre-fix dev F1: BiLSTM-CRF 0.734, without CRF 0.721, without BPE 0.752, without word2vec 0.697.
+
+## NLP: progress bars and connector fix (30 Dec 2026)
+- tqdm progress bars in `evaluate.py` and BiLSTM training.
+- "bistro ki coffee" tagged "ki" as part of the dish. Added ki/ke/wali/wala templates and connector trimming in `normalise.py`; 11 tests passed in the assistant's environment. Owner reports it done; test output not seen.
+- Post-fix dev F1 (assistant's run; data changed, so not comparable with earlier figures): gazetteer 0.948, HMM 0.751, CRF 0.906, CRF without gazetteer 0.755, BiLSTM-CRF 0.758, without CRF 0.706, without BPE 0.697, without word2vec 0.749. Owner's own figures are in `docs/results.xlsx`.

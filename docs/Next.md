@@ -1,4 +1,4 @@
-# Next steps: Campus+ NL Search (updated 30 Dec 2026: NLP phase 1 done; phase 2 written, run it, then phase 3)
+# Next steps: Campus+ NL Search (updated 30 Dec 2026: model and tagging service done; next is real queries, then /api/search)
 
 | Phase | Work | Done when |
 |---|---|---|
@@ -20,17 +20,23 @@ Swiggy-style home with cafe cards, search on home and menu, anonymous query savi
 ## Phase 1: done (30 Dec)
 Annotation guide, aliases, tokeniser and generator: 8,000 train and 1,000 dev queries, 3 tests passed on the owner's machine.
 
-## Phase 2: written, to confirm
-1. Run `pip install -r nlp/requirements.txt`, `python nlp/generate.py`, `python -m unittest discover -s nlp/tests` (expect 5), `python nlp/evaluate.py`.
-2. Commit.
+## Phases 2 and 3: done (30 Dec)
+Rule matcher, HMM, CRF, xlsx and chart export. Dev F1: 0.948, 0.721, 0.895.
 
-Dev F1: model 0 0.948, model 1 0.721. No gold results yet.
+## Phase 4 and service: done (30 Dec)
+BiLSTM-CRF, normaliser, `/tag`, progress bars and the connector fix. Commit if not already done.
 
-## Next: phase 3 (CRF)
-Model 2 with sklearn-crfsuite: shape, prefix, suffix and gazetteer features. Done when per-type F1 is in the results table.
+## Next: real queries (gold set)
+1. Collect at least 300 in an xlsx or csv with one column, `query`. No names, email or registration numbers.
+2. Build the converter (not written yet): file to a labelling sheet, then to `nlp/data/gold.jsonl`.
+3. Label by `docs/annotation-guide.md`, check the labels, then run `python nlp/evaluate.py`.
+4. Never train on these or write templates or aliases from them.
 
-## Running alongside: real queries
-Collect at least 300 through the app search box or an anonymous one-question form (no name, email or registration number). Label them by the annotation guide into `nlp/data/gold.jsonl`. Never train on them or write templates from them.
+## Then: connect to the app
+1. Node `POST /api/search`: call `/tag`, match menus, apply `maxPrice` after tax, keep the diet rule, fall back if the service is down. A short form like "burger" lists choices; nothing is added to the cart automatically.
+2. App search box shows results; then the web `/search` page.
+
+Needed for this: `server/src/index.js`, `studentApi.js`, `tickets.js`, `combos.js`; `mobile/lib/api.dart`, `search.dart`, `order_screen.dart`, `menu_screen.dart`.
 
 Open: course deadline, required deliverables, team members, whether pretrained models are allowed.
 
