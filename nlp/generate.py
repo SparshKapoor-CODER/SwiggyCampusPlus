@@ -18,6 +18,7 @@ TRAIN_TEMPLATES = [
     "{Q} {D} de do", "bhai {Q} {D} dena", "{R} me kya hai {P}", "{D} x {Q}",
     "kuch meetha {P}", "{V} {D} {R} se", "i want {Q} {D} please", "{D} {Q}",
     "{Q} plate {D}", "{V} wala kuch {R} me", "{R} me {D} hai kya",
+    "{R} ki {D}", "{R} ke {D}", "{R} wali {D}", "{R} wala {D}", "{Q} {D} {R} ki",
 ]
 DEV_TEMPLATES = [
     "{Q} {D} ke saath {Q} {D}", "{D} milega {R} pe", "{P} wala {D} aur {D}",
