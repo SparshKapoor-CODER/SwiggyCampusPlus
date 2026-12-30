@@ -14,7 +14,7 @@ async function all(fn) {
 }
 
 test('every combo is within budget', async () => {
-  await all((s, o, b, r) => { for (const c of r.combos) assert.ok(c.total <= b, `${s.name}/${o}/Rs${b}: total ${c.total}`); });
+  await all((s, o, b, r) => { for (const c of r.combos) assert.ok(c.payable <= b, `${s.name}/${o}/Rs${b}: payable ${c.payable}`); });
 });
 
 test('diet is a hard filter (veg never sees egg/non-veg; eggetarian never non-veg)', async () => {
