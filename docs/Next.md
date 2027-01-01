@@ -174,6 +174,16 @@ If time runs short, cut in this order: story video, Food Rescue, celebration ext
 - No secrets in code or logs. Every new dependency gets a line in `docs/decisions.md`.
 - UI work follows the unslop method (credit Damir Sokolovsky, CC BY 4.0). It changes how things look, never what they do; tests stay 97 of 97.
 
+# Importent note
+Before you collect responses: evaluate.py can't score an xlsx or csv directly. It reads nlp/data/gold.jsonl, where every word has a tag. So the steps are:
+
+Collect the queries in one column named query, with no names or registration numbers. Aim for at least 300.
+Convert them into a labelling sheet.
+Check and correct the tags by hand, following annotation-guide.md.
+Convert that sheet to gold.jsonl and run python nlp/evaluate.py. The gold results and charts then appear automatically.
+
+The converter for steps 2 and 4 isn't written yet. I can write it so the sheet starts with suggested tags that you only need to correct. Suggestions from a model can bias your labels towards that model, so blank tags are the safer choice if you have the time.
+
 ## 5. Files to send next
 Decided 11 Dec, applied and confirmed 12 Dec: F2 ends with a "collected" step. Phase G and the cashier adjustments are done and confirmed (12 Dec).
 Send next: (1) the owner's list of other changes to the app (not received yet), with the screen file for each (`data_screen.dart` or `orders_screen.dart` if the change is there); (2) for the favourites picker, `data_screen.dart` and `session.dart`; (3) for Phase U, the list at the end of section 2b (the SVG, screenshots and the web and app style files); (4) later, any `mobile/lib` file that fails to build (paste the first red error), and `server/src/index.js` only if a route changes.
