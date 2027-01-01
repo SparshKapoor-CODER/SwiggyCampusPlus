@@ -1,6 +1,8 @@
 """Scores every model and writes docs/results.md, docs/results.xlsx and docs/figures/.
 Run from the repo root: python nlp/evaluate.py"""
 import json
+import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 import matplotlib
@@ -23,6 +25,26 @@ DOCS = ROOT / "docs"
 TYPES = ["DISH", "REST", "QTY", "PRICE", "DIET"]
 AVERAGES = ["micro avg", "macro avg", "weighted avg"]
 METRICS = ["precision", "recall", "f1-score"]
+SPLITS = ("dev", "coverage", "gold")
+METER = "{desc:<34.34} {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}]{postfix}"
+
+
+@contextmanager
+def ticking(bar):
+    """Redraws the bar every second so the clock moves while a model is busy."""
+    stop = threading.Event()
+
+    def tick():
+        while not stop.wait(1):
+            bar.refresh()
+
+    thread = threading.Thread(target=tick, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        thread.join()
 
 
 def read(path):
@@ -41,26 +63,40 @@ def evaluate():
         "3 without BPE": lambda: BiLSTMCRF(use_bpe=False).fit(train),
         "3 without word2vec": lambda: BiLSTMCRF(use_word2vec=False).fit(train),
     }
-    models = {}
-    bar = tqdm(builders.items(), desc="Training models", unit="model")
-    for name, build_model in bar:
-        bar.set_postfix_str(name)
-        models[name] = build_model()
-    models["3 BiLSTM-CRF"].save(ROOT / "nlp" / "models" / "saved" / "bilstm_crf.pt")
-    results, md = {}, ["# Tagging results (entity level, seqeval)", ""]
-    for split in ("dev", "gold"):
+    data = {}
+    for split in SPLITS:
         path = DATA / f"{split}.jsonl"
-        rows = read(path) if path.exists() else []
+        data[split] = read(path) if path.exists() else []
+    # one step to train each model, one to score it on each split that has data
+    steps = len(builders) * (1 + sum(bool(rows) for rows in data.values()))
+    total = tqdm(total=steps, desc="Overall", bar_format=METER, dynamic_ncols=True, position=0)
+    models = {}
+    with ticking(total):
+        for name, build_model in builders.items():
+            total.set_description(f"Training {name}")
+            models[name] = build_model()
+            total.update()
+        models["3 BiLSTM-CRF"].save(ROOT / "nlp" / "models" / "saved" / "bilstm_crf.pt")
+    results, md = {}, ["# Tagging results (entity level, seqeval)", ""]
+    for split, rows in data.items():
         if not rows:
             md += [f"## {split}: no data yet", ""]
             continue
         gold = [r["tags"] for r in rows]
         for name, model in models.items():
-            pred = [model.predict(r["tokens"]) for r in tqdm(rows, desc=f"Scoring {split}: {name}", leave=False)]
+            total.set_description(f"Scoring {split}: {name}")
+            pred = [model.predict(r["tokens"]) for r in tqdm(
+                rows, desc=f"  {split}: {name}", unit="query", bar_format=METER,
+                dynamic_ncols=True, position=1, leave=False)]
             report = classification_report(gold, pred, digits=3, zero_division=0)
             md += [f"## {split} ({len(rows)} queries): model {name}", "```", report.rstrip(), "```", ""]
-            results.setdefault(split, {})[name] = classification_report(
-                gold, pred, output_dict=True, zero_division=0)
+            scores = classification_report(gold, pred, output_dict=True, zero_division=0)
+            results.setdefault(split, {})[name] = scores
+            f1 = scores["micro avg"]["f1-score"]
+            total.write(f"{split:<9} {name:<26} F1 {f1:.3f} |{'#' * round(f1 * 20):<20}| {f1:.1%}")
+            total.update()
+    total.set_description("Done")
+    total.close()
     return results, "\n".join(md)
 
 
@@ -97,7 +133,7 @@ def write_xlsx(results, path):
     detail.auto_filter.ref = detail.dimensions
     note = wb.create_sheet("Notes")
     for line in ["Notes", "Scores are entity level (seqeval). Summary shows the micro average.",
-                 "dev is synthetic data; gold is real hand-labelled queries (only when gold.jsonl exists).",
+                 "dev and coverage are patterned data; gold is real hand-labelled queries (only when gold.jsonl exists).",
                  "Written by nlp/evaluate.py and replaced on every run."]:
         note.append([line])
     style(note, [90])
@@ -119,7 +155,7 @@ def save_figures(results, folder):
         ax.set_title(f"Overall scores (micro average), {split} set")
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, frameon=False)
         fig.tight_layout()
-        fig.savefig(folder / f"{split}_overall.png", dpi=200)
+        fig.savefig(folder / f"{split}_overall.png", dpi=1200)
         plt.close(fig)
 
         grid = np.array([[models[n].get(t, {}).get("f1-score", np.nan) for t in TYPES] for n in names], float)
@@ -133,7 +169,7 @@ def save_figures(results, folder):
         ax.set_title(f"F1 by entity type, {split} set")
         fig.colorbar(image, ax=ax)
         fig.tight_layout()
-        fig.savefig(folder / f"{split}_f1_by_type.png", dpi=200)
+        fig.savefig(folder / f"{split}_f1_by_type.png", dpi=1200)
         plt.close(fig)
 
 

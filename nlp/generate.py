@@ -8,6 +8,7 @@ from text import tokenize
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 42
 N_TRAIN, N_DEV = 8000, 1000
+N_EXTRA = 3000  # everyday phrasings, added to train after dev is drawn
 
 # {D} dish, {Q} quantity, {R} outlet, {P} price, {V} diet. All other words are O.
 TRAIN_TEMPLATES = [
@@ -24,6 +25,16 @@ DEV_TEMPLATES = [
     "{Q} {D} ke saath {Q} {D}", "{D} milega {R} pe", "{P} wala {D} aur {D}",
     "yaar {R} se {D} mangwa do", "can i get {Q} {D} from {R}",
     "{V} khana chahiye {P}", "{D} with {D} {P}", "{Q} {D} order karna hai",
+]
+# Added after the first coverage run showed that words like "at", "kitne" and "order" were never in train.
+PHRASE_TEMPLATES = [
+    "{D} at {R}", "{D} price at {R}", "{D} price", "i want {D}", "i want the {D}",
+    "how much is {D}", "how much is the {D} and {D} combo", "is {D} available",
+    "is the {D} available at {R}", "order {D}", "order {Q} {D} from {R}",
+    "{D} kitne ka hai", "{D} aur {D} kitne ka hai", "{D} milega kya", "{R} me {D} milega kya",
+    "{D} khana hai", "{D} peena hai", "garam {D} chahiye",
+    "{D} {D} combo", "{D} and {D} combo", "{D} and {D} meal deal at {R}", "{R} ka {D} aur {D} combo",
+    "{D} aur {D} saath mein chahiye", "{D} aur {D} ka offer hai kya", "{D} + {D}",
 ]
 QTY = ["1", "2", "3", "4", "5", "ek", "do", "teen", "char", "one", "two", "three", "a", "half dozen"]
 AMOUNTS = ["30", "40", "50", "60", "80", "100", "120", "150", "200"]
@@ -82,7 +93,7 @@ def fill(template, dishes, outlets, rng):
     return {"tokens": tokens, "tags": tags}
 
 
-def build(n_train=N_TRAIN, n_dev=N_DEV, seed=SEED):
+def build(n_train=N_TRAIN, n_dev=N_DEV, seed=SEED, n_extra=0):
     rng = random.Random(seed)
     names, aliases = load_catalogue()
     held = set(rng.sample(names, round(0.15 * len(names))))
@@ -108,11 +119,14 @@ def build(n_train=N_TRAIN, n_dev=N_DEV, seed=SEED):
         assert len(rows) == n, "not enough distinct queries"
         return rows
 
-    return sample(n_train, TRAIN_TEMPLATES, train_dishes), sample(n_dev, DEV_TEMPLATES, dev_dishes), sorted(held)
+    train = sample(n_train, TRAIN_TEMPLATES, train_dishes)
+    dev = sample(n_dev, DEV_TEMPLATES, dev_dishes)
+    train += sample(n_extra, PHRASE_TEMPLATES, train_dishes)
+    return train, dev, sorted(held)
 
 
 if __name__ == "__main__":
-    train, dev, held = build()
+    train, dev, held = build(n_extra=N_EXTRA)
     out = ROOT / "nlp" / "data"
     for name, rows in (("train", train), ("dev", dev)):
         text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
