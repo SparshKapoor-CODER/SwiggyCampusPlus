@@ -146,3 +146,12 @@ Entries above are the hackathon history. From here the project is Campus+ NL Sea
 - Queries used to debug the model (such as "bistro ki coffee") are kept out of the gold set.
 - Ablation results are single-seed and change between runs; do not claim a component helps without averaging several seeds.
 - Gold queries will arrive as xlsx or csv from students; they need hand labelling into `nlp/data/gold.jsonl` before scoring.
+
+## Coverage set and phrase templates (1 Jan 2027)
+- The patterned query sheet is reported as `coverage`, never as gold.
+- Gold queries come from students who have not seen that sheet, through an anonymous form (no email collection) and the app search log.
+- The labelling sheet starts with blank tags, so model suggestions cannot bias the labels. Only queries marked `y` are exported.
+- Extra phrase rows are appended to train only, after dev is drawn; templates must not copy dev templates.
+- No further template changes based on dev or coverage results.
+- Ablations remain single-seed; do not rank components from them.
+- The service keeps loading the BiLSTM-CRF until gold scores exist; then serve the best model, even if it is a simpler one.

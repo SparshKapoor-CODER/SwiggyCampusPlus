@@ -1,4 +1,4 @@
-# Next steps: Campus+ NL Search (updated 30 Dec 2026: model and tagging service done; next is real queries, then /api/search)
+# Next steps: Campus+ NL Search (updated 1 Jan 2027: converter, coverage set and phrase templates done; next is real queries, then /api/search)
 
 | Phase | Work | Done when |
 |---|---|---|
@@ -26,11 +26,16 @@ Rule matcher, HMM, CRF, xlsx and chart export. Dev F1: 0.948, 0.721, 0.895.
 ## Phase 4 and service: done (30 Dec)
 BiLSTM-CRF, normaliser, `/tag`, progress bars and the connector fix. Commit if not already done.
 
+## Coverage set and phrase templates: done (1 Jan)
+`convert.py`, `coverage.jsonl` (1,361 patterned queries), live progress meters and 3,000 extra training rows. Current dev F1: rules 0.948, CRF 0.943, BiLSTM-CRF 0.802. Coverage is not a real-world test. Commit if not already done, and run `nlp/tests` (not re-run since the generator changed). Do not tune templates against dev or coverage any further.
+
 ## Next: real queries (gold set)
-1. Collect at least 300 in an xlsx or csv with one column, `query`. No names, email or registration numbers.
-2. Build the converter (not written yet): file to a labelling sheet, then to `nlp/data/gold.jsonl`.
-3. Label by `docs/annotation-guide.md`, check the labels, then run `python nlp/evaluate.py`.
-4. Never train on these or write templates or aliases from them.
+1. Make the form: paste `make_form.gs` into script.google.com and run it (not yet run). Submit one test answer signed out, then delete it.
+2. Share it with about 60 students who have not seen the patterned sheet. Target at least 300 queries; if fewer, report the real count.
+3. Download the response sheet as .xlsx with the `Queries` tab first, then `python nlp/convert.py sheet <file>.xlsx`.
+4. Tag `nlp/data/labelling.xlsx` by `docs/annotation-guide.md`, without looking at model predictions; mark finished queries `y`.
+5. `python nlp/convert.py gold`, then `python nlp/evaluate.py`. Serve whichever model does best.
+6. Never train on these or write templates or aliases from them.
 
 ## Then: connect to the app
 1. Node `POST /api/search`: call `/tag`, match menus, apply `maxPrice` after tax, keep the diet rule, fall back if the service is down. A short form like "burger" lists choices; nothing is added to the cart automatically.
@@ -173,16 +178,6 @@ If time runs short, cut in this order: story video, Food Rescue, celebration ext
 - Private/local only: no public repo, no Play Store, no screenshots posted, the APK is not shared outside the team.
 - No secrets in code or logs. Every new dependency gets a line in `docs/decisions.md`.
 - UI work follows the unslop method (credit Damir Sokolovsky, CC BY 4.0). It changes how things look, never what they do; tests stay 97 of 97.
-
-# Importent note
-Before you collect responses: evaluate.py can't score an xlsx or csv directly. It reads nlp/data/gold.jsonl, where every word has a tag. So the steps are:
-
-Collect the queries in one column named query, with no names or registration numbers. Aim for at least 300.
-Convert them into a labelling sheet.
-Check and correct the tags by hand, following annotation-guide.md.
-Convert that sheet to gold.jsonl and run python nlp/evaluate.py. The gold results and charts then appear automatically.
-
-The converter for steps 2 and 4 isn't written yet. I can write it so the sheet starts with suggested tags that you only need to correct. Suggestions from a model can bias your labels towards that model, so blank tags are the safer choice if you have the time.
 
 ## 5. Files to send next
 Decided 11 Dec, applied and confirmed 12 Dec: F2 ends with a "collected" step. Phase G and the cashier adjustments are done and confirmed (12 Dec).

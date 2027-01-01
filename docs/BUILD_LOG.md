@@ -1,4 +1,4 @@
-# Build log: Swiggy Campus+ prototype (updated 30 Dec 2026: NLP Phase 0 and the POS availability fix done, tested on the phone, pushed to git)
+# Build log: Swiggy Campus+ prototype (updated 1 Jan 2027: coverage set, converter, progress meters and phrase templates; real queries still to be collected)
 
 Deadline: 22 Dec 2026. Source of truth: CLAUDE.md (needs updating for the new plan, see Next.md). Repo is private/local only.
 
@@ -232,3 +232,30 @@ Real issues found, in order of importance:
 - tqdm progress bars in `evaluate.py` and BiLSTM training.
 - "bistro ki coffee" tagged "ki" as part of the dish. Added ki/ke/wali/wala templates and connector trimming in `normalise.py`; 11 tests passed in the assistant's environment. Owner reports it done; test output not seen.
 - Post-fix dev F1 (assistant's run; data changed, so not comparable with earlier figures): gazetteer 0.948, HMM 0.751, CRF 0.906, CRF without gazetteer 0.755, BiLSTM-CRF 0.758, without CRF 0.706, without BPE 0.697, without word2vec 0.749. Owner's own figures are in `docs/results.xlsx`.
+
+## NLP: coverage set, converter and progress meters (1 Jan 2027)
+- A sheet of patterned queries (`Quarry_all_dishes.xlsx`) could not serve as the gold set: it reads as generated. It became a coverage set, `nlp/data/coverage.jsonl`, 1,361 unique queries, tagged automatically by rules using its Dish column (tags not hand-checked).
+- New `nlp/convert.py`: `coverage` (patterned sheet), `sheet` (real queries to a labelling sheet with blank tags) and `gold` (finished rows to `gold.jsonl`). The labelling round trip was tried on one query in the assistant's environment.
+- `evaluate.py` also scores `coverage`, and shows an overall meter, a per-model scoring bar and F1 lines. Owner ran it: all 24 steps finished (about 5 to 7 minutes).
+
+## NLP: everyday phrasings in the training data (1 Jan 2027)
+- First coverage run: 937 of 1,361 queries had a non-dish word never seen in training ("at", "is", "order", "kitne", ...).
+- `generate.py` gained `PHRASE_TEMPLATES` and 3,000 extra training rows (11,000 in total), drawn after dev so that dev and the first 8,000 rows are unchanged.
+- The first version included two near copies of dev templates ("{D} order karna hai", "{D} ke saath {D}"), which inflated dev scores (BiLSTM-CRF 0.874). Both were removed and the models rerun.
+- Results, micro F1, one seed each ("before" = without the extra rows):
+
+| Model | Dev F1 before | Dev F1 now | Coverage F1 before | Coverage F1 now |
+|---|---|---|---|---|
+| 0 Rules | 0.948 | 0.948 | 0.964 | 0.964 |
+| 1 HMM | 0.751 | 0.806 | 0.645 | 0.946 |
+| 2 CRF | 0.906 | 0.943 | 0.748 | 0.989 |
+| 2 CRF without gazetteer | 0.755 | 0.829 | 0.685 | 0.966 |
+| 3 BiLSTM-CRF | 0.737 | 0.802 | 0.719 | 0.966 |
+| 3 without CRF | 0.713 | 0.773 | 0.717 | 0.977 |
+| 3 without BPE | 0.724 | 0.733 | 0.793 | 0.970 |
+| 3 without word2vec | 0.750 | 0.839 | 0.729 | 0.979 |
+
+- Dev is synthetic. Coverage "now" is leaked, because the new templates were written after reading those queries; it only shows the phrasing gap is closed. Some new phrasings also resemble dev wording, so dev is not fully independent.
+- Weakest point: BiLSTM-CRF DISH precision on dev (unseen dishes) is 0.549.
+- `make_form.gs` written to create the query collection Google Form; not yet run.
+- Not re-run after the generator change: `nlp/tests`. No gold results yet.
