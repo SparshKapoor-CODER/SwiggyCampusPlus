@@ -1,0 +1,1361 @@
+{"tokens": ["Vegitable", "maggie"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "maggie"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["maggie"], "tags": ["B-DISH"]}
+{"tokens": ["veggie", "maggie"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["bistro", "ki", "veg", "maggie"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["masala", "chai"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chai"], "tags": ["B-DISH"]}
+{"tokens": ["masala", "chay"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["masala", "chai", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["masala", "chai", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["masala", "chai", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "masala", "chai"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "masala", "chai", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["masala", "chai", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["coffee"], "tags": ["B-DISH"]}
+{"tokens": ["cofee"], "tags": ["B-DISH"]}
+{"tokens": ["garam", "coffee"], "tags": ["O", "B-DISH"]}
+{"tokens": ["coffee", "peena", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["coffee", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "coffee"], "tags": ["B-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "coffee", "de", "do"], "tags": ["B-QTY", "B-DISH", "O", "O"]}
+{"tokens": ["coffee", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["cold", "coffee"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["thandi", "coffee"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["cold", "cofee"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["cold", "coffee", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["cold", "coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["cold", "coffee", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "cold", "coffee"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "cold", "coffee", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["cold", "coffee", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["lemon", "iced", "tea"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["lemon", "iced", "tea", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["lemon", "iced", "tea", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["lemon", "iced", "tea", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "lemon", "iced", "tea"], "tags": ["B-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "lemon", "iced", "tea", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["lemon", "iced", "tea", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chocolate", "shake"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["choclate", "shake"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chocolate", "shek"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chocolate", "shake", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chocolate", "shake", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chocolate", "shake", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "chocolate", "shake"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chocolate", "shake", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chocolate", "shake", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "burger"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "burgar"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veggie", "burger"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "burger", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "burger", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "burger", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "veg", "burger"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "veg", "burger", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["veg", "burger", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "burger"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "burger"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "burgar"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "burger", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "burger", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "burger", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "chicken", "burger"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "burger", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "burger", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["brownie"], "tags": ["B-DISH"]}
+{"tokens": ["browni"], "tags": ["B-DISH"]}
+{"tokens": ["brownie", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["brownie", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["brownie", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "brownie"], "tags": ["B-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "brownie", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["brownie", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "bhurji", "pav"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["anda", "bhurji", "pav"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["bhurji", "pav"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "bhurji", "pav", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "bhurji", "pav", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "bhurji", "pav", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "egg", "bhurji", "pav"], "tags": ["B-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "bhurji", "pav", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "bhurji", "pav", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "sandwich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwhich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veggie", "sandwich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "sandwich", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "sandwich", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "veg", "sandwich"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "veg", "sandwich", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["veg", "sandwich", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["grilled", "cheese", "sandwhich"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["grilled", "cheese", "sandwich", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "grilled", "cheese", "sandwich"], "tags": ["B-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "grilled", "cheese", "sandwich", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["grilled", "cheese", "sandwich", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "sandwich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwhich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["anda", "sandwich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "sandwich", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "sandwich", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "egg", "sandwich"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "sandwich", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "sandwich", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "sandwich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "sandwich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "sandwhich"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "sandwich", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "sandwich", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "sandwich", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "chicken", "sandwich"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "sandwich", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "sandwich", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["samosa"], "tags": ["B-DISH"]}
+{"tokens": ["samosha"], "tags": ["B-DISH"]}
+{"tokens": ["garam", "samosa"], "tags": ["O", "B-DISH"]}
+{"tokens": ["samosa", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["samosa", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["samosa", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "samosa"], "tags": ["B-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "samosa", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["samosa", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["french", "fries"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["fries"], "tags": ["B-DISH"]}
+{"tokens": ["finger", "chips"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["french", "fries", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["french", "fries", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["french", "fries", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "french", "fries"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "french", "fries", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["french", "fries", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "maggi"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["vegetable", "maggi"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "maggi", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "maggi", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "maggi", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "veg", "maggi"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "veg", "maggi", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["veg", "maggi", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "maggi"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["anda", "maggi"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "maggie"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "maggi", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "maggi", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "maggi", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "egg", "maggi"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "maggi", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "maggi", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "momos"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "momo"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["vegetable", "momos"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "momos", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "momos", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "momos", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "veg", "momos"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "veg", "momos", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["veg", "momos", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "momos"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "momos"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "momo"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "momos", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "momos", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "momos", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bistro", "ka", "chicken", "momos"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "momos", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "momos", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chai", "+", "samosa"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["chai", "aur", "samosa"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["chai", "samosa", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["chai", "aur", "samosa", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["chai", "aur", "samosa", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["bistro", "ka", "chai", "aur", "samosa", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["chai", "aur", "samosa", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["chai", "ke", "saath", "samosa"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["sandwich", "+", "cold", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["sandwich", "aur", "cold", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["sandwich", "cold", "coffee", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["sandwich", "aur", "cold", "coffee", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["sandwich", "aur", "cold", "coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bistro", "ka", "sandwich", "aur", "cold", "coffee", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["sandwich", "aur", "cold", "coffee", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["sandwich", "ke", "saath", "cold", "coffee"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["maggi", "+", "chai"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["maggi", "aur", "chai"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["maggi", "chai", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["maggi", "aur", "chai", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["maggi", "aur", "chai", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["bistro", "ka", "maggi", "aur", "chai", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["maggi", "aur", "chai", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["maggi", "ke", "saath", "chai"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["momos", "+", "fries"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["momos", "aur", "fries"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["momos", "fries", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["momos", "aur", "fries", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["momos", "aur", "fries", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["bistro", "ka", "momos", "aur", "fries", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["momos", "aur", "fries", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["momos", "ke", "saath", "fries"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["burger", "+", "fries"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["burger", "aur", "fries"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["burger", "fries", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["burger", "aur", "fries", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["burger", "aur", "fries", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["bistro", "ka", "burger", "aur", "fries", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["burger", "aur", "fries", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["burger", "ke", "saath", "fries"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["mayuri", "cafe", "ka", "masala", "chai"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["adrak", "chai"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["adrak", "wali", "chai"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ginger", "tea"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["adrak", "chai", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["adrak", "chai", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["adrak", "chai", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "adrak", "chai"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "adrak", "chai", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["adrak", "chai", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "coffee"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["mayuri", "cafe", "ka", "cold", "coffee"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["gulab", "jamun"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["gulab", "jamoon"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["gulaab", "jamun"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["gulab", "jamun", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["gulab", "jamun", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["gulab", "jamun", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "gulab", "jamun"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "gulab", "jamun", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["gulab", "jamun", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["jalebi"], "tags": ["B-DISH"]}
+{"tokens": ["jalebee"], "tags": ["B-DISH"]}
+{"tokens": ["garam", "jalebi"], "tags": ["O", "B-DISH"]}
+{"tokens": ["jalebi", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["jalebi", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["jalebi", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "jalebi"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "jalebi", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["jalebi", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["poha"], "tags": ["B-DISH"]}
+{"tokens": ["poha", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["poha", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["poha", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "poha"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "poha", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["poha", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["aloo", "paratha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["aalu", "paratha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["aloo", "parantha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["aloo", "paratha", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["aloo", "paratha", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["aloo", "paratha", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "aloo", "paratha"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "aloo", "paratha", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["aloo", "paratha", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["paneer", "paratha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "parantha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["panir", "paratha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "paratha", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["paneer", "paratha", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["paneer", "paratha", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "paneer", "paratha"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "paneer", "paratha", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["paneer", "paratha", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "omelette"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["anda", "omelette"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "amlet"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "omelette", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "omelette", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "omelette", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "egg", "omelette"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "omelette", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "omelette", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bread", "omelette"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["bread", "amlet"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["bread", "anda"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["bread", "omelette", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bread", "omelette", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bread", "omelette", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "bread", "omelette"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "bread", "omelette", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["bread", "omelette", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "roll"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "rol"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veggie", "roll"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "roll", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "roll", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "roll", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "veg", "roll"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "veg", "roll", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["veg", "roll", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "roll"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "rol"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["anda", "roll"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "roll", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "roll", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "roll", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "egg", "roll"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "roll", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "roll", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "roll"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "roll"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "rol"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "roll", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "roll", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "roll", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "chicken", "roll"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "roll", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "roll", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "veg", "sandwich"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["mayuri", "cafe", "ka", "samosa"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["kachori"], "tags": ["B-DISH"]}
+{"tokens": ["kachori", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["kachori", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["kachori", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "kachori"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "kachori", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["kachori", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["bread", "pakora"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["bread", "pakora", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["bread", "pakora", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["bread", "pakora", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "bread", "pakora"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "bread", "pakora", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["bread", "pakora", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "chai", "aur", "samosa", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["chai", "+", "bread", "pakora"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chai", "aur", "bread", "pakora"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chai", "bread", "pakora", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chai", "aur", "bread", "pakora", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chai", "aur", "bread", "pakora", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "chai", "aur", "bread", "pakora", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chai", "aur", "bread", "pakora", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["chai", "ke", "saath", "bread", "pakora"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["poha", "+", "chai"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["poha", "aur", "chai"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["poha", "chai", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["poha", "aur", "chai", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["poha", "aur", "chai", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "poha", "aur", "chai", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["poha", "aur", "chai", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["poha", "ke", "saath", "chai"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["paratha", "+", "chai"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["paratha", "aur", "chai"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["paratha", "chai", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["paratha", "aur", "chai", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["paratha", "aur", "chai", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "cafe", "ka", "paratha", "aur", "chai", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["paratha", "aur", "chai", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["paratha", "ke", "saath", "chai"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["underbelly", "ka", "masala", "chai"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["iced", "tea"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["iced", "tea", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["iced", "tea", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["iced", "tea", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "iced", "tea"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "iced", "tea", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["iced", "tea", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["underbelly", "ka", "cold", "coffee"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["oreo", "shake"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["oreo", "shek"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["oreo", "shake", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["oreo", "shake", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["oreo", "shake", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "oreo", "shake"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "oreo", "shake", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["oreo", "shake", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mango", "smoothie"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["mango", "smoothie", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mango", "smoothie", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mango", "smoothie", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "mango", "smoothie"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "mango", "smoothie", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mango", "smoothie", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["underbelly", "ka", "veg", "burger"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["brownie", "with", "ice", "cream"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["browni", "with", "ice", "cream"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["brownie", "with", "ice", "cream", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["brownie", "with", "ice", "cream", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["brownie", "with", "ice", "cream", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "brownie", "with", "ice", "cream"], "tags": ["B-REST", "O", "B-DISH", "I-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "brownie", "with", "ice", "cream", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["brownie", "with", "ice", "cream", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["choco", "lava", "cake"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["choco", "lava", "cake", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["choco", "lava", "cake", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["choco", "lava", "cake", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "choco", "lava", "cake"], "tags": ["B-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "choco", "lava", "cake", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["choco", "lava", "cake", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["penne", "alfredo"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["penne", "alfredo", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["penne", "alfredo", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["penne", "alfredo", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "penne", "alfredo"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "penne", "alfredo", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["penne", "alfredo", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "pasta"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "pasta"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "paasta"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "pasta", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "pasta", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "pasta", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "chicken", "pasta"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "pasta", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "pasta", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["margherita", "pizza"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["margherita", "piza"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["margherita", "pizza", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["margherita", "pizza", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["margherita", "pizza", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "margherita", "pizza"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "margherita", "pizza", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["margherita", "pizza", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["farmhouse", "pizza"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["farmhouse", "piza"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["farmhouse", "pizza", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["farmhouse", "pizza", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["farmhouse", "pizza", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "farmhouse", "pizza"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "farmhouse", "pizza", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["farmhouse", "pizza", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizza"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["chiken", "tikka", "pizza"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "piza"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "chicken", "tikka", "pizza"], "tags": ["B-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "tikka", "pizza", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "tikka", "pizza", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["garlic", "bread"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["garlic", "bread", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["garlic", "bread", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["garlic", "bread", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "garlic", "bread"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "garlic", "bread", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["garlic", "bread", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["loaded", "nachos"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["loaded", "nachos", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["loaded", "nachos", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["loaded", "nachos", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "loaded", "nachos"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "loaded", "nachos", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["loaded", "nachos", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["peri", "peri", "fries"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["peri", "peri", "fries", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["peri", "peri", "fries", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["peri", "peri", "fries", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "peri", "peri", "fries"], "tags": ["B-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "peri", "peri", "fries", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["peri", "peri", "fries", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wings"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "wings"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "wings", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "wings", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wings", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "chicken", "wings"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "wings", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "wings", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "wrap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "rap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veggie", "wrap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "wrap", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "wrap", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "wrap", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "veg", "wrap"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "veg", "wrap", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["veg", "wrap", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "wrap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "rap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["anda", "wrap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "wrap", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "wrap", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "wrap", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "egg", "wrap"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "wrap", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "wrap", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wrap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "wrap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "rap"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "wrap", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "wrap", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "wrap", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["underbelly", "ka", "chicken", "wrap"], "tags": ["B-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "wrap", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "wrap", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["pizza", "+", "cold", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["pizza", "aur", "cold", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["pizza", "cold", "coffee", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["pizza", "aur", "cold", "coffee", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["pizza", "aur", "cold", "coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["underbelly", "ka", "pizza", "aur", "cold", "coffee", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["pizza", "aur", "cold", "coffee", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["pizza", "ke", "saath", "cold", "coffee"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["wrap", "+", "fries"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["wrap", "aur", "fries"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["wrap", "fries", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["wrap", "aur", "fries", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["wrap", "aur", "fries", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["underbelly", "ka", "wrap", "aur", "fries", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["wrap", "aur", "fries", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["wrap", "ke", "saath", "fries"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["pasta", "+", "garlic", "bread"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["pasta", "aur", "garlic", "bread"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["pasta", "garlic", "bread", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["pasta", "aur", "garlic", "bread", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["pasta", "aur", "garlic", "bread", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["underbelly", "ka", "pasta", "aur", "garlic", "bread", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["pasta", "aur", "garlic", "bread", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["pasta", "ke", "saath", "garlic", "bread"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["nachos", "+", "iced", "tea"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["nachos", "aur", "iced", "tea"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["nachos", "iced", "tea", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["nachos", "aur", "iced", "tea", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["nachos", "aur", "iced", "tea", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["underbelly", "ka", "nachos", "aur", "iced", "tea", "combo"], "tags": ["B-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["nachos", "aur", "iced", "tea", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["nachos", "ke", "saath", "iced", "tea"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["south", "indian", "coffee"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["filter", "kaapi"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["filter", "coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["filter", "coffee", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "filter", "coffee"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "filter", "coffee", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["filter", "coffee", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "masala", "chai"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["payasam"], "tags": ["B-DISH"]}
+{"tokens": ["payasam", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["payasam", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["payasam", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "payasam"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "payasam", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["payasam", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["mysore", "pak"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["mysore", "pak", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mysore", "pak", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mysore", "pak", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "mysore", "pak"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "mysore", "pak", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["mysore", "pak", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["plain", "dosa"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["plain", "dosha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["plain", "dosa", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["plain", "dosa", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["plain", "dosa", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "plain", "dosa"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "plain", "dosa", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["plain", "dosa", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["masala", "dosa"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["masala", "dosha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["masala", "dosa", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["masala", "dosa", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["masala", "dosa", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "masala", "dosa"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "masala", "dosa", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["masala", "dosa", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["rava", "dosa"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["rava", "dosha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["rava", "dosa", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["rava", "dosa", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["rava", "dosa", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "rava", "dosa"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "rava", "dosa", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["rava", "dosa", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "dosa"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "dosha"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["anda", "dosa"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "dosa", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "dosa", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "dosa", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "egg", "dosa"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "dosa", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "dosa", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["onion", "uttapam"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["onion", "uttapam", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["onion", "uttapam", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["onion", "uttapam", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "onion", "uttapam"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "onion", "uttapam", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["onion", "uttapam", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["curd", "rice"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["curd", "rais"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["curd", "rice", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["curd", "rice", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["curd", "rice", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "curd", "rice"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "curd", "rice", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["curd", "rice", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["sambar", "rice"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["sambar", "rais"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["sambar", "rice", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["sambar", "rice", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["sambar", "rice", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "sambar", "rice"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "sambar", "rice", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["sambar", "rice", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["lemon", "rice"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["lemon", "rais"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["lemon", "rice", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["lemon", "rice", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["lemon", "rice", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "lemon", "rice"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "lemon", "rice", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["lemon", "rice", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["idli"], "tags": ["B-DISH"]}
+{"tokens": ["idly"], "tags": ["B-DISH"]}
+{"tokens": ["idli", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["idli", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["idli", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "idli"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "idli", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["idli", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["medu", "vada"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["vada"], "tags": ["B-DISH"]}
+{"tokens": ["medu", "wada"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["medu", "vada", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["medu", "vada", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["medu", "vada", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "medu", "vada"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "medu", "vada", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["medu", "vada", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["upma"], "tags": ["B-DISH"]}
+{"tokens": ["upma", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["upma", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["upma", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "upma"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "upma", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["upma", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["pongal"], "tags": ["B-DISH"]}
+{"tokens": ["pongal", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["pongal", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["pongal", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "pongal"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "pongal", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["pongal", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["rasam", "vada"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["rasam", "vada", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["rasam", "vada", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["rasam", "vada", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "rasam", "vada"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "rasam", "vada", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["rasam", "vada", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["idli", "+", "vada", "+", "filter", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["idli", "aur", "vada", "aur", "filter", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["idli", "vada", "filter", "coffee", "combo"], "tags": ["B-DISH", "B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["idli", "aur", "vada", "aur", "filter", "coffee", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["idli", "aur", "vada", "aur", "filter", "coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "idli", "aur", "vada", "aur", "filter", "coffee", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["idli", "aur", "vada", "aur", "filter", "coffee", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["idli", "ke", "saath", "vada", "aur", "filter", "coffee"], "tags": ["B-DISH", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["masala", "dosa", "+", "filter", "coffee"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["masala", "dosa", "aur", "filter", "coffee"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["masala", "dosa", "filter", "coffee", "combo"], "tags": ["B-DISH", "I-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["masala", "dosa", "aur", "filter", "coffee", "saath", "mein", "chahiye"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["masala", "dosa", "aur", "filter", "coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "masala", "dosa", "aur", "filter", "coffee", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["masala", "dosa", "aur", "filter", "coffee", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["masala", "dosa", "ke", "saath", "filter", "coffee"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["pongal", "+", "filter", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["pongal", "aur", "filter", "coffee"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["pongal", "filter", "coffee", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["pongal", "aur", "filter", "coffee", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["pongal", "aur", "filter", "coffee", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["ab's", "dakshin", "ka", "pongal", "aur", "filter", "coffee", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["pongal", "aur", "filter", "coffee", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["pongal", "ke", "saath", "filter", "coffee"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["mayuri", "ab1", "ka", "masala", "chai"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["mayuri", "ab1", "ka", "coffee"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["fresh", "lime", "soda"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["nimbu", "soda"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["lime", "soda"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["fresh", "lime", "soda", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["fresh", "lime", "soda", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["fresh", "lime", "soda", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "fresh", "lime", "soda"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "fresh", "lime", "soda", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["fresh", "lime", "soda", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["soft", "drink"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["cold", "drink"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["thanda"], "tags": ["O"]}
+{"tokens": ["soft", "drink", "peena", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["soft", "drink", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["soft", "drink", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "soft", "drink"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "soft", "drink", "de", "do"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["soft", "drink", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["lassi"], "tags": ["B-DISH"]}
+{"tokens": ["lassee"], "tags": ["B-DISH"]}
+{"tokens": ["thandi", "lassi"], "tags": ["O", "B-DISH"]}
+{"tokens": ["lassi", "peena", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["lassi", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["lassi", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "lassi"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "lassi", "de", "do"], "tags": ["B-QTY", "B-DISH", "O", "O"]}
+{"tokens": ["lassi", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["ice", "cream", "cup"], "tags": ["B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ice", "cream", "cup", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["ice", "cream", "cup", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["ice", "cream", "cup", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "ice", "cream", "cup"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ek", "ice", "cream", "cup", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["ice", "cream", "cup", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["cookies"], "tags": ["B-DISH"]}
+{"tokens": ["cookies", "khana", "hai"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["cookies", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["cookies", "milega", "kya"], "tags": ["B-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "cookies"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["ek", "cookies", "chahiye"], "tags": ["B-QTY", "B-DISH", "O"]}
+{"tokens": ["cookies", "order", "karna", "hai"], "tags": ["B-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "veg", "sandwich"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["mayuri", "ab1", "ka", "veg", "maggi"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["cheese", "maggi"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["cheese", "maggie"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["cheesy", "maggi"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["cheese", "maggi", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["cheese", "maggi", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["cheese", "maggi", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "cheese", "maggi"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "cheese", "maggi", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["cheese", "maggi", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "egg", "maggi"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["mayuri", "ab1", "ka", "samosa"], "tags": ["B-REST", "I-REST", "O", "B-DISH"]}
+{"tokens": ["veg", "puff"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "paf"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veggie", "puff"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["veg", "puff", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["veg", "puff", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["veg", "puff", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "veg", "puff"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "veg", "puff", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["veg", "puff", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "puff"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "paf"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["anda", "puff"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["egg", "puff", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["egg", "puff", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["egg", "puff", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "egg", "puff"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "egg", "puff", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["egg", "puff", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "puff"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chiken", "puff"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "paf"], "tags": ["B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "puff", "khana", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chicken", "puff", "kitne", "ka", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chicken", "puff", "milega", "kya"], "tags": ["B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "chicken", "puff"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["ek", "chicken", "puff", "chahiye"], "tags": ["B-QTY", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chicken", "puff", "order", "karna", "hai"], "tags": ["B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chai", "+", "veg", "puff"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chai", "aur", "veg", "puff"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["chai", "veg", "puff", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chai", "aur", "veg", "puff", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["chai", "aur", "veg", "puff", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "chai", "aur", "veg", "puff", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["chai", "aur", "veg", "puff", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["chai", "ke", "saath", "veg", "puff"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["maggi", "+", "soft", "drink"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["maggi", "aur", "soft", "drink"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["maggi", "soft", "drink", "combo"], "tags": ["B-DISH", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["maggi", "aur", "soft", "drink", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["maggi", "aur", "soft", "drink", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "maggi", "aur", "soft", "drink", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["maggi", "aur", "soft", "drink", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "O"]}
+{"tokens": ["maggi", "ke", "saath", "soft", "drink"], "tags": ["B-DISH", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["sandwich", "+", "lassi"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["sandwich", "aur", "lassi"], "tags": ["B-DISH", "O", "B-DISH"]}
+{"tokens": ["sandwich", "lassi", "combo"], "tags": ["B-DISH", "B-DISH", "O"]}
+{"tokens": ["sandwich", "aur", "lassi", "saath", "mein", "chahiye"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["sandwich", "aur", "lassi", "kitne", "ka", "hai"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O"]}
+{"tokens": ["mayuri", "ab1", "ka", "sandwich", "aur", "lassi", "combo"], "tags": ["B-REST", "I-REST", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["sandwich", "aur", "lassi", "ka", "offer", "hai", "kya"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "O"]}
+{"tokens": ["sandwich", "ke", "saath", "lassi"], "tags": ["B-DISH", "O", "O", "B-DISH"]}
+{"tokens": ["masala", "chai", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "masala", "chai"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "masala", "chai"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "masala", "chai", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "masala", "chai"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["masala", "chai", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["coffee", "at", "bistro"], "tags": ["B-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "coffee"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "coffee"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "coffee", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "coffee"], "tags": ["O", "B-DISH"]}
+{"tokens": ["coffee", "price", "at", "bistro"], "tags": ["B-DISH", "O", "O", "B-REST"]}
+{"tokens": ["cold", "coffee", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "cold", "coffee"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "cold", "coffee"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "cold", "coffee", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "cold", "coffee"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["cold", "coffee", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["lemon", "iced", "tea", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "lemon", "iced", "tea"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "lemon", "iced", "tea"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "lemon", "iced", "tea", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "lemon", "iced", "tea"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["lemon", "iced", "tea", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chocolate", "shake", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chocolate", "shake"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chocolate", "shake"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chocolate", "shake", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chocolate", "shake"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chocolate", "shake", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["veg", "burger", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "veg", "burger"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "veg", "burger"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "veg", "burger", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "veg", "burger"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "burger", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chicken", "burger", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chicken", "burger"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "burger"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "burger", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "burger"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "burger", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["brownie", "at", "bistro"], "tags": ["B-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "brownie"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "brownie"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "brownie", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "brownie"], "tags": ["O", "B-DISH"]}
+{"tokens": ["brownie", "price", "at", "bistro"], "tags": ["B-DISH", "O", "O", "B-REST"]}
+{"tokens": ["egg", "bhurji", "pav", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "egg", "bhurji", "pav"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "bhurji", "pav"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "bhurji", "pav", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "bhurji", "pav"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["egg", "bhurji", "pav", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["veg", "sandwich", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "veg", "sandwich"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "veg", "sandwich"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "veg", "sandwich", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "veg", "sandwich"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "sandwich", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["grilled", "cheese", "sandwich", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "grilled", "cheese", "sandwich"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "grilled", "cheese", "sandwich"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "grilled", "cheese", "sandwich", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "grilled", "cheese", "sandwich"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["grilled", "cheese", "sandwich", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["egg", "sandwich", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "egg", "sandwich"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "sandwich"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "sandwich", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "sandwich"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "sandwich", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chicken", "sandwich", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chicken", "sandwich"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "sandwich"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "sandwich", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "sandwich"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "sandwich", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["samosa", "at", "bistro"], "tags": ["B-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "samosa"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "samosa"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "samosa", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "samosa"], "tags": ["O", "B-DISH"]}
+{"tokens": ["samosa", "price", "at", "bistro"], "tags": ["B-DISH", "O", "O", "B-REST"]}
+{"tokens": ["french", "fries", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "french", "fries"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "french", "fries"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "french", "fries", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "french", "fries"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["french", "fries", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["veg", "maggi", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "veg", "maggi"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "veg", "maggi"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "veg", "maggi", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "veg", "maggi"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "maggi", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["egg", "maggi", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "egg", "maggi"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "maggi"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "maggi", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "maggi"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "maggi", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["veg", "momos", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "veg", "momos"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "veg", "momos"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "veg", "momos", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "veg", "momos"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "momos", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chicken", "momos", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chicken", "momos"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "momos"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "momos", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "momos"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "momos", "price", "at", "bistro"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chai", "and", "samosa", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "chai", "and", "samosa", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "chai", "and", "samosa", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "chai", "and", "samosa", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["chai", "and", "samosa", "meal", "deal", "at", "bistro"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "chai", "and", "samosa", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["sandwich", "and", "cold", "coffee", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "sandwich", "and", "cold", "coffee", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "sandwich", "and", "cold", "coffee", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "sandwich", "and", "cold", "coffee", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["sandwich", "and", "cold", "coffee", "meal", "deal", "at", "bistro"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "sandwich", "and", "cold", "coffee", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["maggi", "and", "chai", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "maggi", "and", "chai", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "maggi", "and", "chai", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "maggi", "and", "chai", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["maggi", "and", "chai", "meal", "deal", "at", "bistro"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "maggi", "and", "chai", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["momos", "and", "fries", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "momos", "and", "fries", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "momos", "and", "fries", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "momos", "and", "fries", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["momos", "and", "fries", "meal", "deal", "at", "bistro"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "momos", "and", "fries", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["burger", "and", "fries", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "burger", "and", "fries", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "burger", "and", "fries", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "burger", "and", "fries", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["burger", "and", "fries", "meal", "deal", "at", "bistro"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "burger", "and", "fries", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["masala", "chai", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["masala", "chai", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["adrak", "chai", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "adrak", "chai"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "adrak", "chai"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "adrak", "chai", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "adrak", "chai"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["adrak", "chai", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["coffee", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["coffee", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["cold", "coffee", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["cold", "coffee", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["gulab", "jamun", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "gulab", "jamun"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "gulab", "jamun"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "gulab", "jamun", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "gulab", "jamun"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["gulab", "jamun", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["jalebi", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "jalebi"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "jalebi"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "jalebi", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "jalebi"], "tags": ["O", "B-DISH"]}
+{"tokens": ["jalebi", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["poha", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "poha"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "poha"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "poha", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "poha"], "tags": ["O", "B-DISH"]}
+{"tokens": ["poha", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["aloo", "paratha", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "aloo", "paratha"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "aloo", "paratha"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "aloo", "paratha", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "aloo", "paratha"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["aloo", "paratha", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["paneer", "paratha", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "paneer", "paratha"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "paneer", "paratha"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "paneer", "paratha", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "paneer", "paratha"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["paneer", "paratha", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["egg", "omelette", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "egg", "omelette"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "omelette"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "omelette", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "omelette"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "omelette", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["bread", "omelette", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "bread", "omelette"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "bread", "omelette"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "bread", "omelette", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "bread", "omelette"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["bread", "omelette", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "roll", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "veg", "roll"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "veg", "roll"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "veg", "roll", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "veg", "roll"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "roll", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["egg", "roll", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "egg", "roll"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "roll"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "roll", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "roll"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "roll", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["chicken", "roll", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "chicken", "roll"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "roll"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "roll", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "roll"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "roll", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "sandwich", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "sandwich", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["samosa", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["samosa", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["kachori", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "kachori"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "kachori"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "kachori", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "kachori"], "tags": ["O", "B-DISH"]}
+{"tokens": ["kachori", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["bread", "pakora", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "bread", "pakora"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "bread", "pakora"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "bread", "pakora", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "bread", "pakora"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["bread", "pakora", "price", "at", "mayuri", "cafe"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["chai", "and", "samosa", "meal", "deal", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["chai", "and", "bread", "pakora", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "chai", "and", "bread", "pakora", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "chai", "and", "bread", "pakora", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "chai", "and", "bread", "pakora", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chai", "and", "bread", "pakora", "meal", "deal", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "chai", "and", "bread", "pakora", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["poha", "and", "chai", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "poha", "and", "chai", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "poha", "and", "chai", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "poha", "and", "chai", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["poha", "and", "chai", "meal", "deal", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "poha", "and", "chai", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["paratha", "and", "chai", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "paratha", "and", "chai", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "paratha", "and", "chai", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "paratha", "and", "chai", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["paratha", "and", "chai", "meal", "deal", "at", "mayuri", "cafe"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "paratha", "and", "chai", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["masala", "chai", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["masala", "chai", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["iced", "tea", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "iced", "tea"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "iced", "tea"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "iced", "tea", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "iced", "tea"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["iced", "tea", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["cold", "coffee", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["cold", "coffee", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["oreo", "shake", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "oreo", "shake"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "oreo", "shake"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "oreo", "shake", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "oreo", "shake"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["oreo", "shake", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["mango", "smoothie", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "mango", "smoothie"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "mango", "smoothie"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "mango", "smoothie", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "mango", "smoothie"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["mango", "smoothie", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["veg", "burger", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["veg", "burger", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["brownie", "with", "ice", "cream", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "brownie", "with", "ice", "cream"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "brownie", "with", "ice", "cream"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "brownie", "with", "ice", "cream", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "brownie", "with", "ice", "cream"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["brownie", "with", "ice", "cream", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["choco", "lava", "cake", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "choco", "lava", "cake"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "choco", "lava", "cake"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "choco", "lava", "cake", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "choco", "lava", "cake"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["choco", "lava", "cake", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["penne", "alfredo", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "penne", "alfredo"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "penne", "alfredo"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "penne", "alfredo", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "penne", "alfredo"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["penne", "alfredo", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chicken", "pasta", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chicken", "pasta"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "pasta"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "pasta", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "pasta"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "pasta", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["margherita", "pizza", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "margherita", "pizza"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "margherita", "pizza"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "margherita", "pizza", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "margherita", "pizza"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["margherita", "pizza", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["farmhouse", "pizza", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "farmhouse", "pizza"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "farmhouse", "pizza"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "farmhouse", "pizza", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "farmhouse", "pizza"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["farmhouse", "pizza", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chicken", "tikka", "pizza", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chicken", "tikka", "pizza"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "tikka", "pizza"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "tikka", "pizza", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "tikka", "pizza"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["chicken", "tikka", "pizza", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["garlic", "bread", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "garlic", "bread"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "garlic", "bread"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "garlic", "bread", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "garlic", "bread"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["garlic", "bread", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["loaded", "nachos", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "loaded", "nachos"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "loaded", "nachos"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "loaded", "nachos", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "loaded", "nachos"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["loaded", "nachos", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["peri", "peri", "fries", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "peri", "peri", "fries"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "peri", "peri", "fries"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "peri", "peri", "fries", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "peri", "peri", "fries"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["peri", "peri", "fries", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chicken", "wings", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chicken", "wings"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "wings"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "wings", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "wings"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "wings", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["veg", "wrap", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "veg", "wrap"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "veg", "wrap"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "veg", "wrap", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "veg", "wrap"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "wrap", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["egg", "wrap", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "egg", "wrap"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "wrap"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "wrap", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "wrap"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "wrap", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["chicken", "wrap", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "B-REST"]}
+{"tokens": ["i", "want", "chicken", "wrap"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "wrap"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "wrap", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "wrap"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "wrap", "price", "at", "underbelly"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST"]}
+{"tokens": ["pizza", "and", "cold", "coffee", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "pizza", "and", "cold", "coffee", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "pizza", "and", "cold", "coffee", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "pizza", "and", "cold", "coffee", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["pizza", "and", "cold", "coffee", "meal", "deal", "at", "underbelly"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "pizza", "and", "cold", "coffee", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["wrap", "and", "fries", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "wrap", "and", "fries", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "wrap", "and", "fries", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "wrap", "and", "fries", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["wrap", "and", "fries", "meal", "deal", "at", "underbelly"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "wrap", "and", "fries", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["pasta", "and", "garlic", "bread", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "pasta", "and", "garlic", "bread", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "pasta", "and", "garlic", "bread", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "pasta", "and", "garlic", "bread", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["pasta", "and", "garlic", "bread", "meal", "deal", "at", "underbelly"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "pasta", "and", "garlic", "bread", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["nachos", "and", "iced", "tea", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "nachos", "and", "iced", "tea", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "nachos", "and", "iced", "tea", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "nachos", "and", "iced", "tea", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["nachos", "and", "iced", "tea", "meal", "deal", "at", "underbelly"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST"]}
+{"tokens": ["order", "nachos", "and", "iced", "tea", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["filter", "coffee", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "filter", "coffee"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "filter", "coffee"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "filter", "coffee", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "filter", "coffee"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["filter", "coffee", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["masala", "chai", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["masala", "chai", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["payasam", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "payasam"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "payasam"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "payasam", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "payasam"], "tags": ["O", "B-DISH"]}
+{"tokens": ["payasam", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["mysore", "pak", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "mysore", "pak"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "mysore", "pak"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "mysore", "pak", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "mysore", "pak"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["mysore", "pak", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["plain", "dosa", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "plain", "dosa"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "plain", "dosa"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "plain", "dosa", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "plain", "dosa"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["plain", "dosa", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["masala", "dosa", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "masala", "dosa"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "masala", "dosa"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "masala", "dosa", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "masala", "dosa"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["masala", "dosa", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["rava", "dosa", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "rava", "dosa"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "rava", "dosa"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "rava", "dosa", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "rava", "dosa"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["rava", "dosa", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["egg", "dosa", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "egg", "dosa"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "dosa"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "dosa", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "dosa"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "dosa", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["onion", "uttapam", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "onion", "uttapam"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "onion", "uttapam"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "onion", "uttapam", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "onion", "uttapam"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["onion", "uttapam", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["curd", "rice", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "curd", "rice"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "curd", "rice"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "curd", "rice", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "curd", "rice"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["curd", "rice", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["sambar", "rice", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "sambar", "rice"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "sambar", "rice"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "sambar", "rice", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "sambar", "rice"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["sambar", "rice", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["lemon", "rice", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "lemon", "rice"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "lemon", "rice"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "lemon", "rice", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "lemon", "rice"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["lemon", "rice", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["idli", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "idli"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "idli"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "idli", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "idli"], "tags": ["O", "B-DISH"]}
+{"tokens": ["idli", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["medu", "vada", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "medu", "vada"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "medu", "vada"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "medu", "vada", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "medu", "vada"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["medu", "vada", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["upma", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "upma"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "upma"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "upma", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "upma"], "tags": ["O", "B-DISH"]}
+{"tokens": ["upma", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["pongal", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "pongal"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "pongal"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "pongal", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "pongal"], "tags": ["O", "B-DISH"]}
+{"tokens": ["pongal", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["rasam", "vada", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "rasam", "vada"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "rasam", "vada"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "rasam", "vada", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "rasam", "vada"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["rasam", "vada", "price", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["idli", "and", "vada", "and", "filter", "coffee", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "idli", "and", "vada", "and", "filter", "coffee", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "idli", "and", "vada", "and", "filter", "coffee", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "idli", "and", "vada", "and", "filter", "coffee", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["idli", "and", "vada", "and", "filter", "coffee", "meal", "deal", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "idli", "and", "vada", "and", "filter", "coffee", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["masala", "dosa", "and", "filter", "coffee", "combo"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "masala", "dosa", "and", "filter", "coffee", "combo"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "masala", "dosa", "and", "filter", "coffee", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "masala", "dosa", "and", "filter", "coffee", "combo", "available"], "tags": ["O", "O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["masala", "dosa", "and", "filter", "coffee", "meal", "deal", "at", "ab's", "dakshin"], "tags": ["B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "masala", "dosa", "and", "filter", "coffee", "combo"], "tags": ["O", "B-DISH", "I-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["pongal", "and", "filter", "coffee", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "pongal", "and", "filter", "coffee", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "pongal", "and", "filter", "coffee", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "pongal", "and", "filter", "coffee", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["pongal", "and", "filter", "coffee", "meal", "deal", "at", "ab's", "dakshin"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "pongal", "and", "filter", "coffee", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["masala", "chai", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["masala", "chai", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["coffee", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["coffee", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["fresh", "lime", "soda", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "fresh", "lime", "soda"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "fresh", "lime", "soda"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "fresh", "lime", "soda", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "fresh", "lime", "soda"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["fresh", "lime", "soda", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["soft", "drink", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "soft", "drink"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "soft", "drink"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "soft", "drink", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "soft", "drink"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["soft", "drink", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["lassi", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "lassi"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "lassi"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "lassi", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "lassi"], "tags": ["O", "B-DISH"]}
+{"tokens": ["lassi", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["ice", "cream", "cup", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "ice", "cream", "cup"], "tags": ["O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "ice", "cream", "cup"], "tags": ["O", "O", "O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["is", "ice", "cream", "cup", "available"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "ice", "cream", "cup"], "tags": ["O", "B-DISH", "I-DISH", "I-DISH"]}
+{"tokens": ["ice", "cream", "cup", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["cookies", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "cookies"], "tags": ["O", "O", "B-DISH"]}
+{"tokens": ["how", "much", "is", "cookies"], "tags": ["O", "O", "O", "B-DISH"]}
+{"tokens": ["is", "cookies", "available"], "tags": ["O", "B-DISH", "O"]}
+{"tokens": ["order", "cookies"], "tags": ["O", "B-DISH"]}
+{"tokens": ["cookies", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "sandwich", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "sandwich", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "maggi", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "maggi", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["cheese", "maggi", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "cheese", "maggi"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "cheese", "maggi"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "cheese", "maggi", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "cheese", "maggi"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["cheese", "maggi", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["egg", "maggi", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["egg", "maggi", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["samosa", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["samosa", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["veg", "puff", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "veg", "puff"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "veg", "puff"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "veg", "puff", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "veg", "puff"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["veg", "puff", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["egg", "puff", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "egg", "puff"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "egg", "puff"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "egg", "puff", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "egg", "puff"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["egg", "puff", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["chicken", "puff", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "B-REST", "I-REST"]}
+{"tokens": ["i", "want", "chicken", "puff"], "tags": ["O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["how", "much", "is", "chicken", "puff"], "tags": ["O", "O", "O", "B-DISH", "I-DISH"]}
+{"tokens": ["is", "chicken", "puff", "available"], "tags": ["O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["order", "chicken", "puff"], "tags": ["O", "B-DISH", "I-DISH"]}
+{"tokens": ["chicken", "puff", "price", "at", "mayuri", "ab1"], "tags": ["B-DISH", "I-DISH", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["chai", "and", "veg", "puff", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "chai", "and", "veg", "puff", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "chai", "and", "veg", "puff", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "chai", "and", "veg", "puff", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["chai", "and", "veg", "puff", "meal", "deal", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "chai", "and", "veg", "puff", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["maggi", "and", "soft", "drink", "combo"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["i", "want", "the", "maggi", "and", "soft", "drink", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "maggi", "and", "soft", "drink", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["is", "the", "maggi", "and", "soft", "drink", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "I-DISH", "O", "O"]}
+{"tokens": ["maggi", "and", "soft", "drink", "meal", "deal", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "B-DISH", "I-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "maggi", "and", "soft", "drink", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "I-DISH", "O"]}
+{"tokens": ["sandwich", "and", "lassi", "combo"], "tags": ["B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["i", "want", "the", "sandwich", "and", "lassi", "combo"], "tags": ["O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["how", "much", "is", "the", "sandwich", "and", "lassi", "combo"], "tags": ["O", "O", "O", "O", "B-DISH", "O", "B-DISH", "O"]}
+{"tokens": ["is", "the", "sandwich", "and", "lassi", "combo", "available"], "tags": ["O", "O", "B-DISH", "O", "B-DISH", "O", "O"]}
+{"tokens": ["sandwich", "and", "lassi", "meal", "deal", "at", "mayuri", "ab1"], "tags": ["B-DISH", "O", "B-DISH", "O", "O", "O", "B-REST", "I-REST"]}
+{"tokens": ["order", "sandwich", "and", "lassi", "combo"], "tags": ["O", "B-DISH", "O", "B-DISH", "O"]}
