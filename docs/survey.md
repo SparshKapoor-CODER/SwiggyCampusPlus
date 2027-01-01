@@ -12,3 +12,7 @@ Cover hostellers and day scholars, different years and budgets. Record real answ
 8. What is one thing you wish Swiggy would improve for college students? (open text)
 
 Results summary goes in docs/research-results.md and into slide 1 of the deck.
+
+
+
+[Google Form](https://forms.gle/aujqYoD4qSb2cpho9)
